@@ -227,6 +227,17 @@
     });
   }
 
+  // WebKit (Safari) stops the End key at one of the snap points halfway down the page; a
+  // scripted jump to the bottom holds there
+  function onEnd(event) {
+    if (!active || event.key !== "End" || event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || root.classList.contains("nav-popup-open")) return;
+    if (event.target.closest && event.target.closest("input, textarea, select, [contenteditable]")) return;
+    event.preventDefault();
+    window.scrollTo({ top: root.scrollHeight, behavior: "instant" });
+  }
+  if (navigator.vendor === "Apple Computer, Inc.") document.addEventListener("keydown", onEnd);
+
   function enable() {
     if (active) return;
     active = true;
