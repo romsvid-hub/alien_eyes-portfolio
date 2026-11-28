@@ -863,8 +863,13 @@ html.zoom-open body {
   /* ---------- case 03: Inclusive Hiring Platform ---------- */
 
   /* Challenge: the picture holds for a moment while the text moves under it */
+  @media (prefers-reduced-motion: no-preference) {
+    #cs-challenge .atj-insight__image-frame {
+      position: sticky;
+    }
+  }
+
   #cs-challenge .atj-insight__image-frame {
-    position: sticky;
     top: calc(var(--case-nav-top, 56px) + 48px);
     z-index: 2;
     background: var(--color-main-canvas);
@@ -876,8 +881,13 @@ html.zoom-open body {
     padding-top: 24px;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .atj-research > .atj-eyebrow--research {
+      position: sticky;
+    }
+  }
+
   .atj-research > .atj-eyebrow--research {
-    position: sticky;
     top: calc(var(--case-nav-top, 56px) + 48px);
     z-index: 3;
     margin: 0 0 8px;
