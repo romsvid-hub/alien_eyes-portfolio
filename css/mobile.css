@@ -901,19 +901,6 @@ html.zoom-open body {
     padding: 24px;
   }
 
-  /* the last, orange card stays in focus for a short stretch, then leaves upwards */
-  .atj-research__grid > .atj-research__card--featured {
-    position: sticky;
-    top: calc(var(--case-nav-top, 56px) + 48px + 24vh);
-    z-index: 2;
-  }
-
-  .atj-research__grid::after {
-    content: "";
-    flex: none;
-    height: 30vh;
-  }
-
   .atj-users-heading {
     margin: 0 0 20px;
   }
@@ -1433,11 +1420,6 @@ html.zoom-open body {
   #cs-challenge .atj-insight__image-frame {
     top: calc(var(--case-nav-top, 56px) + 68px);
     box-shadow: 0 0 0 20px var(--color-main-canvas);
-  }
-
-  /* Research: the orange card rests high, just under the pinned heading */
-  .atj-research__grid > .atj-research__card--featured {
-    top: calc(var(--case-nav-top, 56px) + 48px + 88px);
   }
 
   /* the orange blocks: a calmer orange and the same corners as the Uniqkey panels */
