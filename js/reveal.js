@@ -42,16 +42,20 @@
     return;
   }
 
+  // phones and tablets: a tall block must not wait for 15% of itself (on a 1800px block that is
+  // most of half a screen, all of it blank): 80px of it are enough there
+  var narrow = window.matchMedia('(max-width: 1023px)').matches;
+
   var observer = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && (!narrow || entry.intersectionRatio >= 0.15 || entry.intersectionRect.height >= 80)) {
           entry.target.classList.add('is-revealed');
           observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+    { threshold: narrow ? [0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.11, 0.15] : 0.15, rootMargin: '0px 0px -10% 0px' }
   );
 
   targets.forEach(function (el) {
