@@ -566,7 +566,8 @@
     display: none;
   }
 
-  /* ---------- screens: a section that fills the display; longer ones simply scroll ---------- */
+  /* ---------- screens: a section whose parts arrive together (js/mobile-screens.js). It is as
+     tall as its content: stretched to the display, a short one left most of the screen blank */
 
   [data-m-screen] {
     box-sizing: border-box;
@@ -574,14 +575,6 @@
     flex-direction: column;
     justify-content: center;
   }
-
-  @media (min-height: 431px) { /* a phone on its side: not stretched to the screen */
-    [data-m-screen] {
-      min-height: calc(100vh - var(--case-nav-top, 56px) - 48px);
-      min-height: calc(100svh - var(--case-nav-top, 56px) - 48px);
-    }
-  }
-
   [data-m-screen] > * {
     flex-shrink: 0;
   }
