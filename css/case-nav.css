@@ -175,6 +175,27 @@
   scroll-margin-top: calc(var(--case-nav-top, 59px) + 48px);
 }
 
+/* whatever the browser itself scrolls to (a heading, a focused card or its link) stops under
+   the header and this bar, with 16px of air: 123px from 1024, 120px below */
+main :is(h2, h3, .case-card, .case-card__link) {
+  scroll-margin-top: calc(var(--case-nav-top, 59px) + 48px + 16px);
+}
+
+@media (max-width: 1023px) {
+  main :is(h2, h3, .case-card, .case-card__link) {
+    scroll-margin-top: calc(var(--case-nav-top, 56px) + 48px + 16px);
+  }
+}
+
+/* the two sections with no padding of their own: their heading starts on their top edge and
+   landed a few px under the bar. --case-anchor-gap (js/case-nav.js) leaves it 16px+ of air.
+   With the full-screen blocks on (js/case-slides.js) their own air and inline values win */
+.case-results-focus[data-case-section],
+.ridi-core-first[data-case-section] {
+  --case-anchor-gap: 24px;
+  scroll-margin-top: calc(var(--case-nav-top, 59px) + 48px + 24px);
+}
+
 @media (max-width: 1199px) {
   .case-nav {
     gap: 20px;
