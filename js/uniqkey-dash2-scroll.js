@@ -28,13 +28,12 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var narrow = window.matchMedia('(max-width: 1023px)');
-  /* phones (mobile review round 2): the pin sits under the header and the case nav, the
-     window is lower than the dashboard so there is something to scroll inside it, and the
-     page travels further than the picture so the move can be followed */
-  var PACE = 2.2;
+  /* phones and tablets: no pin (a block this low held on its own left most of the screen
+     blank). The window is lower than the dashboard, and the picture moves inside it while the
+     block crosses the screen, over a longer way than the picture travels */
   var SHOWN = 0.62;
+  var MIN_WAY = 0.35; // of the screen height: on a phone on its side the block nearly fills it
   var pinTop = 0;
-  var pace = 1;
   var row = spacer && spacer.querySelector('.case-dash2__row');
 
   var ticking = false;
@@ -54,7 +53,6 @@
       pinTop = nav.getBoundingClientRect().height + (narrow.matches ? 56 : 0);
       document.documentElement.style.setProperty('--dash2-pin-top', pinTop + 'px');
     }
-    pace = narrow.matches ? PACE : 1;
     if (!narrow.matches) pinTop = 0;
     if (row) row.style.height = row.style.overflow = '';
 
@@ -83,8 +81,12 @@
     viewport.style.height = Math.round(windowHeight) + 'px';
     maxTranslate = Math.max(0, trackHeight - windowHeight);
 
+    if (narrow.matches) {
+      spacer.style.height = 'auto'; // nothing to hold: the page never waits
+      return;
+    }
     var pinnedHeight = pinInner.getBoundingClientRect().height;
-    spacer.style.height = pinnedHeight + maxTranslate * pace + 'px';
+    spacer.style.height = pinnedHeight + maxTranslate + 'px';
   }
 
   function applyProgress() {
@@ -92,7 +94,20 @@
     if (!pinEnabled() || !maxTranslate) return;
 
     var rect = spacer.getBoundingClientRect();
-    var progress = clamp((pinTop - rect.top) / (maxTranslate * pace), 0, 1);
+    var progress;
+    if (narrow.matches) {
+      // from "the whole block has come into view" to "its top has reached the bars"
+      var from = window.innerHeight - rect.height;
+      var to = pinTop;
+      var short = window.innerHeight * MIN_WAY - (from - to);
+      if (short > 0) {
+        from += short / 2;
+        to -= short / 2;
+      }
+      progress = clamp((from - rect.top) / (from - to), 0, 1);
+    } else {
+      progress = clamp((pinTop - rect.top) / maxTranslate, 0, 1);
+    }
     track.style.transform = 'translateY(-' + progress * maxTranslate + 'px)';
   }
 

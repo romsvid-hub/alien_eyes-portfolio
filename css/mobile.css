@@ -1396,6 +1396,11 @@ html.zoom-open body {
     cursor: zoom-in;
   }
 
+  /* the caption belongs to the picture: 8px under it, the air comes after the caption */
+  .case-dash2__pin {
+    margin-bottom: 0;
+  }
+
   .case-dash2__pin + .zoom-hint {
     margin-bottom: 24px;
   }
