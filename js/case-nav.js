@@ -136,8 +136,9 @@
     nav.classList.toggle("is-stuck", stuck);
 
     if (!targets.length) return;
-    // scroll spy: last anchor at or above the line just under the bar
-    var line = window.pageYOffset + top + BAR + 1;
+    // scroll spy: last anchor at or above the line just under the bar. With the same slack as a
+    // jump is allowed to miss by: WebKit sometimes stops 3px short, and the item before stayed lit
+    var line = window.pageYOffset + top + BAR + TOLERANCE + 1;
     var active = targets[0].id; // before the first anchor: the first item
     for (var i = 0; i < targets.length; i++) {
       if (anchorTop(targets[i].el) <= line) active = targets[i].id;
