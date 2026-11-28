@@ -236,7 +236,11 @@
     window.addEventListener("resize", relayout, { passive: true });
     window.addEventListener("load", relayout);
     if ("ResizeObserver" in window) {
-      observer = new ResizeObserver(relayout);
+      // a frame later: measuring changes sizes itself, and doing that inside the observer's own
+      // callback made WebKit report "ResizeObserver loop completed with undelivered notifications"
+      observer = new ResizeObserver(function () {
+        window.requestAnimationFrame(relayout);
+      });
       observer.observe(document.querySelector("main"));
     }
     if (document.readyState === "complete") snapSoon();
