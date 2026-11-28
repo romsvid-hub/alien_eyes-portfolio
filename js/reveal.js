@@ -59,6 +59,21 @@
     observer.observe(el);
   });
 
+  // what is already on the first screen (40px of it or more) must not wait for a scroll: in the
+  // bottom 10% of the window the observer never fired, and a block on About stayed invisible.
+  // Two frames later, so the fade still plays
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () {
+      targets.forEach(function (el) {
+        var box = el.getBoundingClientRect();
+        // a waiting block is drawn 28px lower than its place (css/reveal.css)
+        if (window.pageYOffset > 0 || !box.height || box.top < 0 || box.top - 28 > window.innerHeight - 40) return;
+        el.classList.add('is-revealed');
+        observer.unobserve(el);
+      });
+    });
+  });
+
   // keyboard focus must never land on something still invisible (a control near the bottom
   // edge is focused without scrolling, so the observer would not fire for it)
   document.addEventListener('focusin', function (event) {
