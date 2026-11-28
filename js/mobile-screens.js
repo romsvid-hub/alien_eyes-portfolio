@@ -3,7 +3,7 @@
   - Case nav: hidden over the hero and Impact; slides in under the header once the first
     section of the case nav has reached it.
   - Entrances: parts come in once, as the reader gets to them, and are never hidden again,
-    so long sections read as usual. No scroll snapping.
+    so long sections read as usual. No scroll snapping. None on windows 430px tall or less.
       data-m-screen   a section that fills the display (css) and brings its parts in
       data-m-rise     brings its parts in, no height of its own
       data-m-piece    this element is one part
@@ -57,6 +57,7 @@
   }
 
   if (!narrow.matches || reduce.matches) return;
+  if (window.matchMedia("(max-height: 430px)").matches) return; // as in js/reveal.js
   if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
 
   var MARK = "[data-m-screen], [data-m-rise], [data-m-static], [data-m-piece]";

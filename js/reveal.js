@@ -14,6 +14,9 @@
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) return;
+  // a phone on its side: so little fits that a hero never showed 15% of itself and the first
+  // screen stayed blank. Nothing waits to be revealed there (css/mobile.css: no full screens)
+  if (window.matchMedia('(max-height: 430px)').matches) return;
   // Home on desktop runs its own scroll scenario (js/home-scroll.js): no second reveal on top
   if (document.documentElement.classList.contains('hm-slides')) return;
 
