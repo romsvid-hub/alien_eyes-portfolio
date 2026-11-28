@@ -20,6 +20,12 @@
     overflow-x: clip;
   }
 
+  /* ---------- Home: a focused or linked card or heading stops under the header, 16px of air ---------- */
+
+  .page-home main :is(h2, h3, .case-card, .case-card__link) {
+    scroll-margin-top: calc(56px + 16px);
+  }
+
   /* ---------- footer: phone on one line, email under it ---------- */
 
   .site-footer__phone {

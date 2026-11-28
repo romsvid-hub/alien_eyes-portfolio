@@ -425,3 +425,33 @@ function initNavPopups() {
     });
   });
 }
+
+/*
+  Below 1024px a keyboard-focused element must not sit under the header (or the case nav). The
+  browser centres a tall element such as a card link, which left its top under the bars.
+*/
+document.addEventListener("focusin", function (event) {
+  var target = event.target;
+  if (!window.matchMedia("(max-width: 1023px)").matches) return;
+  if (!target.matches || !target.matches(":focus-visible") || !target.closest("main, .site-footer")) return;
+  if (target.closest(".case-nav")) return;
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () {
+      // already on to the next one (Tab held down): leave the page alone
+      if (document.activeElement !== target) return;
+      var bars = 0;
+      document.querySelectorAll(".site-nav, .case-nav").forEach(function (bar) {
+        var box = bar.getBoundingClientRect();
+        if (getComputedStyle(bar).visibility !== "hidden" && box.top < 80) bars = Math.max(bars, box.bottom);
+      });
+      // where it will be once its block has finished rising into place (css/reveal.css)
+      var top = target.getBoundingClientRect().top;
+      for (var block = target; block; block = block.parentElement) {
+        if (!block.classList.contains("reveal-init")) continue;
+        var moved = getComputedStyle(block).transform;
+        if (moved && moved !== "none") top -= new DOMMatrix(moved).m42;
+      }
+      if (top < bars + 4) window.scrollBy({ top: top - bars - 16, behavior: "instant" });
+    });
+  });
+});
