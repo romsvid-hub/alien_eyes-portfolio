@@ -155,6 +155,7 @@
     impact.style.opacity = impactOpacity.toFixed(3);
     var nextOpacity = nextShown || n.top <= navHeight ? "" : "0";
     caseNav.style.opacity = nextOpacity;
+    caseNav.inert = nextOpacity === "0"; // nobody can see it: Tab must not land on it
     next.style.opacity = nextOpacity;
     if (!first && nextShown && !shown && n.top > navHeight) shootIn([caseNav, next]);
     shown = nextShown;
@@ -251,6 +252,7 @@
     root.classList.remove("cs-slides", "cs-snap");
     window.removeEventListener("load", snapSoon);
     root.style.removeProperty("--cs-nav");
+    caseNav.inert = false;
     hero.classList.remove("cs-hero");
     if (impact) {
       impact.classList.remove("cs-impact");
