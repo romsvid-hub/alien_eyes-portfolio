@@ -178,7 +178,7 @@
   gets a ring.
 */
 .nav-links__link:is(:hover, :focus-visible, :active) {
-  color: var(--color-cta-purple);
+  color: var(--color-nav-accent);
 }
 
 .site-nav:not(.shows-popup) .nav-links__link[aria-current],

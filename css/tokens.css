@@ -58,6 +58,10 @@
   --color-dark-pink: #74095f;
   --color-pink-alien: #d60dae;
   --color-purple-light: #9a73ff;
+  /* purple text in the header, also over light pages seen through it and in the phone menu:
+     4.8:1 or better there (the brand #7b61ff gives 3.4, --color-purple-light 4.2). The bar of
+     the current item stays #7b61ff: as a mark, not text, it needs 3:1 */
+  --color-nav-accent: #9b86ff;
   --color-dark-gray: #4d4a50;
   --color-subtle-text: #595959;
   --color-lines-dividers: #d9d9d9;
