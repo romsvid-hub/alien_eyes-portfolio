@@ -173,15 +173,35 @@
 }
 
 /*
-  Hover added 2026-08-25, verified against Figma's "Menu button"
-  component set (2:15301) — Hover variant: purple-light text +
-  underline. The set also has an "Active" (current-page) variant in
-  pink, not implemented here — that needs route/section detection,
-  which is out of scope for a hover-only pass.
+  Hover, keyboard focus and a finger down: an item that is not current turns the accent
+  purple (no bar, no underline); the current one stays white with its bar. Keyboard focus also
+  gets a ring.
 */
-.nav-links__link:hover {
-  color: var(--color-purple-light);
-  text-decoration: underline;
+.nav-links__link:is(:hover, :focus-visible, :active) {
+  color: var(--color-cta-purple);
+}
+
+.site-nav:not(.shows-popup) .nav-links__link[aria-current],
+.nav-links__link.is-active {
+  color: var(--color-white);
+}
+
+.nav-links__link:focus-visible {
+  outline: none; /* the ring is drawn round the words, not the full height of the bar */
+}
+
+.nav-links__link:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
+  border-radius: 6px;
+  outline: 2px solid var(--color-white);
+}
+
+@media (min-width: 769px) {
+  .nav-links__link:focus-visible::before {
+    inset: 14px -8px; /* the link is as tall as the header here */
+  }
 }
 
 .nav-cta {
