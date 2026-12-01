@@ -121,7 +121,55 @@
   letter-spacing: -0.0032px;
   white-space: nowrap;
   text-decoration: none;
+  position: relative; /* for the bar of the current item */
   transition: color 0.15s ease;
+}
+
+/*
+  The current item: white text and a 4px bar as wide as the words. Current = the page's own
+  link (aria-current, js/nav.js on Home); while a header popup is open, only the popup's link
+  (.is-active). The bar is always there, only faded and shortened, so nothing moves.
+*/
+.nav-links__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: var(--color-cta-purple);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-nav:not(.shows-popup) .nav-links__link[aria-current]::after,
+.nav-links__link.is-active::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* with the links in the bar, they are as tall as the header, so the bar sits on its very
+   bottom edge; the header keeps its height */
+@media (min-width: 769px) {
+  .nav-links {
+    align-self: stretch;
+    align-items: stretch;
+    margin-block: -8px;
+  }
+
+  .nav-links__link {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links__link::after {
+    transition: none;
+  }
 }
 
 /*
@@ -132,13 +180,6 @@
   which is out of scope for a hover-only pass.
 */
 .nav-links__link:hover {
-  color: var(--color-purple-light);
-  text-decoration: underline;
-}
-
-/* Shows which popup (Case Studies / Feedbacks) is currently open, per
-   Roman — clicking it again while active is a no-op (see js/nav.js). */
-.nav-links__link.is-active {
   color: var(--color-purple-light);
   text-decoration: underline;
 }
