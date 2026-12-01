@@ -258,7 +258,7 @@
   }
 }
 
-/* track and active segment, 40px above the items (desktop) */
+/* active segment (no track), 40px above the items (desktop) */
 .page-home .expertise-grid::before {
   display: none;
   content: "";
@@ -268,9 +268,7 @@
   top: -40px;
   height: 2px;
   border-radius: 2px;
-  background:
-    linear-gradient(90deg, rgba(123, 97, 255, 0.2), var(--hm-accent)) left / 270px 2px no-repeat,
-    rgba(255, 255, 255, 0.1);
+  background: linear-gradient(90deg, rgba(123, 97, 255, 0.2), var(--hm-accent)) left / 270px 2px no-repeat;
 }
 
 @media (min-width: 1024px) {

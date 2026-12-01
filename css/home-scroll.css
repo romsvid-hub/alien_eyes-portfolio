@@ -166,11 +166,22 @@ html.hm-slides .page-home .expertise-grid.has-active .expertise-item.is-active::
   opacity: 1;
 }
 
-/* progress line: the track stays, the fill grows with the scroll */
-html.hm-slides .page-home .expertise-grid.has-active::before {
-  background: rgba(255, 255, 255, 0.1);
+/* progress line: a laser, sharp and bright at the scroll position (right end), fading out
+   and softer toward the left; no track. ::before is the blurred glow, ::after the sharp beam */
+html.hm-slides .page-home .expertise-grid.has-active {
+  --hm-head: calc(var(--hm-progress, 0.225) * 100%);
+  --hm-laser: linear-gradient(
+    90deg,
+    transparent 0,
+    rgba(123, 97, 255, 0.12) calc(var(--hm-head) * 0.35),
+    rgba(123, 97, 255, 0.55) calc(var(--hm-head) - 14%),
+    var(--hm-accent) calc(var(--hm-head) - 2%),
+    #e4dcff var(--hm-head),
+    transparent calc(var(--hm-head) + 0.3%)
+  );
 }
 
+html.hm-slides .page-home .expertise-grid.has-active::before,
 html.hm-slides .page-home .expertise-grid.has-active::after {
   content: "";
   position: absolute;
@@ -178,10 +189,14 @@ html.hm-slides .page-home .expertise-grid.has-active::after {
   right: 0;
   top: -40px;
   height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(123, 97, 255, 0.2), var(--hm-accent));
-  transform-origin: left center;
-  transform: scaleX(var(--hm-progress, 0.225));
+  border-radius: 0;
+  background: var(--hm-laser);
+}
+
+html.hm-slides .page-home .expertise-grid.has-active::before {
+  filter: blur(5px);
+  opacity: 0.9;
+  transform: scaleY(2.5);
 }
 
 /* ---------- Case Studies: one card per stop ---------- */
