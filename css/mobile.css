@@ -514,7 +514,6 @@
     right: 0;
     z-index: 98;
     gap: 20px;
-    padding-left: 0;
     background-color: #151616;
     overflow-x: auto;
     overflow-y: hidden;
@@ -542,30 +541,10 @@
       opacity 180ms ease-out;
   }
 
-  /* "Home" stays put; the other items slide under it and fade out */
-  html.m-nav .case-nav__lead {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    align-self: stretch;
-    margin-right: -8px;
-    padding-left: var(--page-px);
-    background-color: #151616;
-  }
-
-  html.m-nav .case-nav__lead::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 100%;
-    width: 24px;
-    background: linear-gradient(90deg, #151616 15%, rgba(21, 22, 22, 0));
-    pointer-events: none;
-  }
-
-  html.m-nav .case-nav__home {
-    gap: 16px;
+  /* no "<- Home" in the strip here: the header has its own back arrow. The first item starts
+     on the page margin (the padding from css/case-nav.css) */
+  .case-nav__lead {
+    display: none;
   }
 
   .case-nav-spacer {
