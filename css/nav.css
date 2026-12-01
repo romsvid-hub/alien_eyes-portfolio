@@ -358,6 +358,11 @@
     gap: 32px;
   }
 
+  /* the current item in the open menu: the same bar, as wide as the words, just under them */
+  .nav-links__link::after {
+    bottom: -10px;
+  }
+
   /*
     Mobile-only Contact Me button, per Roman: the open mobile menu
     gets its own "Contact Me" as a second bottom button alongside
