@@ -24,6 +24,58 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+  Scrollbars, only where they take room of their own (html.sb-classic, js/scrollbars.js).
+  Colours are in css/tokens.css. Everything has zero specificity on purpose, so the rows that
+  hide their bar (case nav, tag row) stay hidden.
+*/
+:where(html.sb-classic) {
+  scrollbar-gutter: stable; /* a page that stops scrolling for a moment must not jump */
+}
+
+/* Firefox, Chrome and Edge from 121, newer Safari (hover is the browser's own there) */
+@supports (scrollbar-color: auto) {
+  :where(html.sb-classic, html.sb-classic *) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  :where(html.sb-classic) {
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+/* older Safari, Chrome and Edge */
+@supports not (scrollbar-color: auto) {
+  :where(html.sb-classic)::-webkit-scrollbar,
+  :where(html.sb-classic) ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  :where(html.sb-classic)::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  :where(html.sb-classic) ::-webkit-scrollbar-track,
+  :where(html.sb-classic) ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  :where(html.sb-classic)::-webkit-scrollbar-thumb,
+  :where(html.sb-classic) ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+  }
+
+  :where(html.sb-classic)::-webkit-scrollbar-thumb:hover,
+  :where(html.sb-classic) ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
 img {
   max-width: 100%;
   display: block;
