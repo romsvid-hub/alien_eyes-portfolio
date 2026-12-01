@@ -160,6 +160,12 @@
     color 0.15s ease;
 }
 
+/* the CV button keeps the size it had with its longer former label (the open phone menu
+   stretches it to the full width, further down) */
+.nav-cta:not(.nav-cta--contact) {
+  min-width: 160.8px;
+}
+
 /* Hover added 2026-08-25, verified against Figma "Button Second" (2:15357) — nav-cta shares that visual style. */
 .nav-cta:hover {
   background-color: #181413;
