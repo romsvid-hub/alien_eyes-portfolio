@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <!-- first: it decides the scrollbar styles before the first paint -->
+    <script src="js/scrollbars.js"></script>
     <!-- Clean URL: GitHub Pages can't do server-side redirects, so when
          the page is opened with .html (or /index.html), swap the address
          bar to the extensionless form (no reload, query/hash kept). -->
@@ -146,7 +149,7 @@
           <a class="nav-links__link" href="#feedbacks">Feedbacks</a>
         </div>
 
-        <a class="nav-cta" href="https://drive.google.com/file/d/1uxq4yHa0sPYmIgp1zuLN3ROoY8mF3kdx/view?usp=sharing" target="_blank" rel="noopener">Download CV</a>
+        <a class="nav-cta" href="https://drive.google.com/file/d/1uxq4yHa0sPYmIgp1zuLN3ROoY8mF3kdx/view?usp=sharing" target="_blank" rel="noopener">View my CV</a>
         <a class="nav-cta nav-cta--contact" href="https://www.linkedin.com/in/romsvid/" target="_blank" rel="noopener" data-popup="contact">Contact Me</a>
       </div>
 
@@ -176,6 +179,8 @@
             <!-- IMAGE: HOME-HERO-01 | Hero portrait | replaceable -->
             <img
               src="assets/home/hero-photo.webp"
+              srcset="assets/home/hero-photo-480.webp 480w, assets/home/hero-photo.webp 1174w"
+              sizes="(max-width: 1023px) 142px, 1174px"
               alt="Roman Sviderskyi"
             />
           </div>
@@ -644,7 +649,7 @@
         <svg class="hm-ufo hm-ufo--5" aria-hidden="true" focusable="false" viewBox="0 0 120 64"><use href="#hm-ufo" /></svg>
         <noscript>
           <h2 class="h2-section experience-heading home-col">Experience:</h2>
-          <p class="body-main home-col"><a class="exp__case" href="https://drive.google.com/file/d/1uxq4yHa0sPYmIgp1zuLN3ROoY8mF3kdx/view?usp=sharing" target="_blank" rel="noopener">Download CV</a></p>
+          <p class="body-main home-col"><a class="exp__case" href="https://drive.google.com/file/d/1uxq4yHa0sPYmIgp1zuLN3ROoY8mF3kdx/view?usp=sharing" target="_blank" rel="noopener">View my CV</a></p>
         </noscript>
       </section>
       <script src="js/experience-section.js"></script>

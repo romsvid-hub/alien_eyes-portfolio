@@ -121,26 +121,87 @@
   letter-spacing: -0.0032px;
   white-space: nowrap;
   text-decoration: none;
+  position: relative; /* for the bar of the current item */
   transition: color 0.15s ease;
 }
 
 /*
-  Hover added 2026-08-25, verified against Figma's "Menu button"
-  component set (2:15301) — Hover variant: purple-light text +
-  underline. The set also has an "Active" (current-page) variant in
-  pink, not implemented here — that needs route/section detection,
-  which is out of scope for a hover-only pass.
+  The current item: white text and a 4px bar as wide as the words. Current = the page's own
+  link (aria-current, js/nav.js on Home); while a header popup is open, only the popup's link
+  (.is-active). The bar is always there, only faded and shortened, so nothing moves.
 */
-.nav-links__link:hover {
-  color: var(--color-purple-light);
-  text-decoration: underline;
+.nav-links__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: var(--color-cta-purple);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
-/* Shows which popup (Case Studies / Feedbacks) is currently open, per
-   Roman — clicking it again while active is a no-op (see js/nav.js). */
+.site-nav:not(.shows-popup) .nav-links__link[aria-current]::after,
+.nav-links__link.is-active::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* with the links in the bar, they are as tall as the header, so the bar sits on its very
+   bottom edge; the header keeps its height */
+@media (min-width: 769px) {
+  .nav-links {
+    align-self: stretch;
+    align-items: stretch;
+    margin-block: -8px;
+  }
+
+  .nav-links__link {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links__link::after {
+    transition: none;
+  }
+}
+
+/*
+  Hover, keyboard focus and a finger down: an item that is not current turns the accent
+  purple (no bar, no underline); the current one stays white with its bar. Keyboard focus also
+  gets a ring.
+*/
+.nav-links__link:is(:hover, :focus-visible, :active) {
+  color: var(--color-nav-accent);
+}
+
+.site-nav:not(.shows-popup) .nav-links__link[aria-current],
 .nav-links__link.is-active {
-  color: var(--color-purple-light);
-  text-decoration: underline;
+  color: var(--color-white);
+}
+
+.nav-links__link:focus-visible {
+  outline: none; /* the ring is drawn round the words, not the full height of the bar */
+}
+
+.nav-links__link:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: -6px -8px;
+  border-radius: 6px;
+  outline: 2px solid var(--color-white);
+}
+
+@media (min-width: 769px) {
+  .nav-links__link:focus-visible::before {
+    inset: 14px -8px; /* the link is as tall as the header here */
+  }
 }
 
 .nav-cta {
@@ -158,6 +219,12 @@
   white-space: nowrap;
   transition: background-color 0.15s ease, border-color 0.15s ease,
     color 0.15s ease;
+}
+
+/* the CV button keeps the size it had with its longer former label (the open phone menu
+   stretches it to the full width, further down) */
+.nav-cta:not(.nav-cta--contact) {
+  min-width: 160.8px;
 }
 
 /* Hover added 2026-08-25, verified against Figma "Button Second" (2:15357) — nav-cta shares that visual style. */
@@ -289,6 +356,11 @@
     /* 32px per Roman (was 16px) — same gap as above, between the
        individual links (Case Studies / Feedbacks). */
     gap: 32px;
+  }
+
+  /* the current item in the open menu: the same bar, as wide as the words, just under them */
+  .nav-links__link::after {
+    bottom: -10px;
   }
 
   /*

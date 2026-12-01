@@ -20,6 +20,12 @@
     overflow-x: clip;
   }
 
+  /* ---------- Home: a focused or linked card or heading stops under the header, 16px of air ---------- */
+
+  .page-home main :is(h2, h3, .case-card, .case-card__link) {
+    scroll-margin-top: calc(56px + 16px);
+  }
+
   /* ---------- footer: phone on one line, email under it ---------- */
 
   .site-footer__phone {
@@ -107,9 +113,14 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh - 56px);
-    min-height: calc(100svh - 56px);
     padding-block: 32px;
+  }
+
+  @media (min-height: 431px) { /* a phone on its side: not stretched to the screen */
+    .page-home .logos-section {
+      min-height: calc(100vh - 56px);
+      min-height: calc(100svh - 56px);
+    }
   }
 
   .page-home .logos-section > .home-col {
@@ -141,9 +152,14 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh - 56px);
-    min-height: calc(100svh - 56px);
     padding-block: 32px;
+  }
+
+  @media (min-height: 431px) { /* a phone on its side: not stretched to the screen */
+    .page-home .expertise-section {
+      min-height: calc(100vh - 56px);
+      min-height: calc(100svh - 56px);
+    }
   }
 
   .page-home .expertise-section .hm-stage,
@@ -453,9 +469,14 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh - var(--case-nav-top, 56px));
-    min-height: calc(100svh - var(--case-nav-top, 56px));
     padding-block: 40px;
+  }
+
+  @media (min-height: 431px) { /* a phone on its side: not stretched to the screen */
+    [data-m-impact] {
+      min-height: calc(100vh - var(--case-nav-top, 56px));
+      min-height: calc(100svh - var(--case-nav-top, 56px));
+    }
   }
 
   [data-m-impact] > * {
@@ -493,7 +514,6 @@
     right: 0;
     z-index: 98;
     gap: 20px;
-    padding-left: 0;
     background-color: #151616;
     overflow-x: auto;
     overflow-y: hidden;
@@ -521,47 +541,25 @@
       opacity 180ms ease-out;
   }
 
-  /* "Home" stays put; the other items slide under it and fade out */
-  html.m-nav .case-nav__lead {
-    position: sticky;
-    left: 0;
-    z-index: 2;
-    align-self: stretch;
-    margin-right: -8px;
-    padding-left: var(--page-px);
-    background-color: #151616;
-  }
-
-  html.m-nav .case-nav__lead::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 100%;
-    width: 24px;
-    background: linear-gradient(90deg, #151616 15%, rgba(21, 22, 22, 0));
-    pointer-events: none;
-  }
-
-  html.m-nav .case-nav__home {
-    gap: 16px;
+  /* no "<- Home" in the strip here: the header has its own back arrow. The first item starts
+     on the page margin (the padding from css/case-nav.css) */
+  .case-nav__lead {
+    display: none;
   }
 
   .case-nav-spacer {
     display: none;
   }
 
-  /* ---------- screens: a section that fills the display; longer ones simply scroll ---------- */
+  /* ---------- screens: a section whose parts arrive together (js/mobile-screens.js). It is as
+     tall as its content: stretched to the display, a short one left most of the screen blank */
 
   [data-m-screen] {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: calc(100vh - var(--case-nav-top, 56px) - 48px);
-    min-height: calc(100svh - var(--case-nav-top, 56px) - 48px);
   }
-
   [data-m-screen] > * {
     flex-shrink: 0;
   }
@@ -844,8 +842,13 @@ html.zoom-open body {
   /* ---------- case 03: Inclusive Hiring Platform ---------- */
 
   /* Challenge: the picture holds for a moment while the text moves under it */
+  @media (prefers-reduced-motion: no-preference) {
+    #cs-challenge .atj-insight__image-frame {
+      position: sticky;
+    }
+  }
+
   #cs-challenge .atj-insight__image-frame {
-    position: sticky;
     top: calc(var(--case-nav-top, 56px) + 48px);
     z-index: 2;
     background: var(--color-main-canvas);
@@ -857,8 +860,13 @@ html.zoom-open body {
     padding-top: 24px;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .atj-research > .atj-eyebrow--research {
+      position: sticky;
+    }
+  }
+
   .atj-research > .atj-eyebrow--research {
-    position: sticky;
     top: calc(var(--case-nav-top, 56px) + 48px);
     z-index: 3;
     margin: 0 0 8px;
@@ -879,19 +887,6 @@ html.zoom-open body {
     width: 100%;
     max-width: 320px;
     padding: 24px;
-  }
-
-  /* the last, orange card stays in focus for a short stretch, then leaves upwards */
-  .atj-research__grid > .atj-research__card--featured {
-    position: sticky;
-    top: calc(var(--case-nav-top, 56px) + 48px + 24vh);
-    z-index: 2;
-  }
-
-  .atj-research__grid::after {
-    content: "";
-    flex: none;
-    height: 30vh;
   }
 
   .atj-users-heading {
@@ -1284,10 +1279,15 @@ html.zoom-open body {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 56px);
-    min-height: calc(100svh - 56px);
     padding-top: 12px;
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-height: 431px) { /* a phone on its side: not stretched to the screen */
+    .page-home .hero-section {
+      min-height: calc(100vh - 56px);
+      min-height: calc(100svh - 56px);
+    }
   }
 
   .page-home .hero-card {
@@ -1371,6 +1371,11 @@ html.zoom-open body {
     cursor: zoom-in;
   }
 
+  /* the caption belongs to the picture: 8px under it, the air comes after the caption */
+  .case-dash2__pin {
+    margin-bottom: 0;
+  }
+
   .case-dash2__pin + .zoom-hint {
     margin-bottom: 24px;
   }
@@ -1403,11 +1408,6 @@ html.zoom-open body {
   #cs-challenge .atj-insight__image-frame {
     top: calc(var(--case-nav-top, 56px) + 68px);
     box-shadow: 0 0 0 20px var(--color-main-canvas);
-  }
-
-  /* Research: the orange card rests high, just under the pinned heading */
-  .atj-research__grid > .atj-research__card--featured {
-    top: calc(var(--case-nav-top, 56px) + 48px + 88px);
   }
 
   /* the orange blocks: a calmer orange and the same corners as the Uniqkey panels */
@@ -1590,11 +1590,16 @@ html.zoom-open body {
     flex-direction: column;
     justify-content: center;
     width: 100vw;
-    min-height: calc(100vh - var(--case-nav-top, 56px) - 48px);
-    min-height: calc(100svh - var(--case-nav-top, 56px) - 48px);
     margin: 0 calc(50% - 50vw);
     padding: 56px max(24px, var(--page-px));
     border-radius: 0;
+  }
+
+  @media (min-height: 431px) { /* a phone on its side: not stretched to the screen */
+    #cs-results.yoy-section[data-m-screen] > .yoy-panel.yoy-panel--accent {
+      min-height: calc(100vh - var(--case-nav-top, 56px) - 48px);
+      min-height: calc(100svh - var(--case-nav-top, 56px) - 48px);
+    }
   }
 
   /* ---------- case 06 ---------- */

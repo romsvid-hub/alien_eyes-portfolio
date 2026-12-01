@@ -14,6 +14,7 @@
 */
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(max-height: 430px)").matches) return; // as in js/reveal.js
   if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
 
   var TITLE_MS = 380;

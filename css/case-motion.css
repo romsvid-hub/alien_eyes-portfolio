@@ -112,7 +112,7 @@ html.cs-slides {
 
 /* added once the page has loaded (js/case-slides.js) */
 html.cs-slides.cs-snap {
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
 }
 
 html.cs-slides.nav-popup-open {
@@ -150,34 +150,6 @@ html.cs-slides [data-focus] {
 /* they are snap targets: no 28px rise from the scroll reveal */
 html.cs-slides [data-focus].reveal-init {
   transform: none;
-}
-
-/*
-  Each stretch of reading between two stops is one big snap area (js sizes it). An area
-  taller than the screen can be scrolled freely, so long text is never pulled anywhere.
-  The end mark is the stop for its last screenful (coming back up from the next block).
-*/
-.cs-rest,
-.cs-end,
-.cs-pin {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  pointer-events: none;
-}
-
-.cs-rest {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.cs-end {
-  scroll-snap-align: end;
-  scroll-snap-stop: always; /* or Page Down would jump past the last screenful */
-}
-
-.cs-pin {
-  scroll-snap-align: start;
 }
 
 /* ---------- B4: related case = a Home case card on the dot grid ---------- */

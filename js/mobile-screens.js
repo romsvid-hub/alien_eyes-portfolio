@@ -3,7 +3,7 @@
   - Case nav: hidden over the hero and Impact; slides in under the header once the first
     section of the case nav has reached it.
   - Entrances: parts come in once, as the reader gets to them, and are never hidden again,
-    so long sections read as usual. No scroll snapping.
+    so long sections read as usual. No scroll snapping. None on windows 430px tall or less.
       data-m-screen   a section that fills the display (css) and brings its parts in
       data-m-rise     brings its parts in, no height of its own
       data-m-piece    this element is one part
@@ -57,6 +57,7 @@
   }
 
   if (!narrow.matches || reduce.matches) return;
+  if (window.matchMedia("(max-height: 430px)").matches) return; // as in js/reveal.js
   if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
 
   var MARK = "[data-m-screen], [data-m-rise], [data-m-static], [data-m-piece]";
@@ -218,9 +219,8 @@
       var box = card.getBoundingClientRect();
       var away = Math.min(1, Math.max(0, (Math.abs(box.top + box.height / 2 - middle) - reach * 0.2) / (reach * 0.8)));
       if (card.classList.contains("atj-research__card--featured")) {
-        // the last card rests high, just under the heading: in focus until it is let go
-        var rest = parseFloat(getComputedStyle(card).top) || top;
-        if (box.top < rest - 4) away = Math.min(1, (rest - box.top) / reach);
+        // the last card has nothing after it: in focus until it goes under the heading
+        if (box.top < top - 4) away = Math.min(1, (top - box.top) / reach);
         else if (box.top <= middle) away = 0;
       }
       // never below 0.5: every card stays readable

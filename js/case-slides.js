@@ -7,16 +7,14 @@
     centred on the screen with enough air around it that nothing else shows at its stop.
   Runs before js/case-nav.js, which measures the final layout.
 
-  Stops are native CSS scroll snapping: the top of the page, Impact and every focus block.
-  The reading in between stays free: each stretch between two stops is one big snap area
-  (.cs-rest), which scrolls freely when it is taller than the screen, plus an end mark
-  (.cs-end) so that scrolling back up lands on its last screenful, not at its start. Each
-  case-nav item that is not a focus block has a stop of its own (.cs-pin).
+  Stops are native CSS scroll snapping: the top of the page, Impact and every focus block,
+  and nothing else. It is "proximity", so the reading in between and the end of the page
+  (reviews, call to action, footer) are free. In WebKit (Safari) snapping stays off: even
+  so, its End key stopped at a snap point halfway down the page.
   Snapping is switched on only after the page has loaded: while it is loading, the browser
   puts the reader back where they were (reload, Back), and snapping at that moment would
   pull them somewhere else. This script only
   - gives each focus block its air and tells case-nav.js where its stop is;
-  - places the snap areas;
   - fades the hero and Impact as they leave, lets the case nav and the first section shoot
     in after Impact, and does the same for a focus block that arrives;
   - brings a keyboard-focused element into view if its block is still faded.
@@ -28,22 +26,14 @@
   var impact = caseNav.previousElementSibling;
   if (impact === hero || !impact || impact.tagName !== "SECTION") impact = null;
   var blocks = [].slice.call(document.querySelectorAll("main [data-focus]"));
-  var anchors = [].slice
-    .call(caseNav.querySelectorAll("a[data-case-target]"))
-    .map(function (link) {
-      return document.getElementById(link.getAttribute("data-case-target"));
-    })
-    .filter(Boolean);
   if (!impact && !blocks.length) return;
 
   var next = caseNav.nextElementSibling;
   var header = document.querySelector(".site-nav");
-  var footer = document.querySelector(".site-footer");
-  if (!next || !header || !footer) return;
+  if (!next || !header) return;
 
   var root = document.documentElement;
   var query = window.matchMedia("(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
-  var marks = []; // the snap areas and end marks, reused between measurements
   var arrivals = null;
 
   var BAR = 48; // height of the case nav under the header
@@ -53,8 +43,11 @@
   var first = true;
   var observer = null;
 
+  // every WebKit browser, and only those, reports this vendor
+  var webkit = navigator.vendor === "Apple Computer, Inc.";
+
   function snapOn() {
-    if (active) root.classList.add("cs-snap");
+    if (active && !webkit) root.classList.add("cs-snap");
   }
 
   // two frames later: after the browser has restored the position and the page is laid out;
@@ -73,27 +66,6 @@
         ).then(snapOn);
       });
     });
-  }
-
-  function docTop(element) {
-    var y = 0;
-    while (element) {
-      y += element.offsetTop;
-      element = element.offsetParent;
-    }
-    return y;
-  }
-
-  function mark(index, kind, top, height) {
-    var el = marks[index];
-    if (!el) {
-      el = marks[index] = document.createElement("div");
-      el.setAttribute("aria-hidden", "true");
-    }
-    el.className = kind;
-    el.style.top = Math.round(top) + "px";
-    el.style.height = Math.max(1, Math.round(height)) + "px";
-    if (el.parentNode !== document.body) document.body.appendChild(el);
   }
 
   function px(value) {
@@ -123,46 +95,18 @@
     block.style.scrollMarginTop = BAR + outside + "px";
     // js/case-nav.js: an anchor on this block has to land on the same spot as its stop
     block.style.setProperty("--case-anchor-gap", outside + "px");
-    return outside;
   }
 
   function measure() {
-    // a header popup borrows the reviews, so the page is shorter for a while: keep the free
-    // areas as they are, or closing the popup would leave the reader higher up
+    // a header popup borrows the reviews, so the page is shorter for a while: nothing to
+    // measure until they are back
     if (root.classList.contains("nav-popup-open")) return;
     var head = header.offsetHeight;
     var room = window.innerHeight - head - BAR;
     root.style.setProperty("--cs-nav", head + "px");
-
-    var outsides = blocks.map(function (block) {
-      return giveAir(block, room);
+    blocks.forEach(function (block) {
+      giveAir(block, room);
     });
-
-    // the nav is sticky, so its natural top is read from the block above it
-    var start = impact ? docTop(impact) + impact.offsetHeight : 0;
-    var count = 0;
-    blocks.forEach(function (block, i) {
-      var top = docTop(block) - outsides[i];
-      var bottom = docTop(block) + block.offsetHeight + outsides[i];
-      if (top - start > 2) {
-        mark(count++, "cs-rest", start, top - start);
-        if (top - start > room + 1) mark(count++, "cs-end", top - 1, 1);
-      }
-      if (bottom - top > room + 2) mark(count++, "cs-end", bottom - 1, 1);
-      start = bottom - BAR;
-    });
-    var end = docTop(footer) + footer.offsetHeight;
-    mark(count++, "cs-rest", start, end - start);
-    // every case-nav item gets a stop of its own, so a jump to it is never pulled elsewhere
-    anchors.forEach(function (anchor) {
-      if (anchor.hasAttribute("data-focus")) return;
-      var gap = px(getComputedStyle(anchor).getPropertyValue("--case-anchor-gap"));
-      mark(count++, "cs-pin", docTop(anchor) - gap - BAR, 1);
-    });
-    while (marks.length > count) {
-      var extra = marks.pop();
-      if (extra.parentNode) extra.parentNode.removeChild(extra);
-    }
   }
 
   function opacityFor(top, bottom, view, navHeight) {
@@ -211,6 +155,7 @@
     impact.style.opacity = impactOpacity.toFixed(3);
     var nextOpacity = nextShown || n.top <= navHeight ? "" : "0";
     caseNav.style.opacity = nextOpacity;
+    caseNav.inert = nextOpacity === "0"; // nobody can see it: Tab must not land on it
     next.style.opacity = nextOpacity;
     if (!first && nextShown && !shown && n.top > navHeight) shootIn([caseNav, next]);
     shown = nextShown;
@@ -291,9 +236,12 @@
     window.addEventListener("resize", relayout, { passive: true });
     window.addEventListener("load", relayout);
     if ("ResizeObserver" in window) {
-      observer = new ResizeObserver(relayout);
+      // a frame later: measuring changes sizes itself, and doing that inside the observer's own
+      // callback made WebKit report "ResizeObserver loop completed with undelivered notifications"
+      observer = new ResizeObserver(function () {
+        window.requestAnimationFrame(relayout);
+      });
       observer.observe(document.querySelector("main"));
-      observer.observe(footer);
     }
     if (document.readyState === "complete") snapSoon();
     else window.addEventListener("load", snapSoon);
@@ -308,6 +256,7 @@
     root.classList.remove("cs-slides", "cs-snap");
     window.removeEventListener("load", snapSoon);
     root.style.removeProperty("--cs-nav");
+    caseNav.inert = false;
     hero.classList.remove("cs-hero");
     if (impact) {
       impact.classList.remove("cs-impact");
@@ -320,10 +269,6 @@
         block.style.removeProperty(name);
       });
     });
-    marks.forEach(function (el) {
-      if (el.parentNode) el.parentNode.removeChild(el);
-    });
-    marks = [];
     if (arrivals) arrivals.disconnect();
     window.removeEventListener("scroll", schedule);
     window.removeEventListener("resize", relayout);

@@ -27,8 +27,56 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   initNavPopups();
+  initSectionSpy();
   splitColophon();
 });
+
+/*
+  Home: the header marks Case Studies or Feedbacks while that section holds the middle of the
+  screen under the header, and nothing elsewhere. (About and the case pages carry
+  aria-current in their HTML.) To keep it from flickering on a boundary, a section has to
+  reach 24px past the middle to take over, and keeps the mark until it is 24px beyond it.
+*/
+function initSectionSpy() {
+  if (!document.body.classList.contains("page-home")) return;
+  var header = document.querySelector(".site-nav");
+  var items = ["case-studies", "feedbacks"]
+    .map(function (id) {
+      return { section: document.getElementById(id), link: header.querySelector('.nav-links__link[href$="#' + id + '"]') };
+    })
+    .filter(function (item) {
+      return item.section && item.link;
+    });
+  var HOLD = 24;
+  var current = null;
+  var frame = 0;
+
+  function update() {
+    frame = 0;
+    // a header popup borrows the reviews out of the page: keep the mark as it was
+    if (document.documentElement.classList.contains("nav-popup-open")) return;
+    var middle = (header.getBoundingClientRect().bottom + window.innerHeight) / 2;
+    var next = null;
+    items.forEach(function (item) {
+      var box = item.section.getBoundingClientRect();
+      var slack = item === current ? -HOLD : HOLD;
+      if (box.top + slack <= middle && box.bottom - slack > middle) next = item;
+    });
+    if (next === current) return;
+    if (current) current.link.removeAttribute("aria-current");
+    if (next) next.link.setAttribute("aria-current", "location");
+    current = next;
+  }
+
+  function schedule() {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule);
+  window.addEventListener("pageshow", schedule);
+  update();
+}
 
 /*
   Below 1024px "Built with Claude Code" takes a line of its own (mobile review round 2).
@@ -105,6 +153,8 @@ function initNavPopups() {
     if (activeLink) activeLink.classList.remove("is-active");
     activeLink = link;
     if (activeLink) activeLink.classList.add("is-active");
+    // while a popup is open its link is the only one marked (css/nav.css)
+    document.querySelector(".site-nav").classList.toggle("shows-popup", !!activeLink);
   }
 
   function isHomePage() {
@@ -425,3 +475,33 @@ function initNavPopups() {
     });
   });
 }
+
+/*
+  Below 1024px a keyboard-focused element must not sit under the header (or the case nav). The
+  browser centres a tall element such as a card link, which left its top under the bars.
+*/
+document.addEventListener("focusin", function (event) {
+  var target = event.target;
+  if (!window.matchMedia("(max-width: 1023px)").matches) return;
+  if (!target.matches || !target.matches(":focus-visible") || !target.closest("main, .site-footer")) return;
+  if (target.closest(".case-nav")) return;
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () {
+      // already on to the next one (Tab held down): leave the page alone
+      if (document.activeElement !== target) return;
+      var bars = 0;
+      document.querySelectorAll(".site-nav, .case-nav").forEach(function (bar) {
+        var box = bar.getBoundingClientRect();
+        if (getComputedStyle(bar).visibility !== "hidden" && box.top < 80) bars = Math.max(bars, box.bottom);
+      });
+      // where it will be once its block has finished rising into place (css/reveal.css)
+      var top = target.getBoundingClientRect().top;
+      for (var block = target; block; block = block.parentElement) {
+        if (!block.classList.contains("reveal-init")) continue;
+        var moved = getComputedStyle(block).transform;
+        if (moved && moved !== "none") top -= new DOMMatrix(moved).m42;
+      }
+      if (top < bars + 4) window.scrollBy({ top: top - bars - 16, behavior: "instant" });
+    });
+  });
+});

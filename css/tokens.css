@@ -10,6 +10,46 @@
   instance being built (see css/nav.css, css/footer.css).
 */
 
+/*
+  Scrollbars (styles in css/base.css) and the browser's own colour scheme. Dark by default;
+  the four case pages on a light canvas carry data-scheme="light" on <html>. The track of the
+  page bar is the page's background; inner scroll areas have a clear track. Thumbs keep about
+  3:1 against their track. YOY and Ridi are dark pages with their own background.
+*/
+:root {
+  color-scheme: dark;
+  --scrollbar-thumb: #665e76;
+  --scrollbar-thumb-hover: #80778f;
+  --scrollbar-track: #110e15;
+}
+
+:root[data-scheme="light"] {
+  color-scheme: light;
+  --scrollbar-thumb: #8a8a8a;
+  --scrollbar-thumb-hover: #6c6c6c;
+  --scrollbar-track: #f7f7f7;
+}
+
+:root[data-page-tone="yoy"] {
+  --scrollbar-thumb: #766e86;
+  --scrollbar-thumb-hover: #938ba4;
+  --scrollbar-track: #242424;
+}
+
+:root[data-page-tone="ridi"] {
+  --scrollbar-thumb: #6a627a;
+  --scrollbar-thumb-hover: #877f98;
+  --scrollbar-track: #151518;
+}
+
+/* dark surfaces that open over any page: the header popups and the image viewer */
+.nav-popup-overlay,
+.zoom-view {
+  color-scheme: dark;
+  --scrollbar-thumb: #665e76;
+  --scrollbar-thumb-hover: #80778f;
+}
+
 :root {
   /* Color tokens — core "Alien" palette */
   --color-black: #000000;
@@ -18,6 +58,10 @@
   --color-dark-pink: #74095f;
   --color-pink-alien: #d60dae;
   --color-purple-light: #9a73ff;
+  /* purple text in the header, also over light pages seen through it and in the phone menu:
+     4.8:1 or better there (the brand #7b61ff gives 3.4, --color-purple-light 4.2). The bar of
+     the current item stays #7b61ff: as a mark, not text, it needs 3:1 */
+  --color-nav-accent: #9b86ff;
   --color-dark-gray: #4d4a50;
   --color-subtle-text: #595959;
   --color-lines-dividers: #d9d9d9;
