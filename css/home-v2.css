@@ -6,8 +6,7 @@
   Values come from the file itself (read through the Figma MCP, 2026-11-24):
   page #110E15, one accent #7B61FF, glass = white 3.5% fill + white 9% 1px stroke +
   blur 24 + radius 32, nav = #110E15 70% + blur 16 + white 6% line, glow spheres =
-  radial #B49CFF -> #7B61FF -> transparent, 'Deco / UFO' instances (5) with their own
-  size / opacity / tilt. Animations: transform and opacity only.
+  radial #B49CFF -> #7B61FF -> transparent. Animations: transform and opacity only.
 */
 
 .page-home {
@@ -444,73 +443,6 @@
 /* transparent: the fixed dot grid shows through */
 .page-home .home-section.experience-section {
   background-color: transparent;
-}
-
-/* ---------- 'Deco / UFO' (Figma component 1134:812), absolutely placed by the content edges ---------- */
-
-.hm-ufo {
-  position: absolute;
-  z-index: 2;
-  display: none;
-  pointer-events: none;
-  overflow: visible;
-}
-
-/* the Figma positions are relative to the 1200px content centred in 1440px: only from 1440 */
-@media (min-width: 1440px) {
-  .hm-ufo {
-    display: block;
-  }
-}
-
-.hm-ufo--1 {
-  /* Figma Home 2 'Deco / UFO': 72x38.4, opacity 0.4, rotation 10deg (Figma counts counter-clockwise) */
-  width: 72px;
-  height: 38.4px;
-  left: calc(50% - 720px + 72.79px);
-  top: 73.21px;
-  opacity: 0.4;
-  transform: rotate(-10deg);
-}
-
-.hm-ufo--2 {
-  /* Figma Home 2 'Deco / UFO': 132x70.4, opacity 0.45, rotation -12deg (Figma counts counter-clockwise) */
-  width: 132px;
-  height: 70.4px;
-  left: calc(50% - 720px + 1265.88px);
-  top: 358.20px;
-  opacity: 0.45;
-  transform: rotate(12deg);
-}
-
-.hm-ufo--3 {
-  /* Figma Home 2 'Deco / UFO': 96x51.2, opacity 0.35, rotation 6deg (Figma counts counter-clockwise) */
-  width: 96px;
-  height: 51.2px;
-  left: calc(50% - 720px + 42.41px);
-  top: 1870.13px;
-  opacity: 0.35;
-  transform: rotate(-6deg);
-}
-
-.hm-ufo--4 {
-  /* Figma Home 2 'Deco / UFO': 84x44.8, opacity 0.4, rotation -6deg (Figma counts counter-clockwise) */
-  width: 84px;
-  height: 44.8px;
-  left: calc(50% - 720px + 1252.11px);
-  top: 3379.52px;
-  opacity: 0.4;
-  transform: rotate(6deg);
-}
-
-.hm-ufo--5 {
-  /* Figma Home 2 'Deco / UFO': 120x64, opacity 0.45, rotation 8deg (Figma counts counter-clockwise) */
-  width: 120px;
-  height: 64px;
-  left: calc(50% - 720px + 93.87px);
-  top: 66px;
-  opacity: 0.45;
-  transform: rotate(-8deg);
 }
 
 /* ---------- reduced motion: no drift, no tilt, spheres stay in place ---------- */

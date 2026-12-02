@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 /*
-  Home: the header marks Case Studies or Feedbacks while that section holds the middle of the
+  Home: the header marks Case Studies, About Me (Experience) or Feedbacks while that section holds the middle of the
   screen under the header, and nothing elsewhere. (About and the case pages carry
   aria-current in their HTML.) To keep it from flickering on a boundary, a section has to
   reach 24px past the middle to take over, and keeps the mark until it is 24px beyond it.
@@ -40,9 +40,13 @@ document.addEventListener("DOMContentLoaded", function () {
 function initSectionSpy() {
   if (!document.body.classList.contains("page-home")) return;
   var header = document.querySelector(".site-nav");
-  var items = ["case-studies", "feedbacks"]
-    .map(function (id) {
-      return { section: document.getElementById(id), link: header.querySelector('.nav-links__link[href$="#' + id + '"]') };
+  var items = [
+    ["case-studies", '[href$="#case-studies"]'],
+    ["experience", '[href="about"]'], // Experience is the short version of About Me
+    ["feedbacks", '[href$="#feedbacks"]']
+  ]
+    .map(function (pair) {
+      return { section: document.getElementById(pair[0]), link: header.querySelector(".nav-links__link" + pair[1]) };
     })
     .filter(function (item) {
       return item.section && item.link;

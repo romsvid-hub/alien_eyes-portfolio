@@ -272,11 +272,6 @@ html.hm-slides .page-home .experience-section .experience-heading {
   align-self: start;
 }
 
-/* the UFO stays above the heading (Figma 1134:853) with the slide's smaller top padding */
-html.hm-slides .page-home .hm-ufo--5 {
-  top: 6px;
-}
-
 /* ---------- finale: Reviews, CTA and footer on one screen ---------- */
 
 html.hm-slides .page-home .experience-section + #feedbacks {
