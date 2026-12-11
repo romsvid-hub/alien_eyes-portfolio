@@ -11,37 +11,37 @@ var reviews = [
     name: "Sanne Øst",
     role: "Chief Product Officer",
     quote:
-      "Roman is a very creative person. We worked together on the design of a password management application and came up with a great solution that was successfully launched. Roman loves to research the market and is always full of creative ideas. If you need fresh and unique eye on your product - Roman is the right person.",
+      "Roman is\u00a0a\u00a0very creative person. We\u00a0worked together on\u00a0the\u00a0design of\u00a0a\u00a0password management application and\u00a0came up\u00a0with a\u00a0great solution that was\u00a0successfully launched. Roman loves to\u00a0research the\u00a0market and\u00a0is\u00a0always full of\u00a0creative ideas. If\u00a0you\u00a0need fresh and\u00a0unique eye\u00a0on\u00a0your product - Roman is\u00a0the\u00a0right person.",
   },
   {
     name: "Natalia Zaverukha",
-    role: "Consultant in process optimization",
+    role: "Consultant in\u00a0process optimization",
     quote:
-      'Roman always clarifies business tasks and offers options, often more than one." When working with Roman, I feel that I get even more than I ordered. He listens carefully at the start and is a designer with great style and creativity.',
+      'Roman always clarifies business tasks and\u00a0offers options, often more than one." When working with Roman, I\u00a0feel that I\u00a0get\u00a0even more than I\u00a0ordered. He\u00a0listens carefully at\u00a0the\u00a0start and\u00a0is\u00a0a\u00a0designer with great style and\u00a0creativity.',
   },
   {
     name: "Igor Oleksienko",
     role: "Product Owner",
     quote:
-      "Roman has a good expertise in user experience for mobile applications, browser and desktop extensions and web sites. Always brings ideas on how to improve the use of the product. Understands the tasks well. Takes an interest in every project and task.",
+      "Roman has\u00a0a\u00a0good expertise in\u00a0user experience for\u00a0mobile applications, browser and\u00a0desktop extensions and\u00a0web\u00a0sites. Always brings ideas on\u00a0how\u00a0to\u00a0improve the\u00a0use\u00a0of\u00a0the\u00a0product. Understands the\u00a0tasks well. Takes an\u00a0interest in\u00a0every project and\u00a0task.",
   },
   {
     name: "Svitlana Leshko",
     role: "Product Owner",
     quote:
-      '"We worked together on a password management app and came up with a great solution that was successfully launched." Roman loves to research the market and is always full of creative ideas. If you need a fresh and unique eye on your product – Roman is the right person.',
+      '"We\u00a0worked together on\u00a0a\u00a0password management app\u00a0and\u00a0came up\u00a0with a\u00a0great solution that was\u00a0successfully launched." Roman loves to\u00a0research the\u00a0market and\u00a0is\u00a0always full of\u00a0creative ideas. If\u00a0you\u00a0need a\u00a0fresh and\u00a0unique eye\u00a0on\u00a0your product – Roman is\u00a0the\u00a0right person.',
   },
   {
     name: "Olga Novykova",
-    role: "CEO & Founder",
+    role: "CEO\u00a0& Founder",
     quote:
-      "We worked with Roman on the Alltogether.jobs project, where he led the UI and UX design for our platform. Roman conducted in-depth user research, helped structure complex information, and translated it into a clear product vision. He designed the system architecture and a thoughtful design system, which we are now actively implementing. We highly recommend Roman as a professional who deeply understands business needs and delivers effective solutions.",
+      "We\u00a0worked with Roman on\u00a0the\u00a0Alltogether.jobs project, where he\u00a0led\u00a0the\u00a0UI\u00a0and\u00a0UX\u00a0design for\u00a0our\u00a0platform. Roman conducted in-depth user research, helped structure complex information, and\u00a0translated it\u00a0into a\u00a0clear product vision. He\u00a0designed the\u00a0system architecture and\u00a0a\u00a0thoughtful design system, which we\u00a0are\u00a0now\u00a0actively implementing. We\u00a0highly recommend Roman as\u00a0a\u00a0professional who\u00a0deeply understands business needs and\u00a0delivers effective solutions.",
   },
   {
     name: "Taras Chudnyi",
-    role: "CTO at AllTogether.jobs",
+    role: "CTO\u00a0at\u00a0AllTogether.jobs",
     quote:
-      "Thank you so much for the collaboration – this was one of the best experiences I've had. I can say that the result exceeded my expectations )",
+      "Thank you\u00a0so\u00a0much for\u00a0the\u00a0collaboration – this was\u00a0one\u00a0of\u00a0the\u00a0best experiences I've\u00a0had. I\u00a0can\u00a0say\u00a0that the\u00a0result exceeded my\u00a0expectations )",
   },
 ];
 
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /*
     Fixed height sized to the tallest review, per Roman: quote length
-    varies a lot review to review (Taras's one-liner vs Olga's full
+    varies a lot review to review (Taras's\u00a0one-liner vs\u00a0Olga's full
     paragraph), and without this the carousel's height jumped on every
     switch, which also shifted the prev/next arrows (centered against
     the row via .reviews-carousel's align-items:center) up and down.

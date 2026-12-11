@@ -18,42 +18,42 @@
     {
       title: "Admin Portal – Groups",
       desc:
-        "A unified table view for monitoring security scores and activity across all groups. The toolbar enables quick management actions, and clicking any row opens a detailed view of that group.",
+        "A\u00a0unified table view for\u00a0monitoring security scores and\u00a0activity across all\u00a0groups. The\u00a0toolbar enables quick management actions, and\u00a0clicking any\u00a0row\u00a0opens a\u00a0detailed view of\u00a0that group.",
       src: "assets/case-uniqkey/otherscreens-v2-1-groups.webp",
       alt: "Admin Portal group table view",
     },
     {
       title: "Admin Portal – Group details",
       desc:
-        "A detailed group view with key metrics, member count, login usage, and security score, organized across tabs for easy navigation. The same consistent layout is applied across both groups and employees.",
+        "A\u00a0detailed group view with key\u00a0metrics, member count, login usage, and\u00a0security score, organized across tabs for\u00a0easy navigation. The\u00a0same consistent layout is\u00a0applied across both groups and\u00a0employees.",
       src: "assets/case-uniqkey/otherscreens-v2-2-groupdetails.webp",
       alt: "Admin Portal group detail view",
     },
     {
       title: "Admin Portal – Data sorting",
       desc:
-        "A centralized view of shared company logins, organized into groups and folders for easier access management. Structured permissions allow admins to control visibility by department or role, so employees only see credentials relevant to their work.",
+        "A\u00a0centralized view of\u00a0shared company logins, organized into groups and\u00a0folders for\u00a0easier access management. Structured permissions allow admins to\u00a0control visibility by\u00a0department or\u00a0role, so\u00a0employees only see\u00a0credentials relevant to\u00a0their work.",
       src: "assets/case-uniqkey/otherscreens-v2-3-datasorting.webp",
       alt: "Shared company logins, grouped by folder",
     },
     {
       title: "Mobile app",
       desc:
-        "A mobile home screen with saved logins organized into tabs and department folders for faster navigation. Selecting a login opens full credentials, 2FA, sharing details, and quick actions — giving users everything they need in one place.",
+        "A\u00a0mobile home screen with saved logins organized into tabs and\u00a0department folders for\u00a0faster navigation. Selecting a\u00a0login opens full credentials, 2FA, sharing details, and\u00a0quick actions — giving users everything they need in\u00a0one\u00a0place.",
       src: "assets/case-uniqkey/otherscreens-v2-4-mobileapp.webp",
       alt: "Mobile app home screen with saved logins",
     },
     {
       title: "Browser extension",
       desc:
-        "For secure access to company credentials, payments, and notes, synchronized with the mobile app for seamless authentication. The interface enables quick login actions, secure password management, advanced filtering, and real-time security monitoring in a compact, accessible workflow.",
+        "For\u00a0secure access to\u00a0company credentials, payments, and\u00a0notes, synchronized with the\u00a0mobile app\u00a0for\u00a0seamless authentication. The\u00a0interface enables quick login actions, secure password management, advanced filtering, and\u00a0real-time security monitoring in\u00a0a\u00a0compact, accessible workflow.",
       src: "assets/case-uniqkey/otherscreens-v2-5-browserext.webp",
       alt: "Browser extension credential list",
     },
     {
       title: "Partner Portal",
       desc:
-        "A centralized dashboard for managing partners, organizations, and license distribution across the ecosystem. The interface provides quick access to key metrics, detailed partner views, and organization management — streamlining product distribution and access control in one place.",
+        "A\u00a0centralized dashboard for\u00a0managing partners, organizations, and\u00a0license distribution across the\u00a0ecosystem. The\u00a0interface provides quick access to\u00a0key\u00a0metrics, detailed partner views, and\u00a0organization management — streamlining product distribution and\u00a0access control in\u00a0one\u00a0place.",
       src: "assets/case-uniqkey/otherscreens-v2-6-partnerportal.webp",
       alt: "Partner portal dashboard",
     },
