@@ -156,4 +156,9 @@ h3,
     ) {
     max-width: var(--measure);
   }
+
+  /* three blocks carry a cap of their own that is a little wider (739px, 780px): same measure */
+  main :is(.atj-research__intro, .uq2-scope__intro, .uq2-feature__body) {
+    max-width: var(--measure);
+  }
 }
