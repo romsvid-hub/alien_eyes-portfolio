@@ -130,3 +130,35 @@ h3,
 .cs-subtitle {
   margin: 0 0 8px;
 }
+
+/*
+  Measure: from 1024px running text stops at --measure (css/tokens.css), whatever the width of
+  its column. Aligned left, where the block already starts; panels and sections keep their
+  full width, only the text inside them is narrowed. Left out: headings (also those that are
+  a <p> with a heading, title, label or eyebrow class), the two lists that are card layouts, and the case heroes (their
+  widths and line breaks are set by hand; the About page keeps its text in a "hero" and is
+  included). Zero specificity (:where), so a narrower max-width a block already has still wins.
+*/
+@media (min-width: 1024px) {
+  :where(
+      main :is(p, ul, ol, blockquote, figcaption):not(
+          .h1-display,
+          .h2-section,
+          .h3-case-study,
+          .experience-list,
+          .expertise-grid,
+          [class*="__title"],
+          [class*="__heading"],
+          [class*="__label"],
+          [class*="eyebrow"],
+          [class*="-hero"]:not([class*="about-hero"]) *
+        )
+    ) {
+    max-width: var(--measure);
+  }
+
+  /* three blocks carry a cap of their own that is a little wider (739px, 780px): same measure */
+  main :is(.atj-research__intro, .uq2-scope__intro, .uq2-feature__body) {
+    max-width: var(--measure);
+  }
+}

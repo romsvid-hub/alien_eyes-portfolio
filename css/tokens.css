@@ -51,6 +51,9 @@
 }
 
 :root {
+  /* longest line of running text from 1024px (about 70 characters); see css/typography.css */
+  --measure: 720px;
+
   /* Color tokens — core "Alien" palette */
   --color-black: #000000;
   --color-white: #fffefe;
