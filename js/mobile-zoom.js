@@ -52,7 +52,7 @@
     top.className = "zoom-view__top";
     var note = document.createElement("span");
     note.className = "zoom-view__note";
-    note.textContent = "Pinch or double-tap to zoom";
+    note.textContent = "Pinch or\u00a0double-tap to\u00a0zoom";
     // drawn, not typed: the letter "x" sat below the middle of the round button
     var close = button("zoom-view__btn zoom-view__btn--close", "", "Close");
     close.innerHTML = CROSS;
@@ -98,7 +98,7 @@
 
     var rotate = document.createElement("p");
     rotate.className = "zoom-view__rotate";
-    rotate.textContent = "Rotate your phone to landscape for a larger view.";
+    rotate.textContent = "Rotate your phone to\u00a0landscape for\u00a0a\u00a0larger view.";
 
     view.appendChild(top);
     view.appendChild(stage);
@@ -212,7 +212,7 @@
       states.forEach(function (b, n) {
         b.setAttribute("aria-pressed", n === i ? "true" : "false");
       });
-      if (inSet) note.textContent = i + 1 + " / " + shots.length + (how === "set" ? "  \u00b7  swipe, pinch to zoom" : "");
+      if (inSet) note.textContent = i + 1 + " / " + shots.length + (how === "set" ? "  \u00b7  swipe, pinch to\u00a0zoom" : "");
     }
 
     function step(by) {
@@ -436,7 +436,7 @@
         opener = badge(link ? link.parentElement : frameOf(img));
       } else {
         var after = kind === "gallery" ? img.closest(".case-other-carousel__stage") : frameOf(img);
-        opener = hint("Tap to zoom", after);
+        opener = hint("Tap\u00a0to\u00a0zoom", after);
       }
       wire([img], opener);
     });
@@ -472,7 +472,7 @@
         } else {
           // a moving row keeps its caption with it, under the screens
           var moving = el.parentElement && el.parentElement.classList.contains("m-sx__pin");
-          o = hint("Tap to zoom", el.tagName === "IMG" || !moving ? frameOf(el) : el);
+          o = hint("Tap\u00a0to\u00a0zoom", el.tagName === "IMG" || !moving ? frameOf(el) : el);
         }
         var at = imgs.indexOf(first);
         o.addEventListener("click", function () {
@@ -535,7 +535,7 @@
           });
         }
       };
-      var caption = hint("Tap to zoom", pin);
+      var caption = hint("Tap\u00a0to\u00a0zoom", pin);
       function open() {
         if (narrow.matches) openViewer([shot], caption);
       }
@@ -546,7 +546,7 @@
 
     /* the questionnaire preview is live HTML: the viewer shows a still copy of all of it */
     [].forEach.call(document.querySelectorAll("[data-questionnaire]"), function (box) {
-      var caption = hint("Tap to zoom", box);
+      var caption = hint("Tap\u00a0to\u00a0zoom", box);
       function open() {
         if (!narrow.matches) return;
         var copy = box.cloneNode(true);
@@ -570,7 +570,7 @@
     [].forEach.call(document.querySelectorAll("[data-zoom-compare]"), function (box) {
       var images = box.querySelectorAll("img");
       if (images.length < 2) return;
-      var caption = hint("Zoom to compare", box);
+      var caption = hint("Zoom to\u00a0compare", box);
       caption.className += " zoom-hint--button";
       caption.addEventListener("click", function () {
         if (narrow.matches) openViewer([shotOf(images[0], "Before"), shotOf(images[1], "After")], caption, "states");

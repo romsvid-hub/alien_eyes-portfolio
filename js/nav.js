@@ -331,7 +331,7 @@ function initNavPopups() {
         href: "https://www.linkedin.com/in/romsvid/",
         icon: "assets/icons/social-linkedin.svg",
         title: "LinkedIn",
-        desc: "My full experience, projects and recommendations.",
+        desc: "My\u00a0full experience, projects and\u00a0recommendations.",
         external: true,
         primary: true,
       },
@@ -339,7 +339,7 @@ function initNavPopups() {
         href: "https://t.me/Rmsddddd",
         icon: "assets/icons/social-telegram.svg",
         title: "Telegram",
-        desc: "Fastest way to reach me directly.",
+        desc: "Fastest way\u00a0to\u00a0reach me\u00a0directly.",
         external: true,
       },
       {

@@ -162,3 +162,55 @@ h3,
     max-width: var(--measure);
   }
 }
+
+/*
+  Last line: no single word left alone (text-wrap: pretty; a browser without it wraps as before).
+  Only the main running text of the case studies and About. Not applied to headings, heroes (they
+  have their own, css/case-meta.css), short descriptions, captions, notes, labels, cards, quotes
+  and reviews, feature / screen / contribution descriptions, the "other screens" carousel,
+  Experience rows, buttons, tags, lists, or Home. No forced gluing of the last two words.
+*/
+body:not(.page-home) main :is(p.body-main, p.body-large, .case-shift__text, .uq2-results__lead, .atj2-results__lead):not(
+    :is(
+        [class*="card"],
+        [class*="hero"],
+        [class*="caption"],
+        [class*="note"],
+        [class*="label"],
+        [class*="testimonial"],
+        [class*="painpoint"],
+        [class*="facts"],
+        [class*="keychange"],
+        [class*="exp"],
+        [class*="feature"],
+        [class*="screens"],
+        [class*="-contrib__"],
+        .review-slide,
+        .cta-section,
+        .case-other-carousel,
+        .atj2-notif__title,
+        .atj2-q-card
+      ),
+    :is(
+        [class*="card"],
+        [class*="hero"],
+        [class*="caption"],
+        [class*="note"],
+        [class*="label"],
+        [class*="testimonial"],
+        [class*="painpoint"],
+        [class*="facts"],
+        [class*="keychange"],
+        [class*="exp"],
+        [class*="feature"],
+        [class*="screens"],
+        [class*="-contrib__"],
+        .review-slide,
+        .cta-section,
+        .case-other-carousel,
+        .atj2-notif__title,
+        .atj2-q-card
+      ) *
+  ) {
+  text-wrap: pretty;
+}
