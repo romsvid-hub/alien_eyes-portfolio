@@ -833,6 +833,13 @@
   font-weight: 700;
 }
 
+/* Results: the closing sentences keep their own line on desktop */
+@media (min-width: 1024px) {
+  .case-shift__last {
+    display: block;
+  }
+}
+
 .case-shift__footnote {
   font-family: var(--font-body);
   font-size: 13px;
