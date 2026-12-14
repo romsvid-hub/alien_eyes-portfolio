@@ -791,7 +791,8 @@
   flat 16px instead of stacking to 24px. Only the two body lines get
   their own smaller 8px gap between each other.
 */
-.case-shift--panel .case-shift__text + .case-shift__text {
+.case-shift--panel .case-shift__text + .case-shift__text,
+.case-shift--panel-results .case-shift__text + .case-shift__text {
   margin-top: 8px;
 }
 
