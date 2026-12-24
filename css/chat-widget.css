@@ -1,0 +1,471 @@
+/*
+  Portfolio chat widget (js/chat-widget.js). Colours are tokens from css/tokens.css only;
+  translucency is a token mixed with transparent. Radii and shadow follow css/nav.css.
+  z-index 150: above the page and the case nav, below the header popups and the image viewer.
+*/
+.aec {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 150;
+  color-scheme: dark;
+  color: var(--color-white);
+  font: 400 14px/1.5 var(--font-body);
+  letter-spacing: var(--body-main-letter-spacing);
+  text-align: left;
+}
+
+.aec *,
+.aec *::before,
+.aec *::after {
+  box-sizing: border-box;
+}
+
+.aec [hidden] {
+  display: none !important;
+}
+
+.aec button,
+.aec textarea {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.aec button {
+  padding: 0;
+  cursor: pointer;
+}
+
+.aec button:disabled,
+.aec textarea:disabled {
+  cursor: not-allowed;
+}
+
+.aec a {
+  color: inherit;
+}
+
+.aec p {
+  margin: 0;
+}
+
+.aec :focus-visible {
+  outline: 2px solid var(--color-purple-light);
+  outline-offset: 2px;
+}
+
+.aec .aec__launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 22px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  font: 600 15px var(--font-display);
+  background: var(--color-cta-contact);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-black) 35%, transparent);
+  transition: background-color 0.15s ease;
+}
+
+.aec .aec__launcher:hover {
+  background: var(--color-cta-contact-hover);
+}
+
+.aec__launcher svg {
+  width: 22px;
+  height: 22px;
+}
+
+.aec__panel {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: min(632px, calc(100vh - 48px));
+  overflow: hidden;
+  border: 1px solid var(--color-dark-gray);
+  border-radius: 16px;
+  background: var(--color-bg-4);
+  box-shadow: 0 24px 64px color-mix(in srgb, var(--color-black) 50%, transparent);
+}
+
+.aec.is-expanded .aec__panel {
+  width: min(640px, calc(100vw - 48px));
+  height: calc(100vh - 48px);
+}
+
+.aec__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 14px 16px;
+  border-bottom: 1px solid var(--color-dark-gray);
+  background: var(--color-bg-1);
+}
+
+.aec__avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+}
+
+.aec__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.aec__name {
+  display: block;
+  font: 700 15px/1.3 var(--font-display);
+}
+
+.aec__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-gray-on-dark);
+}
+
+.aec__status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-aqua-eyes);
+}
+
+.aec__status.is-off::before {
+  background: var(--color-gray-on-dark);
+}
+
+.aec__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.aec__icon:hover {
+  background: var(--color-dark-gray);
+}
+
+.aec__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.aec__log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.aec__list,
+.aec__tail {
+  display: contents;
+}
+
+.aec__msg {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 84%;
+}
+
+.aec__msg b {
+  font: 600 12px/1.5 var(--font-body);
+  color: var(--color-gray-on-dark);
+}
+
+.aec__msg p {
+  padding: 10px 14px;
+  border: 1px solid var(--color-dark-gray);
+  border-radius: 4px 16px 16px 16px;
+  background: var(--color-bg-1);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.aec__msg p a {
+  color: var(--color-purple-light);
+}
+
+.aec__msg.is-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.aec__msg.is-user p {
+  border-color: transparent;
+  border-radius: 16px 4px 16px 16px;
+  background: var(--color-cta-contact);
+}
+
+.aec__chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aec .aec__chip {
+  padding: 7px 12px;
+  border: 1px solid var(--color-dark-gray);
+  border-radius: 999px;
+  background: none;
+  font-size: 13px;
+  text-align: left;
+}
+
+.aec .aec__chip:hover {
+  border-color: var(--color-cta-purple);
+  color: var(--color-purple-light);
+}
+
+.aec__dots {
+  display: inline-flex;
+  gap: 5px;
+  padding: 4px 0;
+}
+
+.aec__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-purple-light);
+  animation: aec-blink 1.2s infinite;
+}
+
+.aec__dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.aec__dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes aec-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.aec__note {
+  flex: none;
+  padding: 12px 14px;
+  border: 1px solid var(--color-dark-gray);
+  border-radius: 12px;
+  background: var(--color-bg-1);
+}
+
+.aec__note.is-alert {
+  border-color: var(--color-pink-alien);
+}
+
+.aec__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aec .aec__actions > * {
+  padding: 6px 12px;
+  border: 1px solid var(--color-dark-gray);
+  border-radius: 6px;
+  background: none;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.aec .aec__actions > *:hover {
+  border-color: var(--color-cta-purple);
+  color: var(--color-purple-light);
+}
+
+.aec .aec__actions > .is-primary {
+  border-color: transparent;
+  background: var(--color-cta-contact);
+  font-weight: 600;
+}
+
+.aec .aec__actions > .is-primary:hover {
+  background: var(--color-cta-contact-hover);
+  color: var(--color-white);
+}
+
+.aec__foot {
+  margin: 0;
+  padding: 8px 16px 12px;
+  border-top: 1px solid var(--color-dark-gray);
+}
+
+.aec__cta-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.aec .aec__cta {
+  font: 600 13px/1.5 var(--font-display);
+  color: var(--color-purple-light);
+  text-decoration: none;
+}
+
+.aec .aec__cta:hover {
+  text-decoration: underline;
+}
+
+.aec__field {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border: 1px solid var(--color-light-gray);
+  border-radius: 12px;
+  background: var(--color-dark-alien);
+}
+
+.aec__field:focus-within {
+  border-color: var(--color-purple-light);
+}
+
+.aec__field.is-near {
+  border-color: var(--color-pink-alien);
+}
+
+.aec__field.is-disabled {
+  border-color: var(--color-dark-gray);
+  opacity: 0.7;
+}
+
+.aec .aec__field textarea {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  max-height: 96px;
+  padding: 7px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  line-height: 22px;
+  resize: none;
+}
+
+.aec__field textarea::placeholder {
+  color: var(--color-gray-on-dark);
+}
+
+.aec .aec__send {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-cta-contact);
+  font-size: 18px;
+}
+
+.aec .aec__send:hover:not(:disabled) {
+  background: var(--color-cta-contact-hover);
+}
+
+.aec .aec__send:disabled {
+  background: var(--color-dark-gray);
+  color: var(--color-gray-on-dark);
+}
+
+.aec__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-gray-on-dark);
+}
+
+.aec__count {
+  flex: none;
+}
+
+.aec__count.is-near {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+/* phones: a launcher closer to the edge and a full-screen sheet */
+@media (max-width: 767px) {
+  .aec {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .aec.is-open {
+    inset: 0;
+  }
+
+  .aec.is-open .aec__panel {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .aec__head {
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
+
+  .aec__foot {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .aec__size {
+    display: none !important;
+  }
+
+  /* 16px: iOS zooms into smaller fields */
+  .aec .aec__field textarea {
+    font-size: 16px;
+  }
+
+  html.aec-lock {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aec__dots i {
+    animation: none;
+  }
+}
+
+@media print {
+  .aec {
+    display: none;
+  }
+}
