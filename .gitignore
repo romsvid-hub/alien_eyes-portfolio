@@ -10,3 +10,6 @@ Uniqkey 1 Images/
 low_draw_files/
 yoy/
 Ridi/
+
+# Chatbot knowledge base: never publish (public repo)
+knowledge-base/

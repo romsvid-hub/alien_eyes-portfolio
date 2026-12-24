@@ -143,7 +143,6 @@
     /* Figma 982:23807: media column 625px + 24px gap + text column 631px (583px after the 48px inset) */
     gap: 24px;
     padding: 24px 0;
-    /* was: 557px (F4: 673px as in Figma 982:23807) */
     min-height: 673px;
     /* Card capped at Figma's own 1280px frame width and centered, same
        pattern as ATJ2 — page-px stops mattering once this max-width

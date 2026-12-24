@@ -42,7 +42,7 @@ a[data-shimmer-auto][data-text]::after {
 }
 
 a[data-shimmer-auto].is-shimmering::after {
-  /* 3 passes, then it stops (was: endless). It plays again when the section comes into view again. */
+  /* 3 passes, then it stops. It plays again when the section comes into view again. */
   animation: case-link-shimmer 1500ms ease-in-out 3;
 }
 

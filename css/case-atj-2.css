@@ -68,7 +68,6 @@
    Facts-specific override, not a change to .atj2-section itself. */
 .atj2-section:has(> .atj2-facts) {
   padding-top: 70px;
-  /* was: 32px (Roman, 2026-11-23: more room under the Impact blocks) */
   padding-bottom: var(--space-block);
 }
 
@@ -380,7 +379,6 @@
      top line instead of centered against the whole 3-line block. */
   align-items: center;
   gap: 8px;
-  /* was: 24px (R/F1: lead -> data block is 48px = 24 gap + 24 block padding) */
   margin-top: 0;
 }
 
@@ -932,7 +930,6 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  /* was: 32px (Roman, 2026-11-23: text -> image 48px everywhere) */
   margin-bottom: var(--space-block);
 }
 
@@ -1072,7 +1069,7 @@
 }
 
 /* text -> its image / mockup: 48px (--space-block). The block's own gap is 12px,
-   so +36. was: 12px (Roman, 2026-11-23: more room under every caption) */
+   so +36. */
 .atj2-solution__media-block > p + * {
   margin-top: calc(var(--space-block) - 12px);
 }

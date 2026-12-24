@@ -1144,7 +1144,7 @@
 }
 
 .atj-jobcard-showcase__note a.is-shimmering::after {
-  animation: atj-link-shimmer 1500ms ease-in-out 3; /* was: infinite */
+  animation: atj-link-shimmer 1500ms ease-in-out 3;
 }
 
 @keyframes atj-link-shimmer {
@@ -1234,7 +1234,6 @@
 .atj-jobcard__pin-inner {
   display: flex;
   flex-direction: column;
-  /* was: 48px (Roman, 2026-11-23: more room under "The card is designed so candidates ...") */
   gap: var(--space-section);
 }
 

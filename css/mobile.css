@@ -1260,19 +1260,6 @@ html.zoom-open body {
     align-self: center;
   }
 
-  /* ---------- footer ---------- */
-
-  .site-footer__sep,
-  .site-footer__dot {
-    display: none;
-  }
-
-  .site-footer__colophon,
-  .site-footer__made,
-  .site-footer__claude {
-    display: block;
-  }
-
   /* ---------- Home: the hero fills the screen of the phone ---------- */
 
   .page-home .hero-section {

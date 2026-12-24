@@ -124,7 +124,6 @@
 @media (min-width: 1024px) {
   .case-hero {
     border-radius: 48px;
-    /* was: 653px (F4: 673px as in Figma 982:24288) */
     min-height: 673px;
     /* Figma: mockup on the left, text column from x=652 of the 1280px card
        (50.94%), 48px right inset => 580px wide Case meta block. The block

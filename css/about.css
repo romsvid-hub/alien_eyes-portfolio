@@ -19,7 +19,6 @@
   not flush with the 80px page margin used everywhere else.
 */
 .about-hero__inner {
-  /* was: 739px (Roman widened the text column in Figma 999:37342: 930px) */
   max-width: 930px;
   margin: 0 auto;
   display: flex;
@@ -102,7 +101,7 @@
 
 /*
   Reviews now follow the Experience band, 80px below it (Figma: band ends
-  1858, Reviews start 1938). was: 60px directly under the photo strip.
+  1858, Reviews start 1938).
 */
 .about-page .experience-section + .case-reviews-cta {
   padding-top: var(--space-section);
