@@ -25,10 +25,10 @@
       name: "Roman's AI assistant",
       status: "Usually replies instantly",
       offlineStatus: "Unavailable",
-      greeting: "Hi! I'm Roman's AI assistant, not Roman himself. Ask about his work, process, or experience — or I can connect you with Roman directly.",
-      chips: ["How did he redesign a security admin portal?", "How does he hand off to developers?", "Is Roman open to new roles?", "Can Roman design and launch my product?"],
+      greeting: "Hi! I'm an AI assistant trained by Roman. Ask me about his experience, process, or projects. If you want to talk to Roman directly, I can connect you.",
+      chips: ["How does Roman approach a product?", "How does Roman hand off to developers?", "Is Roman open to new roles?", "Can Roman design and launch my product?"],
       placeholder: "Ask anything about Roman…",
-      limit: "You've hit the message limit for now — message Roman directly on Telegram.",
+      limit: "You've hit the message limit for now. Message Roman directly on Telegram.",
       offline: "The assistant is resting. Meanwhile, explore the site or reach Roman directly.",
       error: "Something went wrong. Try again, or reach Roman on Telegram.",
       loading: "Waking up…",
@@ -49,8 +49,8 @@
       name: "AI-асистент Романа",
       status: "Зазвичай відповідає миттєво",
       offlineStatus: "Недоступний",
-      greeting: "Вітаю! Я AI-асистент Романа, а не сам Роман. Запитайте про його роботу, процес чи досвід, або я підкажу, як зв’язатися з Романом напряму.",
-      chips: ["Як він переробив адмін-портал з кібербезпеки?", "Як він передає дизайн розробникам?", "Чи відкритий Роман до нових пропозицій?", "Чи може Роман спроєктувати й запустити мій продукт?"],
+      greeting: "Привіт! Я AI-асистент, навчений Романом. Запитайте про його досвід, процес чи проєкти. Якщо хочете поговорити з Романом напряму, я допоможу зв'язатися.",
+      chips: ["Як Роман підходить до роботи з продуктом?", "Як Роман передає роботу розробникам?", "Чи відкритий Роман до нової роботи?", "Чи може Роман розробити й запустити мій продукт?"],
       placeholder: "Запитайте що завгодно про Романа…",
       limit: "Ліміт повідомлень поки вичерпано. Напишіть Роману напряму в Telegram.",
       offline: "Асистент відпочиває. А поки перегляньте сайт або зв’яжіться з Романом напряму.",
@@ -68,7 +68,9 @@
       send: "Надіслати повідомлення",
     },
   };
-  var t = /^uk/i.test(document.documentElement.lang) ? COPY.uk : COPY.en;
+  // Ukrainian for a Ukrainian page or browser, English for everyone else
+  var ukrainian = /^uk/i.test(document.documentElement.lang) || /^uk/i.test((navigator.languages || [])[0] || navigator.language || "");
+  var t = ukrainian ? COPY.uk : COPY.en;
   var phone = window.matchMedia("(max-width: 767px)");
 
   function icon(path) {
@@ -179,8 +181,12 @@
     var lastMessage = chat.messages[chat.messages.length - 1];
     var answered = view === "" && lastMessage && lastMessage.role === "assistant";
     // suggested questions: all of them at the start, then those not asked yet, under the latest answer
-    var questions = t.chips.filter(function (question) {
-      return !chat.messages.some(function (m) { return m.role === "user" && m.content === question; });
+    // after the visitor has written, the chips follow the language of the last question
+    var asked = chat.messages.filter(function (m) { return m.role === "user"; });
+    var lastAsked = asked[asked.length - 1];
+    var set = !lastAsked ? t : /[а-яіїєґ]/i.test(lastAsked.content) ? COPY.uk : COPY.en;
+    var questions = set.chips.filter(function (question, i) {
+      return !asked.some(function (m) { return m.content === COPY.en.chips[i] || m.content === COPY.uk.chips[i]; });
     });
     if (questions.length && (answered || (!lastMessage && view === ""))) {
       var chips = el("div", "aec__chips");
@@ -312,6 +318,7 @@
 
   function mount(logo) {
     root = el("div", "aec");
+    root.lang = ukrainian ? "uk" : "en";
     root.innerHTML =
       '<button type="button" class="aec__launcher" aria-haspopup="dialog">' + ICONS.chat + '<span class="aec__launch"></span></button>' +
       '<section class="aec__panel" role="dialog" tabindex="-1" hidden>' +
