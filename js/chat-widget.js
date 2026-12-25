@@ -68,9 +68,7 @@
       send: "Надіслати повідомлення",
     },
   };
-  // Ukrainian for a Ukrainian page or browser, English for everyone else
-  var ukrainian = /^uk/i.test(document.documentElement.lang) || /^uk/i.test((navigator.languages || [])[0] || navigator.language || "");
-  var t = ukrainian ? COPY.uk : COPY.en;
+  var t = /^uk/i.test(document.documentElement.lang) ? COPY.uk : COPY.en;
   var phone = window.matchMedia("(max-width: 767px)");
 
   function icon(path) {
@@ -181,16 +179,17 @@
     var lastMessage = chat.messages[chat.messages.length - 1];
     var answered = view === "" && lastMessage && lastMessage.role === "assistant";
     // suggested questions: all of them at the start, then those not asked yet, under the latest answer
-    // after the visitor has written, the chips follow the language of the last question
+    // English first: the chips turn Ukrainian only under a Ukrainian answer, which the bot
+    // gives only to a Ukrainian question
     var asked = chat.messages.filter(function (m) { return m.role === "user"; });
-    var lastAsked = asked[asked.length - 1];
-    var set = !lastAsked ? t : /[а-яіїєґ]/i.test(lastAsked.content) ? COPY.uk : COPY.en;
+    var set = answered && /[а-яіїєґ]/i.test(lastMessage.content) ? COPY.uk : t;
     var questions = set.chips.filter(function (question, i) {
       return !asked.some(function (m) { return m.content === COPY.en.chips[i] || m.content === COPY.uk.chips[i]; });
     });
     if (questions.length && (answered || (!lastMessage && view === ""))) {
       var chips = el("div", "aec__chips");
       chips.setAttribute("aria-live", "off");
+      chips.lang = set === COPY.uk ? "uk" : "en";
       questions.forEach(function (question) {
         var chip = el("button", "aec__chip", question);
         chip.type = "button";
@@ -318,7 +317,6 @@
 
   function mount(logo) {
     root = el("div", "aec");
-    root.lang = ukrainian ? "uk" : "en";
     root.innerHTML =
       '<button type="button" class="aec__launcher" aria-haspopup="dialog">' + ICONS.chat + '<span class="aec__launch"></span></button>' +
       '<section class="aec__panel" role="dialog" tabindex="-1" hidden>' +
