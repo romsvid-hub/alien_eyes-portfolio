@@ -1,10 +1,10 @@
 /*
   Case nav / Sticky — Figma component 987:4210 (file DU3fuTo8QXIJ0uMcI3jh91).
 
-  A section nav shared by every case page. Sits in the page flow right under the hero
-  (under the Impact block where a case has one) and sticks under the site header when
-  scrolled to it (position: sticky; top = header height, set by js/case-nav.js as
-  --case-nav-top). It has one look everywhere, the standard component on dark glass:
+  A section nav shared by every case page. Fixed under the site header (top = header
+  height, set by js/case-nav.js as --case-nav-top), hidden until the Impact block (Ridi:
+  the hero) has gone past; without JS it sits in the flow and sticks. It has one look
+  everywhere, the standard component on dark glass:
   "<- Home" + divider on the left, the items, the case role on the right. (The former
   in-page "Agenda:" form was removed, Roman, 2026-11-26.) Active underline = case accent.
 */
@@ -39,6 +39,51 @@
   /* the row can scroll sideways on narrow screens; hide the scrollbar */
   overflow-x: auto;
   scrollbar-width: none;
+}
+
+/* With JS (js/case-nav.js, Roman 2026-12-26): fixed under the header, out of the flow, and
+   away until Impact has gone past. It then slides down from under the header */
+html.cs-nav-fixed .case-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: auto;
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out,
+    visibility 0s 220ms;
+}
+
+html.cs-nav-fixed .case-nav.is-shown {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease-out;
+}
+
+html.cs-nav-fixed .case-nav-spacer {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.cs-nav-fixed .case-nav,
+  html.cs-nav-fixed .case-nav.is-shown {
+    transform: none;
+    transition:
+      opacity 180ms ease-out,
+      visibility 0s 180ms;
+  }
+
+  html.cs-nav-fixed .case-nav.is-shown {
+    transition: opacity 180ms ease-out;
+  }
 }
 
 .case-nav::-webkit-scrollbar {

@@ -686,8 +686,22 @@
 }
 
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  /* fades only */
   html.m-nav .case-nav,
-  html.m-nav .case-nav.is-shown,
+  html.m-nav .case-nav.is-shown {
+    transform: none;
+  }
+
+  html.m-nav .case-nav {
+    transition:
+      opacity 180ms ease-out,
+      visibility 0s 180ms;
+  }
+
+  html.m-nav .case-nav.is-shown {
+    transition: opacity 180ms ease-out;
+  }
+
   .nav-scrim {
     transition: none;
   }

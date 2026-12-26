@@ -19,15 +19,10 @@
   // only these become links inside a reply
   var LINKS = /(https:\/\/t\.me\/Rmsddddd|(?:https:\/\/)?(?:www\.)?linkedin\.com\/in\/romsvid\/?|svidddrommm25@gmail\.com|(?:https:\/\/)?alieneyes\.ink(?:\/[\w\/.#-]*[\w\/])?|(?:https:\/\/)?github\.com\/romsvid-hub\/job-card-tailwind)/g;
 
-  // The questions offered inside each case, after Impact and after Results. Change them here.
-  var CASE_QUESTIONS = {
-    "case-uniqkey": ["How did you find where admins got lost?", "How were these results measured?"],
-    "case-uniqkey-2": ["What did the first iteration miss?", "How did you fix missed notifications?"],
-    "case-atj": ["Why put accessibility tags on the job card?", "What would you do differently?"],
-    "case-atj-2": ["Why two separate tracks?", "What would you do differently?"],
-    "case-yoy": ["Why separate tickets from sales?", "What payment problems did you find?"],
-    "case-ridi": ["How does it warn riders who don't look at the screen?", "What did your survey show?"],
-  };
+  // Which case this is, if any: its questions are suggested, and every question typed here
+  // names it, so that the assistant knows what "this case" is. The questions: js/case-questions.js
+  var PAGE = (/\/(case-[a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname) || [])[1];
+  var QUESTIONS = (window.CASE_QUESTIONS || {})[PAGE || "general"] || [];
 
   var COPY = {
     en: {
@@ -36,11 +31,16 @@
       status: "Usually replies instantly",
       offlineStatus: "Unavailable",
       greeting: "Hi! I'm an AI assistant trained by Roman. Ask me about his experience, process, or projects. If you want to talk to Roman directly, I can connect you.",
-      chips: ["How does Roman approach a product?", "How does Roman hand off to developers?", "Is Roman open to new roles?", "Can Roman design and launch my product?"],
+      greetingCase: "Hi! I'm an AI assistant trained by Roman. Ask me about this case or anything else about Roman.",
+      cardTitle: "Questions about this case?",
+      cardRegion: "Questions about this case",
+      cardBy: "Answered by my AI assistant",
+      cardOther: "Ask something else →",
+      cardClose: "Collapse questions",
       placeholder: "Ask anything about Roman…",
       limit: "You've hit the message limit for now. Message Roman directly on Telegram.",
       offline: "The assistant is resting. Meanwhile, explore the site or reach Roman directly.",
-      error: "Something went wrong. Try again, or reach Roman on Telegram.",
+      error: "Assistant is unavailable right now.",
       loading: "Waking up…",
       disclaimer: "AI assistant · may be imperfect",
       cta: "Talk to Roman →",
@@ -60,11 +60,16 @@
       status: "Зазвичай відповідає миттєво",
       offlineStatus: "Недоступний",
       greeting: "Привіт! Я AI-асистент, навчений Романом. Запитайте про його досвід, процес чи проєкти. Якщо хочете поговорити з Романом напряму, я допоможу зв'язатися.",
-      chips: ["Як Роман підходить до роботи з продуктом?", "Як Роман передає роботу розробникам?", "Чи відкритий Роман до нової роботи?", "Чи може Роман розробити й запустити мій продукт?"],
+      greetingCase: "Привіт! Я AI-асистент, навчений Романом. Запитайте про цей кейс або будь-що інше про Романа.",
+      cardTitle: "Питання про цей кейс?",
+      cardRegion: "Питання про цей кейс",
+      cardBy: "Відповідає мій AI-асистент",
+      cardOther: "Запитати інше →",
+      cardClose: "Згорнути питання",
       placeholder: "Запитайте що завгодно про Романа…",
       limit: "Ліміт повідомлень поки вичерпано. Напишіть Роману напряму в Telegram.",
       offline: "Асистент відпочиває. А поки перегляньте сайт або зв’яжіться з Романом напряму.",
-      error: "Щось пішло не так. Спробуйте ще раз або напишіть Роману в Telegram.",
+      error: "Асистент зараз недоступний.",
       loading: "Прокидаюсь…",
       disclaimer: "AI-асистент · може помилятися",
       cta: "Написати Роману →",
@@ -125,8 +130,11 @@
   var checked = false;
   var shown = 0;
   var root, launcher, panel, log, list, tail, field, input, send, counter, status, size, ctaRow;
-  // where the focus goes back to when the chat is closed, if not to the launcher
-  var opener = null;
+  // the card with the case questions that grows out of the launcher, while it is there
+  var card = null;
+  var cardFrom = 0;
+  var logoUrl = "";
+  var roomForCard = window.matchMedia("(min-width: 768px) and (min-height: 500px)");
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -186,7 +194,7 @@
   function render() {
     // messages are only appended, so screen readers hear the new one and not the whole log
     if (chat.messages.length < shown) { list.textContent = ""; shown = 0; }
-    if (!list.firstChild) list.appendChild(message("assistant", t.greeting));
+    if (!list.firstChild) list.appendChild(message("assistant", PAGE ? t.greetingCase : t.greeting));
     chat.messages.slice(shown).forEach(function (m) { list.appendChild(message(m.role, m.content)); });
     shown = chat.messages.length;
 
@@ -198,7 +206,8 @@
       var retry = el("button", "", t.retry);
       retry.type = "button";
       retry.addEventListener("click", function () { input.focus(); request(); });
-      tail.appendChild(note(t.error, [retry, cta()], true));
+      var mail = linkTo(CONTACTS[0][0], CONTACTS[0][1]);
+      tail.appendChild(note(t.error, [retry, mail, cta()], true));
     }
     if (view === "limit") tail.appendChild(note(t.limit, [cta()]));
     if (view === "offline") {
@@ -206,22 +215,20 @@
     }
     var lastMessage = chat.messages[chat.messages.length - 1];
     var answered = view === "" && lastMessage && lastMessage.role === "assistant";
-    // suggested questions: all of them at the start, then those not asked yet, under the latest answer
-    // English first: the chips turn Ukrainian only under a Ukrainian answer, which the bot
-    // gives only to a Ukrainian question
-    var asked = chat.messages.filter(function (m) { return m.role === "user"; });
-    var set = answered && /[а-яіїєґ]/i.test(lastMessage.content) ? COPY.uk : t;
-    var questions = set.chips.filter(function (question, i) {
-      return !asked.some(function (m) { return m.content === COPY.en.chips[i] || m.content === COPY.uk.chips[i]; });
-    });
+    // suggested questions: all of this page's at the start, then those not asked yet, under
+    // the latest answer. English first: they turn Ukrainian only under a Ukrainian answer,
+    // which the bot gives only to a Ukrainian question
+    var uk = answered && /[а-яіїєґ]/i.test(lastMessage.content);
+    var questions = unused(QUESTIONS);
     if (questions.length && (answered || (!lastMessage && view === ""))) {
       var chips = el("div", "aec__chips");
       chips.setAttribute("aria-live", "off");
-      chips.lang = set === COPY.uk ? "uk" : "en";
-      questions.forEach(function (question) {
+      chips.lang = uk || t === COPY.uk ? "uk" : "en";
+      questions.forEach(function (item) {
+        var question = chips.lang === "uk" ? item.uk : item.label;
         var chip = el("button", "aec__chip", question);
         chip.type = "button";
-        chip.addEventListener("click", function () { ask(question, true); });
+        chip.addEventListener("click", function () { ask(chips.lang === "uk" ? item.uk : item.prompt, true); });
         chips.appendChild(chip);
       });
       tail.appendChild(chips);
@@ -285,7 +292,7 @@
     view = "typing";
     render();
     var messages = chat.messages.slice(-12).map(function (m) {
-      // a question asked from a case names it, so that the answer is about that case
+      // a question asked on a case page names it, so that "this case" means something
       return m.role === "user" ? { role: m.role, content: m.content, case: m.case } : { role: m.role, content: m.content, sig: m.sig };
     });
     fetchJson(API + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: messages }) }, 45000)
@@ -302,10 +309,10 @@
       .finally(render);
   }
 
-  function ask(text, fromChip, caseSlug) {
+  function ask(text, fromChip) {
     text = text.trim();
     if (!text || (view !== "" && view !== "error")) return;
-    chat.messages.push({ role: "user", content: text.slice(0, MAX), case: caseSlug });
+    chat.messages.push({ role: "user", content: text.slice(0, MAX), case: PAGE });
     save();
     if (!flag("aec-asked")) {
       setFlag("aec-asked");
@@ -317,12 +324,20 @@
     request();
   }
 
+  // the questions that have not been asked yet, on any page
+  function unused(items) {
+    return items.filter(function (item) {
+      return !chat.messages.some(function (m) { return m.role === "user" && (m.content === item.prompt || m.content === item.uk); });
+    });
+  }
+
   function setOpen(open, focus) {
     chat.open = open;
     save();
     if (open) {
       setFlag("aec-opened");
       launcher.classList.remove("is-shining");
+      removeCard(true);
     }
     root.classList.toggle("is-open", open);
     panel.hidden = !open;
@@ -338,10 +353,8 @@
       // on phones a focused field would bring the keyboard up over the greeting
       if (focus) (phone.matches ? size.nextElementSibling : input).focus();
     } else if (focus) {
-      var back = opener && opener.isConnected ? opener : launcher;
-      back.focus({ preventScroll: true });
+      launcher.focus({ preventScroll: true });
     }
-    if (!open) opener = null;
   }
 
   function setExpanded(expanded) {
@@ -360,7 +373,7 @@
     if (reduce.matches || shineTimer) return;
     shineTimer = setTimeout(function () {
       shineTimer = 0;
-      if (flag("aec-shine") || flag("aec-opened") || chat.open || chat.messages.length || launcher.classList.contains("is-away")) return;
+      if (flag("aec-shine") || flag("aec-opened") || chat.open || card || chat.messages.length || launcher.classList.contains("is-away")) return;
       setFlag("aec-shine");
       launcher.classList.add("is-shining");
     }, ms);
@@ -423,50 +436,125 @@
     window.addEventListener("resize", onScroll);
   }
 
-  // "Questions about this case?" right after Impact (Ridi has none: after the hero) and after Results
-  function caseBlocks() {
-    var page = /\/(case-[a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname);
-    var questions = page && CASE_QUESTIONS[page[1]];
-    var main = document.querySelector("main");
-    if (!questions || !main) return;
-    var nav = main.querySelector("[data-case-nav]");
-    var accent = nav ? getComputedStyle(nav).getPropertyValue("--case-accent") : "";
-    [main.querySelector("[data-m-impact]") || main.firstElementChild, document.getElementById("cs-results")].forEach(function (anchor) {
-      if (!anchor) return;
-      while (anchor.parentElement !== main) anchor = anchor.parentElement;
-      var block = el("div", "case-ask");
-      block.setAttribute("role", "group");
-      block.setAttribute("aria-label", "Questions about this case?");
-      if (accent) block.style.setProperty("--case-ask-accent", accent);
-      block.appendChild(el("p", "case-ask__title", "Questions about this case?"));
-      var row = el("div", "case-ask__chips");
-      questions.forEach(function (question) {
-        var chip = el("button", "case-ask__chip", question);
-        chip.type = "button";
-        chip.addEventListener("click", function () {
-          track("chat_open_case_question");
-          setOpen(true, false);
-          opener = chip;
-          if (view === "loading") view = "";
-          ask(question, true, page[1]);
-          if (!panel.contains(document.activeElement)) (phone.matches ? panel : input).focus();
-        });
-        row.appendChild(chip);
-      });
-      block.appendChild(row);
-      block.appendChild(el("p", "case-ask__note", "Answered by my AI assistant"));
-      anchor.after(block);
-      block.classList.toggle("is-light", isLight(block));
-    });
+  // Desktop and tablets: once Impact has gone under the header, the launcher grows, once per
+  // case and visit, into a small card with two questions about the case. It takes no focus,
+  // blocks nothing, folds back by itself one screen later, and never comes back once gone.
+  function watchCard() {
+    if (!PAGE || !QUESTIONS.length || flag("aec-card:" + PAGE) || !("IntersectionObserver" in window)) return;
+    // Ridi has no Impact block: its hero
+    var after = document.querySelector("main [data-m-impact]") || document.querySelector("main > section");
+    if (!after) return;
+    var header = document.querySelector(".site-nav");
+    var top = header ? header.offsetHeight : 59;
+    // the huge bottom margin leaves one way to be "not intersecting": gone above the header,
+    // however the page got there (scroll, jump, reload)
+    var watch = new IntersectionObserver(function (entries) {
+      if (entries[entries.length - 1].isIntersecting) return;
+      if (showCard() !== false) watch.disconnect();
+    }, { rootMargin: "-" + top + "px 0px 100000px 0px" });
+    watch.observe(after);
   }
 
-  // four of the cases are light pages, two are dark: the block takes the text colour to match
-  function isLight(node) {
-    for (; node; node = node.parentElement) {
-      var colour = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(node).backgroundColor);
-      if (colour && colour[4] !== "0") return 0.299 * colour[1] + 0.587 * colour[2] + 0.114 * colour[3] > 140;
-    }
-    return false;
+  // false: no room for it now, ask again later
+  function showCard() {
+    if (!roomForCard.matches) return false;
+    var items = unused(QUESTIONS.slice(0, 2));
+    if (chat.open || !items.length) return setFlag("aec-card:" + PAGE);
+    setFlag("aec-card:" + PAGE);
+
+    card = el("section", "aec__card");
+    card.setAttribute("role", "region");
+    card.setAttribute("aria-label", t.cardRegion);
+    card.setAttribute("data-case", PAGE);
+    card.appendChild(el("p", "aec__card-title", t.cardTitle));
+    var by = el("p", "aec__card-by");
+    var face = el("img");
+    face.src = logoUrl;
+    face.alt = "";
+    by.appendChild(face);
+    by.appendChild(document.createTextNode(t.cardBy));
+    card.appendChild(by);
+    items.forEach(function (item) {
+      var chip = el("button", "aec__card-chip", item.label);
+      chip.type = "button";
+      chip.addEventListener("click", function () {
+        track("case_chip_click");
+        setOpen(true, false);
+        if (view === "loading") view = "";
+        ask(item.prompt, true);
+        if (!panel.contains(document.activeElement)) input.focus();
+      });
+      card.appendChild(chip);
+    });
+    var other = el("button", "aec__card-other", t.cardOther);
+    other.type = "button";
+    other.addEventListener("click", function () {
+      setOpen(true, false);
+      input.focus();
+    });
+    card.appendChild(other);
+    // last in the order of Tab, drawn in the top corner
+    var close = el("button", "aec__card-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t.cardClose);
+    close.title = t.cardClose;
+    close.addEventListener("click", dismissCard);
+    card.appendChild(close);
+
+    var had = document.activeElement === launcher;
+    var from = launcher.getBoundingClientRect();
+    root.appendChild(card);
+    launcher.hidden = true;
+    morph(card, from, false);
+    if (had) card.querySelector("button").focus({ preventScroll: true });
+    cardFrom = window.scrollY;
+    window.addEventListener("scroll", foldWhenPast, { passive: true });
+    window.addEventListener("resize", foldWhenPast);
+    track("case_card_shown");
+  }
+
+  // out of the pill and back into it, anchored in the corner both share
+  function morph(node, pill, back) {
+    if (!node.animate) return null;
+    var box = node.getBoundingClientRect();
+    var small = { opacity: 0 };
+    if (!reduce.matches && pill.width) small.transform = "scale(" + pill.width / box.width + "," + pill.height / box.height + ")";
+    var full = { opacity: 1 };
+    if (small.transform) full.transform = "none";
+    return node.animate(back ? [full, small] : [small, full], { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }
+
+  function removeCard(instant) {
+    if (!card) return;
+    var node = card;
+    card = null;
+    window.removeEventListener("scroll", foldWhenPast);
+    window.removeEventListener("resize", foldWhenPast);
+    var focused = node.contains(document.activeElement);
+    var done = function () {
+      node.remove();
+      launcher.hidden = chat.open;
+      if (focused && !chat.open) launcher.focus({ preventScroll: true });
+    };
+    if (instant) return done();
+    launcher.hidden = false;
+    var pill = launcher.getBoundingClientRect();
+    launcher.hidden = true;
+    var animation = morph(node, pill, true);
+    if (!animation) return done();
+    node.style.pointerEvents = "none";
+    animation.onfinish = done;
+    animation.oncancel = done;
+  }
+
+  function dismissCard() {
+    track("case_card_dismiss");
+    removeCard(false);
+  }
+
+  function foldWhenPast() {
+    // "about one screen": scroll snapping (js/case-slides.js) can stop a little short of a whole one
+    if (!roomForCard.matches || Math.abs(window.scrollY - cardFrom) >= window.innerHeight * 0.8) removeCard(false);
   }
 
   function mount(logo) {
@@ -504,6 +592,7 @@
     // Clarity records the screen: the conversation stays masked
     panel.setAttribute("data-clarity-mask", "true");
     q(".aec__avatar").src = logo;
+    logoUrl = logo;
     q(".aec__name").textContent = t.name;
     q(".aec__disclaimer").textContent = t.disclaimer;
     ctaRow.appendChild(linkTo(t.cta, TELEGRAM, "aec__cta"));
@@ -549,13 +638,17 @@
       }
     });
 
+    // Esc folds the card from anywhere on the page, unless a header popup is the thing to close
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && card && !chat.open && !document.documentElement.classList.contains("nav-popup-open")) dismissCard();
+    });
+
     // a question left without an answer (the page changed while waiting)
     var lastMessage = chat.messages[chat.messages.length - 1];
     if (lastMessage && lastMessage.role === "user") view = "error";
 
     document.body.appendChild(root);
     setExpanded(chat.expanded);
-    caseBlocks();
     gateLauncher();
     if (chat.open) setOpen(true, false);
 
@@ -568,6 +661,7 @@
       track("chat_open_link");
       setOpen(true, true);
     }
+    watchCard();
   }
 
   // One quiet request per visit, so that the sleeping service is already awake by the time
