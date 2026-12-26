@@ -69,6 +69,51 @@
   background: var(--color-cta-contact);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--color-black) 35%, transparent);
   transition: background-color 0.15s ease;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* the glint: over the purple, under the icon and the text */
+.aec .aec__launcher::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 38%, color-mix(in srgb, var(--color-white) 45%, var(--color-purple-light)) 50%, transparent 62%) 100% 0 / 250% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aec .aec__launcher.is-shining::after {
+  animation: aec-shine 1.5s ease-in-out 2;
+}
+
+@keyframes aec-shine {
+  0% { background-position: 100% 0; opacity: 0.7; }
+  100% { background-position: 0% 0; opacity: 0.7; }
+}
+
+/* phones, Home: away while "Contact me" is in the lower half of the screen (js: gateLauncher).
+   The first time it slides in from the edge, later it only fades */
+.aec .aec__launcher.is-gated {
+  transition: opacity 0.2s ease-out, transform 0.4s ease-out, background-color 0.15s ease;
+}
+
+.aec .aec__launcher.is-gated.is-away {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-out, visibility 0s 0.2s;
+}
+
+.aec .aec__launcher.is-off-edge {
+  transform: translateX(calc(100% + 24px));
+}
+
+.aec .aec__launcher.is-instant {
+  transition: none;
 }
 
 .aec .aec__launcher:hover {
@@ -458,9 +503,98 @@
   }
 }
 
+/* questions inside a case (the blocks are part of the page, not of the widget) */
+.case-ask {
+  --case-ask-accent: var(--color-cta-purple);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 32px var(--page-px, 24px);
+  font: 400 14px/1.5 var(--font-body);
+  text-align: center;
+  color: var(--color-white);
+}
+
+.case-ask.is-light {
+  color: var(--color-deep-text);
+}
+
+.case-ask.is-light .case-ask__note {
+  color: color-mix(in srgb, var(--color-deep-text) 75%, transparent);
+}
+
+.case-ask.is-light .case-ask__chip:focus-visible {
+  outline-color: var(--color-cta-purple);
+}
+
+.case-ask__title {
+  margin: 0;
+  font: 700 18px/1.4 var(--font-display);
+}
+
+.case-ask__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.case-ask__chip {
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--case-ask-accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--case-ask-accent) 10%, transparent);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.case-ask__chip:hover {
+  background: color-mix(in srgb, var(--case-ask-accent) 28%, transparent);
+}
+
+.case-ask__chip:focus-visible {
+  outline: 2px solid var(--color-purple-light);
+  outline-offset: 2px;
+}
+
+.case-ask__note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-gray-on-dark);
+}
+
+@media print {
+  .case-ask {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aec__dots i {
     animation: none;
+  }
+
+  .aec .aec__launcher.is-off-edge {
+    transform: none;
+  }
+
+  .aec .aec__launcher.is-gated {
+    transition: opacity 0.2s ease-out;
+  }
+
+  .aec .aec__launcher.is-gated.is-away {
+    transition: opacity 0.2s ease-out, visibility 0s 0.2s;
+  }
+
+  .aec .aec__launcher.is-instant {
+    transition: none;
   }
 }
 
