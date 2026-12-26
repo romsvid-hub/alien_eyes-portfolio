@@ -23,7 +23,7 @@
   var STEP = 70; // ms between neighbours
 
   var GROUPS = [
-    { title: ".logos-section .logos-heading", items: ".logos-grid > *", narrowFrom: "-120px 0", narrowStep: 120, narrowMs: 520 },
+    { title: ".logos-section .logos-heading", stillOnPhone: true, items: ".logos-grid > *", narrowFrom: "-120px 0", narrowStep: 120, narrowMs: 520 },
     { title: "#expertise .expertise-heading", items: "#expertise .expertise-item", narrowFrom: "0 96px", narrowScale: 0.84, narrowStep: 90, narrowMs: 360 },
     { title: "#case-studies .case-studies-heading" },
     { title: "#experience .experience-heading" },
@@ -45,7 +45,9 @@
     }
     if (!title) return;
     var items = group.items ? [].slice.call(document.querySelectorAll(group.items)) : [];
-    var parts = [title].concat(items);
+    // phones: this heading shows under the hero from the start, so it has no entrance
+    var still = group.stillOnPhone && window.matchMedia("(max-width: 767px)").matches;
+    var parts = still ? items.slice() : [title].concat(items);
     var waiting = false;
 
     title.removeAttribute("data-reveal");
@@ -82,7 +84,7 @@
       }, ITEMS_AFTER + items.length * (group.narrowStep || STEP) + (group.narrowMs || ITEM_MS) + 60);
       // one keyframe at offset 0 = where it starts; it ends wherever the styles put it
       // (without the offset a lone keyframe means where it ends)
-      title.animate([{ opacity: 0, translate: "-72px 0", offset: 0 }], {
+      if (!still) title.animate([{ opacity: 0, translate: "-72px 0", offset: 0 }], {
         duration: TITLE_MS,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "backwards"

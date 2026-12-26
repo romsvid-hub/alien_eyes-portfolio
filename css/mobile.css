@@ -1606,3 +1606,38 @@ html.zoom-open body {
     opacity: 1;
   }
 }
+
+/*
+  Phones, Home (Roman, 2026-12-26): the hero ends about 120px above the bottom of the screen
+  and "I worked with" shows below it, so that the page is seen to go on. On a low screen the
+  card is as tall as its content.
+*/
+@media (max-width: 767px) and (min-height: 431px) {
+  .page-home .hero-section {
+    min-height: 0;
+    padding-bottom: 16px;
+  }
+
+  .page-home .hero-card {
+    flex: none;
+    /* 56px header and 12px above the card */
+    min-height: calc(100vh - 188px);
+    min-height: calc(100svh - 188px);
+  }
+
+  .page-home .logos-section {
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: 8px;
+  }
+
+}
+
+/* shorter screens: tighter card, so that there is still room below it */
+@media (max-width: 767px) and (min-height: 431px) and (max-height: 740px) {
+  .page-home .hero-card {
+    grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 0.45fr) auto;
+    row-gap: 8px;
+    padding: 20px 20px 16px;
+  }
+}

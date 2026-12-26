@@ -21,7 +21,7 @@
 
   var COPY = {
     en: {
-      launch: "Chat",
+      launch: "Chat with my AI",
       name: "Roman's AI assistant",
       status: "Usually replies instantly",
       offlineStatus: "Unavailable",
@@ -37,7 +37,7 @@
       you: "You",
       retry: "Try again",
       typing: "Assistant is typing",
-      open: "Open chat with Roman's AI assistant",
+      open: "Chat with my AI, opens the assistant",
       minimize: "Minimize chat",
       expand: "Expand chat",
       collapse: "Collapse chat",
@@ -45,7 +45,7 @@
     },
     // draft: waiting for Roman's check
     uk: {
-      launch: "Чат",
+      launch: "Чат з моїм AI",
       name: "AI-асистент Романа",
       status: "Зазвичай відповідає миттєво",
       offlineStatus: "Недоступний",
@@ -61,7 +61,7 @@
       you: "Ви",
       retry: "Спробувати ще раз",
       typing: "Асистент друкує",
-      open: "Відкрити чат з AI-асистентом Романа",
+      open: "Чат з моїм AI, відкриває асистента",
       minimize: "Згорнути чат",
       expand: "Розгорнути вікно",
       collapse: "Зменшити вікно",
@@ -70,6 +70,22 @@
   };
   var t = /^uk/i.test(document.documentElement.lang) ? COPY.uk : COPY.en;
   var phone = window.matchMedia("(max-width: 767px)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Analytics events only, never what was typed
+  function track(name) {
+    if (typeof window.clarity === "function") window.clarity("event", name);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest('[data-popup="contact"]')) track("contact_me_click");
+  }, true);
+
+  function flag(key) {
+    try { return !!sessionStorage.getItem(key); } catch (e) { return false; }
+  }
+  function setFlag(key) {
+    try { sessionStorage.setItem(key, "1"); } catch (e) { /* not kept */ }
+  }
 
   function icon(path) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
@@ -278,6 +294,10 @@
     if (!text || (view !== "" && view !== "error")) return;
     chat.messages.push({ role: "user", content: text.slice(0, MAX) });
     save();
+    if (!flag("aec-asked")) {
+      setFlag("aec-asked");
+      track("chat_first_question");
+    }
     if (!fromChip) input.value = "";
     // a tapped chip must not bring the phone keyboard up over the answer
     (fromChip && phone.matches ? panel : input).focus();
@@ -287,6 +307,10 @@
   function setOpen(open, focus) {
     chat.open = open;
     save();
+    if (open) {
+      setFlag("aec-opened");
+      launcher.classList.remove("is-shining");
+    }
     root.classList.toggle("is-open", open);
     panel.hidden = !open;
     launcher.hidden = open;
@@ -301,7 +325,7 @@
       // on phones a focused field would bring the keyboard up over the greeting
       if (focus) (phone.matches ? size.nextElementSibling : input).focus();
     } else if (focus) {
-      launcher.focus();
+      launcher.focus({ preventScroll: true });
     }
   }
 
@@ -313,6 +337,75 @@
     size.setAttribute("aria-label", label);
     size.title = label;
     size.innerHTML = expanded ? ICONS.collapse : ICONS.expand;
+  }
+
+  // One glint over the launcher, twice, once per visit, and only if the chat was never opened
+  var shineTimer = 0;
+  function shineIn(ms) {
+    if (reduce.matches || shineTimer) return;
+    shineTimer = setTimeout(function () {
+      shineTimer = 0;
+      if (flag("aec-shine") || flag("aec-opened") || chat.open || chat.messages.length || launcher.classList.contains("is-away")) return;
+      setFlag("aec-shine");
+      launcher.classList.add("is-shining");
+    }, ms);
+  }
+  function shineAfterLoad() {
+    if (document.readyState === "complete") shineIn(4000);
+    else window.addEventListener("load", function () { shineIn(4000); });
+  }
+
+  // Phones, Home: the hero has one main action, "Contact me". The launcher stays away until
+  // that button has gone above the middle of the screen, then slides in from the edge.
+  function gateLauncher() {
+    var contact = document.querySelector(".page-home .hero-actions .btn");
+    if (!contact) return shineAfterLoad();
+    var away = false;
+    var acted = false;
+    var settled = document.readyState === "complete";
+    var frame = 0;
+
+    function set(hide, instant) {
+      if (hide === away) return;
+      away = hide;
+      launcher.classList.toggle("is-instant", instant);
+      launcher.classList.toggle("is-away", hide);
+      if (!hide) {
+        launcher.classList.remove("is-off-edge");
+        // slid in by scrolling: the glint follows it. Already there: the usual wait
+        if (instant) shineAfterLoad();
+        else shineIn(900);
+      }
+    }
+    function check(instant) {
+      frame = 0;
+      if (!phone.matches) return set(false, true);
+      var box = contact.getBoundingClientRect();
+      var centre = box.top + box.height / 2;
+      var middle = window.innerHeight / 2;
+      // 40px between the two thresholds, so that the button does not flicker
+      if (away && centre < middle - 20) set(false, instant);
+      else if (!away && centre > middle + 20) set(true, instant);
+    }
+    function onScroll() {
+      // a restored scroll position before the visitor has touched anything is not a scroll
+      if (!frame) frame = requestAnimationFrame(function () { check(!settled && !acted); });
+    }
+
+    var box = contact.getBoundingClientRect();
+    if (phone.matches && box.top + box.height / 2 >= window.innerHeight / 2) {
+      away = true;
+      launcher.classList.add("is-instant", "is-away", "is-off-edge");
+    } else {
+      shineAfterLoad();
+    }
+    launcher.classList.add("is-gated");
+    ["touchstart", "wheel", "keydown", "pointerdown"].forEach(function (name) {
+      window.addEventListener(name, function () { acted = true; }, { once: true, passive: true });
+    });
+    if (!settled) window.addEventListener("load", function () { setTimeout(function () { settled = true; }, 200); });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
 
   function mount(logo) {
@@ -347,6 +440,8 @@
     q(".aec__launch").textContent = t.launch;
     launcher.setAttribute("aria-label", t.open);
     panel.setAttribute("aria-label", t.name);
+    // Clarity records the screen: the conversation stays masked
+    panel.setAttribute("data-clarity-mask", "true");
     q(".aec__avatar").src = logo;
     q(".aec__name").textContent = t.name;
     q(".aec__disclaimer").textContent = t.disclaimer;
@@ -358,7 +453,14 @@
     min.setAttribute("aria-label", t.minimize);
     min.title = t.minimize;
 
-    launcher.addEventListener("click", function () { setOpen(true, true); });
+    launcher.addEventListener("click", function () {
+      track("chat_open_button");
+      setOpen(true, true);
+    });
+    launcher.addEventListener("animationend", function () { launcher.classList.remove("is-shining"); });
+    root.addEventListener("click", function (e) {
+      if (e.target.closest('a[href^="https://t.me/"]')) track("chat_telegram_click");
+    });
     min.addEventListener("click", function () { setOpen(false, true); });
     size.addEventListener("click", function () { setExpanded(!chat.expanded); });
     input.addEventListener("input", update);
@@ -392,7 +494,18 @@
 
     document.body.appendChild(root);
     setExpanded(chat.expanded);
+    gateLauncher();
     if (chat.open) setOpen(true, false);
+
+    // alieneyes.ink/?chat=open: opens the chat and nothing else, then leaves the address
+    var query = new URLSearchParams(location.search);
+    if (query.get("chat") === "open") {
+      query.delete("chat");
+      var rest = query.toString();
+      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+      track("chat_open_link");
+      setOpen(true, true);
+    }
   }
 
   // One quiet request per visit, so that the sleeping service is already awake by the time
