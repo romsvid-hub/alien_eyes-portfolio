@@ -503,6 +503,79 @@
   }
 }
 
+/* questions inside a case (the blocks are part of the page, not of the widget) */
+.case-ask {
+  --case-ask-accent: var(--color-cta-purple);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 32px var(--page-px, 24px);
+  font: 400 14px/1.5 var(--font-body);
+  text-align: center;
+  color: var(--color-white);
+}
+
+.case-ask.is-light {
+  color: var(--color-deep-text);
+}
+
+.case-ask.is-light .case-ask__note {
+  color: color-mix(in srgb, var(--color-deep-text) 75%, transparent);
+}
+
+.case-ask.is-light .case-ask__chip:focus-visible {
+  outline-color: var(--color-cta-purple);
+}
+
+.case-ask__title {
+  margin: 0;
+  font: 700 18px/1.4 var(--font-display);
+}
+
+.case-ask__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.case-ask__chip {
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid var(--case-ask-accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--case-ask-accent) 10%, transparent);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.case-ask__chip:hover {
+  background: color-mix(in srgb, var(--case-ask-accent) 28%, transparent);
+}
+
+.case-ask__chip:focus-visible {
+  outline: 2px solid var(--color-purple-light);
+  outline-offset: 2px;
+}
+
+.case-ask__note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-gray-on-dark);
+}
+
+@media print {
+  .case-ask {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aec__dots i {
     animation: none;

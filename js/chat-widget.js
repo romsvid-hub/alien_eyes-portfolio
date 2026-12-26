@@ -19,6 +19,16 @@
   // only these become links inside a reply
   var LINKS = /(https:\/\/t\.me\/Rmsddddd|(?:https:\/\/)?(?:www\.)?linkedin\.com\/in\/romsvid\/?|svidddrommm25@gmail\.com|(?:https:\/\/)?alieneyes\.ink(?:\/[\w\/.#-]*[\w\/])?|(?:https:\/\/)?github\.com\/romsvid-hub\/job-card-tailwind)/g;
 
+  // The questions offered inside each case, after Impact and after Results. Change them here.
+  var CASE_QUESTIONS = {
+    "case-uniqkey": ["How did you find where admins got lost?", "How were these results measured?"],
+    "case-uniqkey-2": ["What did the first iteration miss?", "How did you fix missed notifications?"],
+    "case-atj": ["Why put accessibility tags on the job card?", "What would you do differently?"],
+    "case-atj-2": ["Why two separate tracks?", "What would you do differently?"],
+    "case-yoy": ["Why separate tickets from sales?", "What payment problems did you find?"],
+    "case-ridi": ["How does it warn riders who don't look at the screen?", "What did your survey show?"],
+  };
+
   var COPY = {
     en: {
       launch: "Chat with my AI",
@@ -115,6 +125,8 @@
   var checked = false;
   var shown = 0;
   var root, launcher, panel, log, list, tail, field, input, send, counter, status, size, ctaRow;
+  // where the focus goes back to when the chat is closed, if not to the launcher
+  var opener = null;
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -273,7 +285,8 @@
     view = "typing";
     render();
     var messages = chat.messages.slice(-12).map(function (m) {
-      return m.role === "user" ? { role: m.role, content: m.content } : { role: m.role, content: m.content, sig: m.sig };
+      // a question asked from a case names it, so that the answer is about that case
+      return m.role === "user" ? { role: m.role, content: m.content, case: m.case } : { role: m.role, content: m.content, sig: m.sig };
     });
     fetchJson(API + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: messages }) }, 45000)
       .then(function (r) {
@@ -289,10 +302,10 @@
       .finally(render);
   }
 
-  function ask(text, fromChip) {
+  function ask(text, fromChip, caseSlug) {
     text = text.trim();
     if (!text || (view !== "" && view !== "error")) return;
-    chat.messages.push({ role: "user", content: text.slice(0, MAX) });
+    chat.messages.push({ role: "user", content: text.slice(0, MAX), case: caseSlug });
     save();
     if (!flag("aec-asked")) {
       setFlag("aec-asked");
@@ -325,8 +338,10 @@
       // on phones a focused field would bring the keyboard up over the greeting
       if (focus) (phone.matches ? size.nextElementSibling : input).focus();
     } else if (focus) {
-      launcher.focus({ preventScroll: true });
+      var back = opener && opener.isConnected ? opener : launcher;
+      back.focus({ preventScroll: true });
     }
+    if (!open) opener = null;
   }
 
   function setExpanded(expanded) {
@@ -406,6 +421,52 @@
     if (!settled) window.addEventListener("load", function () { setTimeout(function () { settled = true; }, 200); });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+  }
+
+  // "Questions about this case?" right after Impact (Ridi has none: after the hero) and after Results
+  function caseBlocks() {
+    var page = /\/(case-[a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname);
+    var questions = page && CASE_QUESTIONS[page[1]];
+    var main = document.querySelector("main");
+    if (!questions || !main) return;
+    var nav = main.querySelector("[data-case-nav]");
+    var accent = nav ? getComputedStyle(nav).getPropertyValue("--case-accent") : "";
+    [main.querySelector("[data-m-impact]") || main.firstElementChild, document.getElementById("cs-results")].forEach(function (anchor) {
+      if (!anchor) return;
+      while (anchor.parentElement !== main) anchor = anchor.parentElement;
+      var block = el("div", "case-ask");
+      block.setAttribute("role", "group");
+      block.setAttribute("aria-label", "Questions about this case?");
+      if (accent) block.style.setProperty("--case-ask-accent", accent);
+      block.appendChild(el("p", "case-ask__title", "Questions about this case?"));
+      var row = el("div", "case-ask__chips");
+      questions.forEach(function (question) {
+        var chip = el("button", "case-ask__chip", question);
+        chip.type = "button";
+        chip.addEventListener("click", function () {
+          track("chat_open_case_question");
+          setOpen(true, false);
+          opener = chip;
+          if (view === "loading") view = "";
+          ask(question, true, page[1]);
+          if (!panel.contains(document.activeElement)) (phone.matches ? panel : input).focus();
+        });
+        row.appendChild(chip);
+      });
+      block.appendChild(row);
+      block.appendChild(el("p", "case-ask__note", "Answered by my AI assistant"));
+      anchor.after(block);
+      block.classList.toggle("is-light", isLight(block));
+    });
+  }
+
+  // four of the cases are light pages, two are dark: the block takes the text colour to match
+  function isLight(node) {
+    for (; node; node = node.parentElement) {
+      var colour = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(node).backgroundColor);
+      if (colour && colour[4] !== "0") return 0.299 * colour[1] + 0.587 * colour[2] + 0.114 * colour[3] > 140;
+    }
+    return false;
   }
 
   function mount(logo) {
@@ -494,6 +555,7 @@
 
     document.body.appendChild(root);
     setExpanded(chat.expanded);
+    caseBlocks();
     gateLauncher();
     if (chat.open) setOpen(true, false);
 
