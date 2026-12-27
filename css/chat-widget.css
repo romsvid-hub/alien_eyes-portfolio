@@ -129,7 +129,10 @@
   display: flex;
   flex-direction: column;
   width: 400px;
-  height: min(632px, calc(100vh - 48px));
+  height: 632px;
+  /* never taller than the window: 24px stay free above and below, the log scrolls inside */
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px - env(safe-area-inset-bottom));
   overflow: hidden;
   border: 1px solid var(--color-dark-gray);
   border-radius: 16px;
@@ -137,13 +140,9 @@
   box-shadow: 0 24px 64px color-mix(in srgb, var(--color-black) 50%, transparent);
 }
 
-.aec.is-expanded .aec__panel {
-  width: min(640px, calc(100vw - 48px));
-  height: calc(100vh - 48px);
-}
-
 .aec__head {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 8px;
   padding: 14px 12px 14px 16px;
@@ -186,6 +185,30 @@
 
 .aec__status.is-off::before {
   background: var(--color-gray-on-dark);
+}
+
+/* EN | UA: plain text, a 44px high target that does not make the header taller */
+.aec__lang {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin: -4px 0;
+  font-size: 13px;
+  color: var(--color-gray-on-dark);
+}
+
+.aec .aec__lang button {
+  min-width: 30px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-gray-on-dark);
+}
+
+.aec .aec__lang button:hover,
+.aec .aec__lang button[aria-pressed="true"] {
+  color: var(--color-white);
 }
 
 .aec__icon {
@@ -274,7 +297,7 @@
 .aec .aec__chip {
   padding: 7px 12px;
   border: 1px solid var(--color-dark-gray);
-  border-radius: 999px;
+  border-radius: 6px;
   background: none;
   font-size: 13px;
   text-align: left;
@@ -363,6 +386,7 @@
 }
 
 .aec__foot {
+  flex: none;
   margin: 0;
   padding: 8px 16px 12px;
   border-top: 1px solid var(--color-dark-gray);
@@ -477,6 +501,7 @@
     width: 100%;
     height: 100%;
     height: 100dvh;
+    max-height: none;
     border: 0;
     border-radius: 0;
   }
@@ -487,10 +512,6 @@
 
   .aec__foot {
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  }
-
-  .aec__size {
-    display: none !important;
   }
 
   /* 16px: iOS zooms into smaller fields */

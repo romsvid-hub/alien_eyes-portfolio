@@ -30,7 +30,7 @@
       name: "Roman's AI assistant",
       status: "Usually replies instantly",
       offlineStatus: "Unavailable",
-      greeting: "Hi! I'm an AI assistant trained by Roman. Ask me about his experience, process, or projects. If you want to talk to Roman directly, I can connect you.",
+      greeting: "Hi! I'm an AI assistant trained by Roman. Ask me about his experience, process, or projects. If you'd rather talk to Roman directly, he's on Telegram.",
       greetingCase: "Hi! I'm an AI assistant trained by Roman. Ask me about this case or anything else about Roman.",
       cardTitle: "Questions about this case?",
       cardRegion: "Questions about this case",
@@ -43,14 +43,14 @@
       error: "Assistant is unavailable right now.",
       loading: "Waking up…",
       disclaimer: "AI assistant · may be imperfect",
-      cta: "Talk to Roman →",
+      cta: "Chat with Roman on Telegram ↗",
+      ctaLabel: "Chat with Roman on Telegram, opens in a new tab",
+      language: "Chat language",
       you: "You",
       retry: "Try again",
       typing: "Assistant is typing",
       open: "Chat with my AI, opens the assistant",
       minimize: "Minimize chat",
-      expand: "Expand chat",
-      collapse: "Collapse chat",
       send: "Send message",
     },
     // draft: waiting for Roman's check
@@ -59,7 +59,7 @@
       name: "AI-асистент Романа",
       status: "Зазвичай відповідає миттєво",
       offlineStatus: "Недоступний",
-      greeting: "Привіт! Я AI-асистент, навчений Романом. Запитайте про його досвід, процес чи проєкти. Якщо хочете поговорити з Романом напряму, я допоможу зв'язатися.",
+      greeting: "Привіт! Я AI-асистент, навчений Романом. Запитайте про його досвід, процес чи проєкти. Якщо захочете поговорити з Романом напряму, він у Telegram.",
       greetingCase: "Привіт! Я AI-асистент, навчений Романом. Запитайте про цей кейс або будь-що інше про Романа.",
       cardTitle: "Питання про цей кейс?",
       cardRegion: "Питання про цей кейс",
@@ -72,18 +72,18 @@
       error: "Асистент зараз недоступний.",
       loading: "Прокидаюсь…",
       disclaimer: "AI-асистент · може помилятися",
-      cta: "Написати Роману →",
+      cta: "Написати Роману в Telegram ↗",
+      ctaLabel: "Написати Роману в Telegram, відкриється в новій вкладці",
+      language: "Мова чату",
       you: "Ви",
       retry: "Спробувати ще раз",
       typing: "Асистент друкує",
       open: "Чат з моїм AI, відкриває асистента",
       minimize: "Згорнути чат",
-      expand: "Розгорнути вікно",
-      collapse: "Зменшити вікно",
       send: "Надіслати повідомлення",
     },
   };
-  var t = /^uk/i.test(document.documentElement.lang) ? COPY.uk : COPY.en;
+  var t; // set below, once the saved choice is read
   var phone = window.matchMedia("(max-width: 767px)");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -108,8 +108,6 @@
   var ICONS = {
     chat: icon("M4 5h16v11H9l-5 4z"),
     minimize: icon("M6 12h12"),
-    expand: icon("M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"),
-    collapse: icon("M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"),
   };
 
   function load() {
@@ -117,9 +115,11 @@
       var saved = JSON.parse(sessionStorage.getItem(STORE));
       if (saved && Array.isArray(saved.messages)) return saved;
     } catch (e) { /* private mode or a broken value: start over */ }
-    return { open: false, expanded: false, messages: [] };
+    return { open: false, messages: [] };
   }
   var chat = load();
+  // the choice made with the EN | UA switch, otherwise the language of the page
+  t = COPY[chat.lang] || (/^uk/i.test(document.documentElement.lang) ? COPY.uk : COPY.en);
   function save() {
     chat.messages = chat.messages.slice(-30);
     try { sessionStorage.setItem(STORE, JSON.stringify(chat)); } catch (e) { /* not kept */ }
@@ -129,7 +129,7 @@
   var view = "";
   var checked = false;
   var shown = 0;
-  var root, launcher, panel, log, list, tail, field, input, send, counter, status, size, ctaRow;
+  var root, launcher, panel, log, list, tail, field, input, send, counter, status, min, ctaRow;
   // the card with the case questions that grows out of the launcher, while it is there
   var card = null;
   var cardFrom = 0;
@@ -199,7 +199,7 @@
     shown = chat.messages.length;
 
     tail.textContent = "";
-    var cta = function () { return linkTo(t.cta, TELEGRAM, "is-primary"); };
+    var cta = function () { return telegram("is-primary"); };
     if (view === "typing") tail.appendChild(message("assistant", null));
     if (view === "loading") tail.appendChild(note(t.loading, []));
     if (view === "error") {
@@ -216,9 +216,9 @@
     var lastMessage = chat.messages[chat.messages.length - 1];
     var answered = view === "" && lastMessage && lastMessage.role === "assistant";
     // suggested questions: all of this page's at the start, then those not asked yet, under
-    // the latest answer. English first: they turn Ukrainian only under a Ukrainian answer,
-    // which the bot gives only to a Ukrainian question
-    var uk = answered && /[а-яіїєґ]/i.test(lastMessage.content);
+    // the latest answer. In the language of the switch; while it is untouched they also turn
+    // Ukrainian under a Ukrainian answer, which the bot gives only to a Ukrainian question
+    var uk = !chat.lang && answered && /[а-яіїєґ]/i.test(lastMessage.content);
     var questions = unused(QUESTIONS);
     if (questions.length && (answered || (!lastMessage && view === ""))) {
       var chips = el("div", "aec__chips");
@@ -351,20 +351,10 @@
       render();
       wake();
       // on phones a focused field would bring the keyboard up over the greeting
-      if (focus) (phone.matches ? size.nextElementSibling : input).focus();
+      if (focus) (phone.matches ? min : input).focus();
     } else if (focus) {
       launcher.focus({ preventScroll: true });
     }
-  }
-
-  function setExpanded(expanded) {
-    chat.expanded = expanded;
-    save();
-    root.classList.toggle("is-expanded", expanded);
-    var label = expanded ? t.collapse : t.expand;
-    size.setAttribute("aria-label", label);
-    size.title = label;
-    size.innerHTML = expanded ? ICONS.collapse : ICONS.expand;
   }
 
   // One glint over the launcher, twice, once per visit, and only if the chat was never opened
@@ -466,6 +456,7 @@
     card.setAttribute("role", "region");
     card.setAttribute("aria-label", t.cardRegion);
     card.setAttribute("data-case", PAGE);
+    card.lang = t === COPY.uk ? "uk" : "en";
     card.appendChild(el("p", "aec__card-title", t.cardTitle));
     var by = el("p", "aec__card-by");
     var face = el("img");
@@ -475,13 +466,13 @@
     by.appendChild(document.createTextNode(t.cardBy));
     card.appendChild(by);
     items.forEach(function (item) {
-      var chip = el("button", "aec__card-chip", item.label);
+      var chip = el("button", "aec__card-chip", t === COPY.uk ? item.uk : item.label);
       chip.type = "button";
       chip.addEventListener("click", function () {
         track("case_chip_click");
         setOpen(true, false);
         if (view === "loading") view = "";
-        ask(item.prompt, true);
+        ask(t === COPY.uk ? item.uk : item.prompt, true);
         if (!panel.contains(document.activeElement)) input.focus();
       });
       card.appendChild(chip);
@@ -557,6 +548,48 @@
     if (!roomForCard.matches || Math.abs(window.scrollY - cardFrom) >= window.innerHeight * 0.8) removeCard(false);
   }
 
+  function telegram(cls) {
+    var a = linkTo(t.cta, TELEGRAM, cls);
+    a.setAttribute("aria-label", t.ctaLabel);
+    return a;
+  }
+
+  // every text that is not redrawn by render()
+  function applyCopy() {
+    var code = t === COPY.uk ? "uk" : "en";
+    var q = function (s) { return root.querySelector(s); };
+    q(".aec__launch").textContent = t.launch;
+    launcher.setAttribute("aria-label", t.open);
+    launcher.lang = panel.lang = code;
+    panel.setAttribute("aria-label", t.name);
+    q(".aec__name").textContent = t.name;
+    q(".aec__disclaimer").textContent = t.disclaimer;
+    q(".aec__lang").setAttribute("aria-label", t.language);
+    Array.prototype.forEach.call(q(".aec__lang").querySelectorAll("button"), function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-lang") === code));
+    });
+    ctaRow.textContent = "";
+    ctaRow.appendChild(telegram("aec__cta"));
+    input.placeholder = t.placeholder;
+    input.setAttribute("aria-label", t.placeholder);
+    send.setAttribute("aria-label", t.send);
+    min.setAttribute("aria-label", t.minimize);
+    min.title = t.minimize;
+  }
+
+  // what was already said stays as it was; the widget's own words change
+  function setLang(lang) {
+    chat.lang = lang;
+    save();
+    t = COPY[lang];
+    applyCopy();
+    if (list.firstChild) list.firstChild.querySelector("p").textContent = PAGE ? t.greetingCase : t.greeting;
+    Array.prototype.forEach.call(list.querySelectorAll(".aec__msg b"), function (name) {
+      name.textContent = name.parentNode.classList.contains("is-user") ? t.you : t.name;
+    });
+    render();
+  }
+
   function mount(logo) {
     root = el("div", "aec");
     root.innerHTML =
@@ -564,7 +597,7 @@
       '<section class="aec__panel" role="dialog" tabindex="-1" hidden>' +
       '<header class="aec__head"><img class="aec__avatar" alt="">' +
       '<div class="aec__who"><span class="aec__name"></span><span class="aec__status"></span></div>' +
-      '<button type="button" class="aec__icon aec__size"></button>' +
+      '<div class="aec__lang" role="group"><button type="button" lang="en" data-lang="en">EN</button><span aria-hidden="true">|</span><button type="button" lang="uk" data-lang="uk">UA</button></div>' +
       '<button type="button" class="aec__icon aec__min">' + ICONS.minimize + "</button></header>" +
       '<div class="aec__log" role="log" aria-live="polite"><div class="aec__list"></div><div class="aec__tail"></div></div>' +
       '<form class="aec__foot"><div class="aec__cta-row"></div>' +
@@ -582,26 +615,15 @@
     send = q(".aec__send");
     counter = q(".aec__count");
     status = q(".aec__status");
-    size = q(".aec__size");
     ctaRow = q(".aec__cta-row");
-    var min = q(".aec__min");
+    min = q(".aec__min");
 
-    q(".aec__launch").textContent = t.launch;
-    launcher.setAttribute("aria-label", t.open);
-    panel.setAttribute("aria-label", t.name);
     // Clarity records the screen: the conversation stays masked
     panel.setAttribute("data-clarity-mask", "true");
     q(".aec__avatar").src = logo;
     logoUrl = logo;
-    q(".aec__name").textContent = t.name;
-    q(".aec__disclaimer").textContent = t.disclaimer;
-    ctaRow.appendChild(linkTo(t.cta, TELEGRAM, "aec__cta"));
     input.maxLength = MAX;
-    input.placeholder = t.placeholder;
-    input.setAttribute("aria-label", t.placeholder);
-    send.setAttribute("aria-label", t.send);
-    min.setAttribute("aria-label", t.minimize);
-    min.title = t.minimize;
+    applyCopy();
 
     launcher.addEventListener("click", function () {
       track("chat_open_button");
@@ -612,7 +634,10 @@
       if (e.target.closest('a[href^="https://t.me/"]')) track("chat_telegram_click");
     });
     min.addEventListener("click", function () { setOpen(false, true); });
-    size.addEventListener("click", function () { setExpanded(!chat.expanded); });
+    q(".aec__lang").addEventListener("click", function (e) {
+      var button = e.target.closest("button");
+      if (button) setLang(button.getAttribute("data-lang"));
+    });
     input.addEventListener("input", update);
     q("form").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -648,7 +673,6 @@
     if (lastMessage && lastMessage.role === "user") view = "error";
 
     document.body.appendChild(root);
-    setExpanded(chat.expanded);
     gateLauncher();
     if (chat.open) setOpen(true, false);
 
