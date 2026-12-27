@@ -21,39 +21,16 @@
   var narrow = window.matchMedia("(max-width: 1023px)");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var root = document.documentElement;
-
-  var nav = document.querySelector("[data-case-nav]");
   var header = document.querySelector(".site-nav");
-  var link = nav && nav.querySelector("a[data-case-target]");
-  var start = link && document.getElementById(link.getAttribute("data-case-target"));
 
-  if (nav && header && start) {
-    var frame = 0;
-    var sync = function () {
-      frame = 0;
-      if (!narrow.matches) {
-        root.classList.remove("m-nav");
-        nav.classList.remove("is-shown");
-        return;
-      }
-      root.classList.add("m-nav");
-      var line = header.getBoundingClientRect().bottom + 48 + 8;
-      var wasShown = nav.classList.contains("is-shown");
-      var shown = start.getBoundingClientRect().top <= line;
-      nav.classList.toggle("is-shown", shown);
-      // coming back in on the first section: from the start of the row, whatever was
-      // swiped before (further down, js/case-nav.js keeps the active item in view)
-      var current = nav.querySelector("a[aria-current]");
-      if (shown && !wasShown && (!current || current === link)) nav.scrollLeft = 0;
+  // the class the phone and tablet styles of the case nav hang on (css/mobile.css); when the
+  // bar shows is decided by js/case-nav.js, on every width
+  if (document.querySelector("[data-case-nav]")) {
+    var mark = function () {
+      root.classList.toggle("m-nav", narrow.matches);
     };
-    var schedule = function () {
-      if (!frame) frame = window.requestAnimationFrame(sync);
-    };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("load", schedule);
-    window.addEventListener("pageshow", schedule);
-    sync();
+    window.addEventListener("resize", mark);
+    mark();
   }
 
   if (!narrow.matches || reduce.matches) return;

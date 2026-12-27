@@ -15,8 +15,8 @@
   puts the reader back where they were (reload, Back), and snapping at that moment would
   pull them somewhere else. This script only
   - gives each focus block its air and tells case-nav.js where its stop is;
-  - fades the hero and Impact as they leave, lets the case nav and the first section shoot
-    in after Impact, and does the same for a focus block that arrives;
+  - fades the hero and Impact as they leave, lets the first section shoot in after Impact,
+    and does the same for a focus block that arrives;
   - brings a keyboard-focused element into view if its block is still faded.
 */
 (function () {
@@ -118,20 +118,13 @@
   function shootIn(elements) {
     elements.forEach(function (element) {
       if (!element.animate) return;
-      var entry = element.animate(
+      element.animate(
         [
           { opacity: 0, translate: "0 140px" },
           { opacity: 1, translate: "0 0" }
         ],
         { duration: 480, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
       );
-      // js/case-nav.js reads where the bar is on scroll; while it is flying in, that is
-      // not where it ends up, so ask for one more reading once it has landed
-      if (element === caseNav) {
-        entry.onfinish = function () {
-          window.dispatchEvent(new Event("scroll"));
-        };
-      }
     });
   }
 
@@ -153,11 +146,10 @@
 
     hero.style.opacity = heroOpacity.toFixed(3);
     impact.style.opacity = impactOpacity.toFixed(3);
+    // the case nav comes and goes by itself (js/case-nav.js): it is not part of this
     var nextOpacity = nextShown || n.top <= navHeight ? "" : "0";
-    caseNav.style.opacity = nextOpacity;
-    caseNav.inert = nextOpacity === "0"; // nobody can see it: Tab must not land on it
     next.style.opacity = nextOpacity;
-    if (!first && nextShown && !shown && n.top > navHeight) shootIn([caseNav, next]);
+    if (!first && nextShown && !shown && n.top > navHeight) shootIn([next]);
     shown = nextShown;
     first = false;
   }
@@ -256,11 +248,10 @@
     root.classList.remove("cs-slides", "cs-snap");
     window.removeEventListener("load", snapSoon);
     root.style.removeProperty("--cs-nav");
-    caseNav.inert = false;
     hero.classList.remove("cs-hero");
     if (impact) {
       impact.classList.remove("cs-impact");
-      [hero, impact, caseNav, next].forEach(function (element) {
+      [hero, impact, next].forEach(function (element) {
         element.style.removeProperty("opacity");
       });
     }

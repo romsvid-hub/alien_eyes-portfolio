@@ -322,6 +322,15 @@
   min-width: 0;
 }
 
+/* the caption under the Impact numbers: who reported them */
+.case-impact__note {
+  margin: 24px 0 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-subtle-text);
+}
+
 /* ---------- Product Scope (2:14514) ---------- */
 
 /*
@@ -837,14 +846,6 @@
   .case-shift__last {
     display: block;
   }
-}
-
-.case-shift__footnote {
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 20px;
-  color: #efefef;
-  margin: 12px 0 0;
 }
 
 /*

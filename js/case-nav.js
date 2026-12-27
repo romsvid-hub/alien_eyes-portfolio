@@ -1,13 +1,12 @@
 /*
   Case nav / Sticky behaviour (css/case-nav.css, Figma 987:4210).
 
-  - Stuck state: the bar lives in the page flow under the hero (and the
-    Impact block) and sticks under the site header via CSS position: sticky.
-    It counts as stuck as soon as its own top (getBoundingClientRect) has reached the
-    header height: .is-stuck is set (the bar looks the same either way; the class tells
-    when to keep the active item in view on narrow screens). The state is re-read on
-    scroll (rAF + a trailing timer), after a click on an item, on hashchange
-    and on load, so a jump that skips the whole band can't leave it stale.
+  - Shown state: the bar is fixed under the site header and takes no room in the page.
+    It is hidden until the Impact block (Ridi: the hero) has gone up past it, then
+    slides down from under the header (.is-shown; css/case-nav.css). The state is
+    re-read on scroll (rAF + a trailing timer), after a click on an item, on
+    hashchange and on load, so a jump that skips the whole band can't leave it stale.
+    Without JS the bar stays in the flow and sticks (position: sticky).
   - Scroll spy: the active item is the LAST anchor (in item order) whose top
     is <= header + bar + 1px. Item order is never changed. Anchors must be in
     the page in the same order as the items; checked on load, reported with
@@ -67,7 +66,11 @@
     }
   })();
 
-  var top = 59; // header height = the bar's sticky offset
+  // what has to leave the screen before the bar comes: Impact; Ridi has none, so its hero
+  var intro = document.querySelector("main [data-m-impact]") || document.querySelector("main > section");
+  document.documentElement.classList.add("cs-nav-fixed");
+
+  var top = 59; // header height = where the bar sits
 
   function setTop() {
     top = header ? Math.round(header.getBoundingClientRect().height) : 59;
@@ -130,10 +133,14 @@
   }
 
   function update() {
-    // stuck: the bar's own top has reached the sticky offset under the header
-    var wasStuck = nav.classList.contains("is-stuck");
-    var stuck = nav.getBoundingClientRect().top <= top + 0.5;
+    // shown once the end of Impact has passed under the place of the bar, so that a jump to
+    // the first section, which starts right after Impact, counts
+    var wasStuck = nav.classList.contains("is-shown");
+    var stuck = !intro || intro.getBoundingClientRect().bottom <= top + BAR + TOLERANCE;
+    nav.classList.toggle("is-shown", stuck);
     nav.classList.toggle("is-stuck", stuck);
+    // coming back in on the first section: from the start of the row, whatever was swiped before
+    if (stuck && !wasStuck && targets.length && anchorTop(targets[0].el) + targets[0].el.offsetHeight > window.pageYOffset + top + BAR) nav.scrollLeft = 0;
 
     if (!targets.length) return;
     // scroll spy: last anchor at or above the line just under the bar. With the same slack as a
