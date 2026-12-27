@@ -42,7 +42,7 @@
       offline: "The assistant is resting. Meanwhile, explore the site or reach Roman directly.",
       error: "Assistant is unavailable right now.",
       loading: "Waking up…",
-      disclaimer: "AI assistant · may be imperfect",
+      disclaimer: "AI assistant · may be imperfect · messages are processed by Anthropic",
       cta: "Chat with Roman on Telegram →",
       ctaLabel: "Chat with Roman on Telegram, opens in a new tab",
       language: "Chat language",
@@ -71,7 +71,7 @@
       offline: "Асистент відпочиває. А поки перегляньте сайт або зв’яжіться з Романом напряму.",
       error: "Асистент зараз недоступний.",
       loading: "Прокидаюсь…",
-      disclaimer: "AI-асистент · може помилятися",
+      disclaimer: "AI-асистент · може помилятися · повідомлення обробляє Anthropic",
       cta: "Написати Роману в Telegram →",
       ctaLabel: "Написати Роману в Telegram, відкриється в новій вкладці",
       language: "Мова чату",
@@ -133,6 +133,7 @@
   // the card with the case questions that grows out of the launcher, while it is there
   var card = null;
   var cardFrom = 0;
+  var cardBox = null;
   var logoUrl = "";
   var roomForCard = window.matchMedia("(min-width: 768px) and (min-height: 500px)");
 
@@ -438,11 +439,47 @@
     var top = header ? header.offsetHeight : 59;
     // the huge bottom margin leaves one way to be "not intersecting": gone above the header,
     // however the page got there (scroll, jump, reload)
+    var past = false;
+    var timer = 0;
     var watch = new IntersectionObserver(function (entries) {
-      if (entries[entries.length - 1].isIntersecting) return;
-      if (showCard() !== false) watch.disconnect();
+      past = !entries[entries.length - 1].isIntersecting;
+      attempt();
     }, { rootMargin: "-" + top + "px 0px 100000px 0px" });
+    // no free corner at that moment: ask again when the scroll has settled
+    function retry() {
+      clearTimeout(timer);
+      timer = setTimeout(attempt, 250);
+    }
+    function attempt() {
+      if (!past || showCard() === false) return;
+      watch.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("scroll", retry);
+    }
     watch.observe(after);
+    window.addEventListener("scroll", retry, { passive: true });
+  }
+
+  // Does any text of the page lie under this box, now or up to "ahead" pixels further down?
+  function textUnder(box, ahead) {
+    var range = document.createRange();
+    var bottom = box.bottom + ahead;
+    function under(r) {
+      return r.width > 1 && r.height > 1 && r.right > box.left && r.left < box.right && r.bottom > box.top && r.top < bottom;
+    }
+    return Array.prototype.some.call(document.querySelectorAll("main, footer"), function (part) {
+      var walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!node.data.trim()) continue;
+        var outer = node.parentElement.getBoundingClientRect();
+        // screen-reader-only text takes one pixel
+        if (outer.width <= 1 || !under(outer)) continue;
+        range.selectNodeContents(node);
+        if (Array.prototype.some.call(range.getClientRects(), under)) return true;
+      }
+      return false;
+    });
   }
 
   // false: no room for it now, ask again later
@@ -450,7 +487,6 @@
     if (!roomForCard.matches) return false;
     var items = unused(QUESTIONS.slice(0, 2));
     if (chat.open || !items.length) return setFlag("aec-card:" + PAGE);
-    setFlag("aec-card:" + PAGE);
 
     card = el("section", "aec__card");
     card.setAttribute("role", "region");
@@ -495,6 +531,14 @@
     var had = document.activeElement === launcher;
     var from = launcher.getBoundingClientRect();
     root.appendChild(card);
+    // shown only where it covers no text, with half a screen to spare so that it does not flash
+    cardBox = card.getBoundingClientRect();
+    if (textUnder(cardBox, window.innerHeight / 2)) {
+      card.remove();
+      card = null;
+      return false;
+    }
+    setFlag("aec-card:" + PAGE);
     launcher.hidden = true;
     morph(card, from, false);
     if (had) card.querySelector("button").focus({ preventScroll: true });
@@ -543,7 +587,10 @@
     removeCard(false);
   }
 
-  function foldWhenPast() {
+  function foldWhenPast(e) {
+    if (e && e.type === "resize") cardBox = card.getBoundingClientRect();
+    // about to cover text: gone at once, a folding animation would pass over it
+    if (textUnder(cardBox, 24)) return removeCard(true);
     // "about one screen": scroll snapping (js/case-slides.js) can stop a little short of a whole one
     if (!roomForCard.matches || Math.abs(window.scrollY - cardFrom) >= window.innerHeight * 0.8) removeCard(false);
   }

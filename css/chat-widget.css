@@ -187,7 +187,7 @@
   background: var(--color-gray-on-dark);
 }
 
-/* EN | UA: plain text, a 44px high target that does not make the header taller */
+/* EN | UA: plain text, 44x44 targets that do not make the header taller or move the words */
 .aec__lang {
   display: flex;
   flex: none;
@@ -198,12 +198,25 @@
 }
 
 .aec .aec__lang button {
-  min-width: 30px;
+  position: relative; /* above the minimize button, where the targets meet */
+  z-index: 1;
+  width: 44px;
   height: 44px;
   border: 0;
   border-radius: 6px;
   background: none;
   color: var(--color-gray-on-dark);
+}
+
+/* the extra width goes outwards: into the space before EN and after UA */
+.aec .aec__lang button[data-lang="en"] {
+  margin-left: -14px;
+  padding-left: 14px;
+}
+
+.aec .aec__lang button[data-lang="uk"] {
+  margin: 0 -10px 0 -4px;
+  padding: 0 10px 0 4px;
 }
 
 .aec .aec__lang button:hover,
@@ -296,7 +309,7 @@
 
 .aec .aec__chip {
   padding: 7px 12px;
-  border: 1px solid var(--color-dark-gray);
+  border: 1px solid var(--color-light-gray);
   border-radius: 6px;
   background: none;
   font-size: 13px;
