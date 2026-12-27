@@ -413,11 +413,12 @@
 
 .aec .aec__cta {
   font: 600 13px/1.5 var(--font-display);
-  color: var(--color-purple-light);
+  color: var(--color-white);
   text-decoration: none;
 }
 
 .aec .aec__cta:hover {
+  color: var(--color-purple-light);
   text-decoration: underline;
 }
 
