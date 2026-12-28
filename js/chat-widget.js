@@ -485,7 +485,7 @@
   // false: no room for it now, ask again later
   function showCard() {
     if (!roomForCard.matches) return false;
-    var items = unused(QUESTIONS.slice(0, 2));
+    var items = unused(QUESTIONS.slice(0, 2).concat(window.CASE_CARD_THIRD || []));
     if (chat.open || !items.length) return setFlag("aec-card:" + PAGE);
 
     card = el("section", "aec__card");
