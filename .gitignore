@@ -13,3 +13,9 @@ Ridi/
 
 # Chatbot knowledge base: never publish (public repo)
 knowledge-base/
+
+# Private notes for Claude Code sessions (public repo)
+.claude/PRIVATE-CONTEXT.md
+
+# Local QA scripts
+tests/
