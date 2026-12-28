@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll): ці файли лишаються в репо, але сайт їх не віддає.
+exclude:
+  - CLAUDE.md
+  - docs/
+  - scripts/
+  - "Uniqkey 2 Images/"
