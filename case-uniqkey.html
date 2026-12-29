@@ -50,6 +50,7 @@
     <link rel="stylesheet" href="css/buttons.css" />
     <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/case-study.css" />
+    <link rel="stylesheet" href="css/case-impact.css" />
     <link rel="stylesheet" href="css/case-meta.css" />
     <link rel="stylesheet" href="css/case-nav.css" />
     <link rel="stylesheet" href="css/link-shimmer.css" />
@@ -60,8 +61,9 @@
     <script src="js/analytics.js"></script>
   </head>
   <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | inspect/adjust -->
-    <nav class="site-nav site-nav--case">
+    <nav class="site-nav site-nav--case" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <img class="nav-logo__avatar" src="assets/icons/logo-avatar.png" alt="" />
@@ -98,7 +100,7 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: CASE01-HERO-01 | Hero layout | inspect/adjust -->
       <section class="case-hero" data-reveal>
         <!-- hero background: solid #3d5bae under the 30% overlay (Figma 982:24288); the photo hero-bg.webp is no longer used -->
@@ -152,27 +154,26 @@
       </section>
 
       <!-- UI: CASE01-IMPACT-01 | Impact stats | inspect/adjust -->
-      <section class="case-impact" data-m-impact>
-        <p class="case-eyebrow cc-trick" data-reveal>Impact:</p>
-        <div class="case-impact__grid" data-reveal-group>
-          <div class="case-impact__item">
-            <p class="case-impact__value">+26%</p>
-            <p class="case-impact__label">User satisfaction</p>
+      <section class="impact impact--uniqkey" data-m-impact>
+        <p class="impact__title" role="heading" aria-level="2" data-reveal>Impact:</p>
+        <div class="impact__grid" data-reveal-group>
+          <div class="impact__item">
+            <p class="impact__value">+26%</p>
+            <p class="impact__label">User satisfaction</p>
           </div>
-          <div class="case-impact__item">
-            <p class="case-impact__value">95%</p>
-            <p class="case-impact__label">Found nav&nbsp;improved</p>
+          <div class="impact__item">
+            <p class="impact__value">95%</p>
+            <p class="impact__label">Found nav&nbsp;improved</p>
           </div>
-          <div class="case-impact__item">
-            <p class="case-impact__value">85%</p>
-            <p class="case-impact__label">Security Score understood</p>
+          <div class="impact__item">
+            <p class="impact__value">85%</p>
+            <p class="impact__label">Security Score understood</p>
           </div>
-          <div class="case-impact__item">
-            <p class="case-impact__value">−27%</p>
-            <p class="case-impact__label">Support tickets</p>
+          <div class="impact__item">
+            <p class="impact__value">−27%</p>
+            <p class="impact__label">Support tickets</p>
           </div>
         </div>
-        <p class="case-impact__note">Company-reported metrics across the&nbsp;product team.</p>
       </section>
 
       <!-- UI: CASE-NAV-01 | Case section nav: in flow under the hero (and Impact), sticks under the header | Figma "Case nav / Sticky" (987:4210); css/case-nav.css + js/case-nav.js -->
@@ -197,7 +198,7 @@
 
       <!-- UI: CASE01-SCOPE-01 | Product scope card | inspect/adjust -->
       <section id="cs-context" data-case-section class="case-section case-scope" data-m-screen>
-        <p class="case-eyebrow" data-reveal>Context</p>
+        <p class="case-eyebrow" role="heading" aria-level="2" data-reveal>Context</p>
         <!-- IMAGE: CASE01-SCOPE-MOCKUP-01 | Admin portal, extension/mobile and iPhone device mockups | replaceable
              Column labels (Admin portal / Extension and Mobile App / Partner
              Portal) and the card background were removed — they're already
@@ -254,7 +255,7 @@
 
         <div class="case-bleed case-firstgen" data-reveal data-m-screen>
           <p class="case-eyebrow cc-trick cs-eyebrow">First-gen</p>
-          <p class="h3-case-study case-firstgen__heading cs-title">Dashboard</p>
+          <p class="h3-case-study case-firstgen__heading cs-title" role="heading" aria-level="3">Dashboard</p>
           <p class="body-main case-firstgen__caption">
             Before my&nbsp;redesign: the&nbsp;interface I&nbsp;inherited, not&nbsp;the&nbsp;one&nbsp;I&nbsp;designed.
           </p>
@@ -446,7 +447,7 @@
            (not one flowing paragraph). -->
       <section class="case-section" data-m-rise>
         <div class="case-shift case-shift--panel" data-reveal>
-          <p class="case-eyebrow case-eyebrow--white cc-trick">The&nbsp;shift</p>
+          <p class="case-eyebrow case-eyebrow--white cc-trick" role="heading" aria-level="2">The&nbsp;shift</p>
           <p class="case-shift__text">
             The&nbsp;admin no&nbsp;longer asks <strong>"what does this number mean?"</strong>.
           </p>
@@ -570,7 +571,7 @@
         <!-- "Results" nav item: from "The Shift" to the end of the case (Other Screens, awards, design system, prototype links), before Reviews -->
         <div id="cs-results" data-case-section class="case-results-focus" data-focus>
         <div class="case-shift-outro" data-reveal data-m-screen>
-          <p class="h3-case-study case-shift-outro-heading cs-subtitle">The&nbsp;Shift</p>
+          <p class="h3-case-study case-shift-outro-heading cs-subtitle" role="heading" aria-level="2">The&nbsp;Shift</p>
           <div class="case-shift-outro-cols body-main">
             <p>
               Rounded elements, vibrant colors, and&nbsp;visual noise gave way&nbsp;to&nbsp;sharp geometry,<br />
@@ -588,7 +589,7 @@
              "The Shift" panel's brighter --color-unibrand). -->
         <div class="case-shift case-shift--panel-results" data-reveal data-m-screen data-m-from="pop">
           <div class="case-shift__left">
-            <p class="h3-case-study case-shift__heading cs-subtitle">Results</p>
+            <p class="h3-case-study case-shift__heading cs-subtitle" role="heading" aria-level="2">Results</p>
             <p class="case-shift__text">
               That shift became part of&nbsp;a&nbsp;bigger result: 35% annual revenue
               growth, alongside the&nbsp;work of&nbsp;sales, marketing, and&nbsp;the&nbsp;wider
@@ -672,7 +673,7 @@
         </div>
 
         <div class="case-awards" data-reveal>
-          <p class="h2-section case-awards__heading">Product Awards at&nbsp;the Time.</p>
+          <p class="h2-section case-awards__heading" role="heading" aria-level="2">Product Awards at&nbsp;the Time.</p>
           <!-- IMAGE: CASE01-AWARDS-BANNER-01 | Product awards banner texture (decorative, no award logos present in Figma) | decorative -->
           <div class="case-awards__banner-frame">
             <img loading="lazy" width="1242" height="2208"
@@ -684,8 +685,8 @@
           </div>
         </div>
 
-        <div class="case-design-system">
-          <p class="h2-section case-design-system__heading cs-title" data-reveal>Design system</p>
+        <div class="case-design-system" id="cs-design-system">
+          <p class="h2-section case-design-system__heading cs-title" role="heading" aria-level="2" data-reveal>Design system</p>
           <p class="body-large case-design-system__intro" data-reveal>
             The&nbsp;Admin Portal was&nbsp;the&nbsp;foundation for&nbsp;everything that followed.
             As&nbsp;the&nbsp;system scaled across platforms, I&nbsp;turned the&nbsp;UI&nbsp;Kit&nbsp;into
@@ -693,7 +694,7 @@
           </p>
           <div class="case-design-system__cols" data-reveal-group>
             <div>
-              <p class="h3-case-study case-accent-blue">Foundation layer:</p>
+              <p class="h3-case-study case-accent-blue" role="heading" aria-level="3">Foundation layer:</p>
               <ul class="body-main">
                 <li>Typography</li>
                 <li>Color tokens</li>
@@ -702,7 +703,7 @@
               </ul>
             </div>
             <div>
-              <p class="h3-case-study case-accent-blue">Component library:</p>
+              <p class="h3-case-study case-accent-blue" role="heading" aria-level="3">Component library:</p>
               <ul class="body-main">
                 <li>Variants</li>
                 <li>States</li>
@@ -711,7 +712,7 @@
               </ul>
             </div>
             <div>
-              <p class="h3-case-study case-accent-blue">Development integration:</p>
+              <p class="h3-case-study case-accent-blue" role="heading" aria-level="3">Development integration:</p>
               <ul class="body-main">
                 <li>Figma Dev&nbsp;Mode</li>
                 <li>Documentation</li>
@@ -882,5 +883,12 @@
     <script src="js/case-other-carousel.js"></script>
     <script src="js/mobile-motion.js"></script>
     <script src="js/mobile-zoom.js"></script>
+    <!-- "Design systems" on Home links here. The section is not in the case nav, so js/case-nav.js
+         does not correct the jump once the images above have loaded -->
+    <script>
+      window.addEventListener("load", function () {
+        if (location.hash === "#cs-design-system") document.getElementById("cs-design-system").scrollIntoView();
+      });
+    </script>
   </body>
 </html>

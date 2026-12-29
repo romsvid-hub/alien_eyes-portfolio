@@ -63,8 +63,9 @@
     <script src="js/analytics.js"></script>
   </head>
   <body class="about-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | shared component, reused unchanged -->
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <img
@@ -110,7 +111,7 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: ABOUT-INTRO-01 | About Me title + body | matches Figma "About Me" (882:15405) -->
       <section class="about-hero">
         <div class="about-hero__inner">
@@ -123,7 +124,7 @@
             </div>
 
             <div class="about-block">
-              <h2 class="h3-case-study about-block__title">Workflow</h2>
+              <h2 id="workflow" class="h3-case-study about-block__title">Workflow</h2>
               <p class="body-main about-block__text">I&nbsp;work as&nbsp;a&nbsp;user advocate: conducting live interviews, analyzing heatmaps and&nbsp;session recordings, forming hypotheses through JTBD and&nbsp;CJM. From there: IA, user flows, UI, and&nbsp;a&nbsp;Design System ready for&nbsp;handoff. I&nbsp;follow Double Diamond principles and&nbsp;when needed I&nbsp;organize roadmaps, break work into sprints, and&nbsp;run&nbsp;the&nbsp;process as&nbsp;a&nbsp;Scrum facilitator. When it&nbsp;helps the&nbsp;team, I&nbsp;take the&nbsp;design into code myself, up&nbsp;to&nbsp;a&nbsp;live release. The&nbsp;best solutions usually appear after the&nbsp;first iteration, when the&nbsp;product is&nbsp;live and&nbsp;generating real feedback. In&nbsp;practice, that means five steps: scan &amp; diagnose, deconstruct &amp; architect, synchronize &amp; systemize, build &amp; ship, calibrate &amp; evolve.</p>
             </div>
 

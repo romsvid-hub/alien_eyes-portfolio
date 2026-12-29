@@ -114,6 +114,10 @@
     3+ times, not invented.
   */
   --color-cta-purple: #7b61ff;
+
+  /* "Tap to zoom" under the case images (phones): 4.7:1 or better on their backgrounds */
+  --color-zoom-hint: #666a71;
+  --color-zoom-hint-on-dark: rgba(255, 255, 255, 0.92);
   /* WCAG AA (4.5:1) variants for specific cases; the global tokens above stay
      as they are because they are used elsewhere (borders, light backgrounds,
      nav popup, footer, accents). */

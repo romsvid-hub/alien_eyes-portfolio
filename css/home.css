@@ -710,6 +710,36 @@
   color: var(--color-white);
 }
 
+/* the whole item leads to the proof: the link's ::after covers it */
+.expertise-item__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.expertise-item__link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.expertise-item__link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.expertise-item__link:focus-visible::after {
+  outline: 2px solid var(--color-white);
+  outline-offset: -2px;
+}
+
+.expertise-item__arrow {
+  display: inline-block; /* not underlined */
+  font-weight: 400;
+  opacity: 0.55;
+}
+
 .expertise-item__text {
   margin: 0;
   font-family: var(--font-body);

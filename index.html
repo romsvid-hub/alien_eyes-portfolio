@@ -85,12 +85,14 @@
     <link rel="stylesheet" href="css/reveal.css" />
     <link rel="stylesheet" href="css/home-scroll.css" />
     <link rel="stylesheet" href="css/mobile.css" />
+    <link rel="stylesheet" href="css/hero-flip.css" />
     <!-- Microsoft Clarity analytics -->
     <script src="js/analytics.js"></script>
   </head>
   <body class="page-home">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | inspect/adjust -->
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <!-- IMAGE: GLOBAL-NAV-LOGO-01 | Site logo mark (Nav) | replaceable -->
@@ -140,16 +142,19 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: HOME-HERO-01 | Hero layout | inspect/adjust -->
       <section class="home-section hero-section">
         <div class="hero-card" data-reveal>
+          <span class="hm-sphere hm-sphere--follow hm-sphere--hero-a" aria-hidden="true"></span>
+          <span class="hm-sphere hm-sphere--hero-b" aria-hidden="true"></span>
+          <!-- UI: HOME-HERO-02 | The two sides of the card (js/hero-flip.js, css/hero-flip.css).
+               The front wrapper has no box of its own (display: contents) -->
+          <div class="hero-front" id="hero-front">
           <div class="hero-card__texture" aria-hidden="true"></div>
           <!-- Decorative starfield, JS-populated (js/hero-stars.js) — sits
                above the texture overlay. -->
           <div class="hero-card__stars" aria-hidden="true"></div>
-          <span class="hm-sphere hm-sphere--follow hm-sphere--hero-a" aria-hidden="true"></span>
-          <span class="hm-sphere hm-sphere--hero-b" aria-hidden="true"></span>
           <div class="hero-card__photo">
             <!-- IMAGE: HOME-HERO-01 | Hero portrait | replaceable -->
             <img
@@ -187,13 +192,38 @@
               />
             </a>
           </div>
+          <!-- keyboard and screen readers only: shown on focus (css/hero-flip.css) -->
+          <button class="hero-flip" type="button" aria-expanded="false" aria-controls="hero-back" data-hero-flip hidden>Show key achievements</button>
+          </div>
+          <!-- CONTENT: HOME-HERO-02 | Key achievements | editable with approval -->
+          <div class="hero-back" id="hero-back" aria-hidden="true" inert>
+            <div class="hero-identity">
+              <p class="h3-case-study hero-identity__name">Roman Sviderskyi</p>
+              <p class="body-main hero-identity__role">Product Designer</p>
+            </div>
+            <h2 class="hero-back__title" tabindex="-1">Key achievements</h2>
+            <button class="hero-flip" type="button" data-hero-flip-back>Back to intro</button>
+            <ul class="hero-back__list">
+              <li><span class="hero-back__label">UNIQKEY · ADMIN PORTAL</span> Admins found data <b>30%</b> faster; support requests dropped by&nbsp;<b>27%</b>.</li>
+              <li><span class="hero-back__label">UNIQKEY · 2FA APP</span> Data found <b>40%</b> faster after the&nbsp;first iteration.<br /><b>20%</b> of&nbsp;users only noticed the&nbsp;app got&nbsp;easier.</li>
+              <li><span class="hero-back__label">ALL TOGETHER JOBS · DEI AUDIT</span> <b>~300</b> questions → <b>30–40</b> per&nbsp;company, split into Enterprise and&nbsp;SMB tracks after <b>18</b>&nbsp;interviews and&nbsp;<b>71</b>&nbsp;surveys.</li>
+              <li><span class="hero-back__label">DESIGN SYSTEMS</span> Built and&nbsp;scaled design systems across web, <br class="br-desktop" />mobile, desktop and&nbsp;browser extensions.</li>
+            </ul>
+            <div class="hero-back__actions">
+              <a class="btn btn--primary btn--contact" href="#case-studies" data-hero-cases data-event="hero_cases_click">
+                See case studies
+                <img loading="lazy" class="btn__icon hero-back__arrow" src="assets/icons/icon-arrow-right.svg" alt="" />
+              </a>
+              <a class="btn btn--secondary" href="https://drive.google.com/file/d/1B_2mpjCwFHmCarz_LHOCkQCAJklA4lkh/view?usp=sharing" target="_blank" rel="noopener" aria-label="View my CV (opens in a new tab)" data-event="cv_click_hero_back">View my&nbsp;CV</a>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- UI: HOME-CLIENT-LOGOS-01 | Client logos section | inspect/adjust -->
       <section class="home-section logos-section" data-m-exit="right">
         <!-- CONTENT: HOME-CLIENT-LOGOS-01 | Section heading | editable with approval -->
-        <p class="h2-section logos-heading home-col" data-reveal>I&nbsp;worked with:</p>
+        <p class="h2-section logos-heading home-col" role="heading" aria-level="2" data-reveal>I&nbsp;worked with:</p>
         <div class="logos-grid home-col" data-reveal-group>
           <!-- LINK: HOME-CLIENT-LOGO-01 | ALL TOGETHER JOBS -->
           <a
@@ -252,7 +282,7 @@
               <path d="M8 8H40C41.6569 8 43 9.34315 43 11V37C43 38.6569 41.6569 40 40 40H8C6.34315 40 5 38.6569 5 37V11C5 9.34315 6.34315 8 8 8Z" stroke-width="2" stroke="currentColor"/>
               <path d="M5 16H17M17 16H43M17 16V26M17 26V40M17 26H43" stroke-width="2" stroke="currentColor"/>
             </svg>
-            <h3 class="expertise-item__title">Complex B2B systems</h3>
+            <h3 class="expertise-item__title"><a class="expertise-item__link" href="case-uniqkey#cs-key-decisions">Complex B2B systems<span class="expertise-item__arrow" aria-hidden="true">&nbsp;→</span></a></h3>
             <p class="expertise-item__text">Dashboards, data tables and&nbsp;admin navigation that make dense data usable.</p>
           </li>
           <li class="expertise-item">
@@ -262,7 +292,7 @@
               <path d="M14 27C17.866 27 21 30.134 21 34C21 37.866 17.866 41 14 41C10.134 41 7 37.866 7 34C7 30.134 10.134 27 14 27Z" stroke-width="2" stroke="currentColor"/>
               <path d="M30 27H38C39.6569 27 41 28.3431 41 30V38C41 39.6569 39.6569 41 38 41H30C28.3431 41 27 39.6569 27 38V30C27 28.3431 28.3431 27 30 27Z" stroke-width="2" stroke="currentColor"/>
             </svg>
-            <h3 class="expertise-item__title">Design systems</h3>
+            <h3 class="expertise-item__title"><a class="expertise-item__link" href="case-uniqkey#cs-design-system">Design systems<span class="expertise-item__arrow" aria-hidden="true">&nbsp;→</span></a></h3>
             <p class="expertise-item__text">Tokens and&nbsp;components that stay consistent across web, mobile and&nbsp;browser extensions.</p>
           </li>
           <li class="expertise-item">
@@ -272,7 +302,7 @@
               <path d="M24 18C24 19.6569 22.6569 21 21 21C19.3431 21 18 19.6569 18 18C18 16.3431 19.3431 15 21 15C22.6569 15 24 16.3431 24 18Z" stroke-width="2" stroke="currentColor"/>
               <path d="M15 27C16.5 24 25.5 24 27 27" stroke-width="2" stroke-linecap="round" stroke="currentColor"/>
             </svg>
-            <h3 class="expertise-item__title">Research-led decisions</h3>
+            <h3 class="expertise-item__title"><a class="expertise-item__link" href="case-atj-2#cs-research">Research-led decisions<span class="expertise-item__arrow" aria-hidden="true">&nbsp;→</span></a></h3>
             <p class="expertise-item__text">Deep discovery: interviews, JTBD and&nbsp;usability testing behind key&nbsp;product decisions.</p>
           </li>
           <li class="expertise-item">
@@ -281,7 +311,7 @@
               <path d="M4 15H44" stroke-width="2" stroke="currentColor"/>
               <path d="M19 22L14 27L19 32M29 22L34 27L29 32M26 21L22 33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
             </svg>
-            <h3 class="expertise-item__title">Design engineering</h3>
+            <h3 class="expertise-item__title"><a class="expertise-item__link" href="about#workflow">Design engineering<span class="expertise-item__arrow" aria-hidden="true">&nbsp;→</span></a></h3>
             <p class="expertise-item__text">Working front-end built with&nbsp;Claude Code: Tailwind CSS, Storybook and&nbsp;Vercel, tested and&nbsp;deployed by&nbsp;me.</p>
           </li>
         </ul>
@@ -747,6 +777,7 @@
     <script src="js/experience-accordion.js"></script>
     <script src="js/hero-stars.js"></script>
     <script src="js/card-motion.js"></script>
+    <script src="js/hero-flip.js"></script>
     <script src="js/home-scroll.js"></script>
     <script src="js/mobile-motion.js"></script>
     <script src="js/home-scroll-restore.js"></script>

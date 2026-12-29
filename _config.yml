@@ -2,5 +2,8 @@
 exclude:
   - CLAUDE.md
   - docs/
+  - package.json
+  - package-lock.json
+  - node_modules/
   - scripts/
   - "Uniqkey 2 Images/"

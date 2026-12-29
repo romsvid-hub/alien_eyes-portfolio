@@ -1,0 +1,302 @@
+/*
+  Home hero: the back of the card, "Key achievements" (js/hero-flip.js). The card itself turns,
+  so both sides share its glass, border, glow and height; the back lies over the front and
+  never changes the size of the card.
+*/
+
+.hero-front {
+  display: contents;
+}
+
+.hero-card.can-flip {
+  cursor: pointer;
+}
+
+.hero-card.is-flipped .hero-front,
+.hero-back {
+  visibility: hidden;
+}
+
+.hero-card.is-flipped .hero-back,
+.hero-card.is-fading .hero-front {
+  visibility: visible;
+}
+
+.hero-card.is-flipped .hero-card__star {
+  animation-play-state: paused;
+}
+
+/* the card turns on a click; these two are for the keyboard and show only on focus */
+.hero-flip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--hm-bg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.hero-flip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- back ---------- */
+
+/* top and bottom come from js/hero-flip.js: level with the name and the button of the front */
+.hero-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--hero-back-top, 48px) 48px var(--hero-back-bottom, 48px);
+  color: var(--color-white);
+  font-family: var(--font-body);
+}
+
+.hero-back__title {
+  margin: 40px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 48px;
+}
+
+/* focused by the script, not a control */
+.hero-back__title:focus,
+.case-studies-heading:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.page-home .hero-back__list {
+  max-width: none; /* two columns: the 720px line limit of css/typography.css is for one */
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 24px 64px;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.hero-back__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 254, 254, 0.72);
+}
+
+/* #7b61ff gives 3.9:1 on the card; this lighter step stays readable under the glow too */
+.hero-back__list b {
+  font-weight: 700;
+  color: #b5a6ff;
+}
+
+.hero-back__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* one above the other, both as long as "Contact me" on the front */
+.page-home .hero-back__actions .btn {
+  box-sizing: border-box;
+  justify-content: center;
+  width: 212px;
+}
+
+@media (min-width: 1024px) {
+  .page-home .hero-back__actions .btn {
+    width: 274px;
+  }
+}
+
+.hero-back__arrow {
+  transform: rotate(90deg);
+}
+
+/* the same glow as on the front, softer under running text */
+.page-home .hero-card.is-flipped.is-hovered .hm-sphere--hero-a {
+  opacity: 0.45;
+}
+
+/* narrow or low desktop windows */
+@media (min-width: 1024px) and (max-width: 1199px), (min-width: 1024px) and (max-height: 760px) {
+  .page-home .hero-back__list {
+    gap: 20px 48px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/* tablet: the achievements stand above the buttons, like the headline on the front */
+@media (max-width: 1023px) {
+  .hero-back {
+    padding-inline: 24px;
+  }
+
+  .hero-back__title {
+    margin-top: auto;
+  }
+
+  .page-home .hero-back__list {
+    flex: none;
+    gap: 32px;
+    padding: 32px 0 48px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-back__title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .page-home .hero-back__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .hero-back__label {
+    margin-bottom: 0;
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-back__actions {
+    gap: 8px;
+  }
+
+  .page-home .hero-back__actions .btn {
+    width: 100%;
+  }
+}
+
+/* short phones: the same text in a lower card */
+@media (max-width: 767px) and (max-height: 780px) {
+  .hero-back .hero-identity {
+    gap: 0;
+  }
+
+  .hero-back .hero-identity__name {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .hero-back .hero-identity__role {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .hero-back__title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .page-home .hero-back__list {
+    gap: 6px;
+    padding: 4px 0 8px;
+    line-height: 19px;
+  }
+
+  .hero-back__label {
+    line-height: 14px;
+  }
+}
+
+/* tall phones: more air between the achievements */
+@media (max-width: 767px) and (min-height: 820px) {
+  .page-home .hero-back__list {
+    gap: 16px;
+    padding: 14px 0 20px;
+  }
+}
+
+/* a phone on its side */
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 500px) {
+  .hero-back__title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .page-home .hero-back__list {
+    gap: 10px 32px;
+    padding: 8px 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .hero-back__label {
+    margin-bottom: 0;
+  }
+}
+
+/* the manual line break applies from 1280px only, as on the front (css/home.css) */
+@media (max-width: 1279px) {
+  .hero-back__list .br-desktop {
+    display: none;
+  }
+}
+
+/* narrow phones: 13px keeps the 2FA lines whole and leaves room for both buttons */
+@media (max-width: 389px) {
+  .page-home .hero-back__list {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .hero-back__actions {
+    gap: 8px;
+  }
+}
+
+/* a small phone on its side */
+@media (min-width: 568px) and (max-width: 767px) and (max-height: 430px) {
+  .page-home .hero-back__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+    padding: 8px 0 16px;
+  }
+}
+
+/* the side padding of the front (css/mobile.css) */
+@media (max-width: 767px) and (min-height: 431px) and (max-height: 740px) {
+  .hero-back {
+    padding-inline: 20px;
+  }
+}
+
+/* the two smallest cases: the card is a little taller on both sides, so the back fits */
+@media (max-width: 767px) and (max-height: 430px) {
+  .page-home .hero-card {
+    min-height: 448px;
+  }
+}
+
+@media (max-width: 339px) {
+  .page-home .hero-card {
+    min-height: 520px;
+  }
+}

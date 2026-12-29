@@ -125,3 +125,8 @@
   background-image: radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.0975) 1px, transparent 1.4px);
   background-size: 24px 24px;
 }
+
+/* linked from "Design engineering" on Home: stops under the header, with air */
+#workflow {
+  scroll-margin-top: 112px;
+}

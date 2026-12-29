@@ -49,7 +49,10 @@ body .ridi-hero.is-hovered {
   saturation; the grey heroes get a light periwinkle, so the headline stays above 3:1 under
   the glow. Size, blur and easing as the Home Glow sphere (620px, blur 30px CSS).
 */
-.atj-hero,
+.atj-hero {
+  --glow-rgb: 240, 203, 190; /* a light tint of the headline's own #c44323 (Roman, 2026-12-29) */
+}
+
 .atj2-hero {
   --glow-rgb: 190, 199, 228; /* on #dadadb: about 8% deeper, cool, not grey */
 }

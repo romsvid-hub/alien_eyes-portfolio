@@ -77,16 +77,6 @@
   color: var(--color-subtle-text);
 }
 
-/*
-  "Impact:" is the only remaining plain (non--lg, non-.cs-title) use of
-  this class — its own stats grid isn't plain text, so it's out of the
-  shared section-heading rhythm (see typography.css .cs-title) and keeps
-  its original fixed 16px instead.
-*/
-.uq2-impact-heading {
-  margin-bottom: 16px;
-}
-
 .uq2-eyebrow--lg {
   font-size: var(--h2-size);
   line-height: 1.2;
@@ -267,63 +257,6 @@
   --case-meta-dd-color: #e6e6e6;
   --case-meta-dd-opacity: 1;
   --case-meta-mt: 0;
-}
-
-/* ---------- Impact stats ---------- */
-
-.uq2-impact {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-@media (min-width: 1024px) {
-  .uq2-impact {
-    flex-direction: row;
-    gap: 24px;
-  }
-}
-
-.uq2-impact__item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-@media (min-width: 640px) {
-  .uq2-impact__item {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-  }
-}
-
-.uq2-impact__value {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 1;
-  color: var(--color-unibrand);
-  margin: 0;
-  flex-shrink: 0;
-}
-
-@media (min-width: 640px) {
-  .uq2-impact__value {
-    font-size: 64px;
-  }
-}
-
-.uq2-impact__label {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 18px;
-  line-height: 28px;
-  color: var(--color-subtle-text);
-  margin: 0;
-  min-width: 0;
 }
 
 /* ---------- Product Scope ---------- */

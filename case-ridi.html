@@ -60,8 +60,9 @@
     <script src="js/analytics.js"></script>
   </head>
   <body class="case-page ridi-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | shared component, reused unchanged -->
-    <nav class="site-nav site-nav--case">
+    <nav class="site-nav site-nav--case" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <img class="nav-logo__avatar" src="assets/icons/logo-avatar.png" alt="" />
@@ -98,7 +99,7 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: CASE05-HERO-01 | Hero | matches Figma "Hero" (866:14394), synced 2026-09-12 -->
       <section class="ridi-hero" data-reveal>
         <img class="ridi-hero__bg" src="assets/case-ridi/hero-bg.webp" alt="" aria-hidden="true" />
@@ -329,7 +330,7 @@
       <!-- UI: CASE05-DECISIONS-01 | Key Decisions | matches Figma "Key Decisions" (816:13050) -->
       <section id="cs-key-decisions" data-case-section class="ridi-section" data-m-rise>
         <div class="ridi-decisions-panel">
-          <h1 class="ridi-heading" style="font-size: 40px" data-reveal>Key Decisions</h1>
+          <h1 class="ridi-heading" aria-level="2" style="font-size: 40px" data-reveal>Key Decisions</h1>
           <p class="body-large" data-reveal>
             Every decision below is&nbsp;tied to&nbsp;the&nbsp;context of&nbsp;riding, which is&nbsp;what separates
             product thinking from «pretty screens».
@@ -683,6 +684,7 @@
     <script src="js/reveal.js"></script>
     <script src="js/mobile-motion.js"></script>
     <script src="js/mobile-zoom.js"></script>
+    <script src="js/scroll-focus.js"></script>
     <script src="js/ridi-animations.js"></script>
   </body>
 </html>

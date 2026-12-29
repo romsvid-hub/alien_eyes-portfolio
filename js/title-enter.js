@@ -28,10 +28,7 @@
     { title: "#case-studies .case-studies-heading" },
     { title: "#experience .experience-heading" },
     // case studies
-    { title: ".atj-impact .atj-eyebrow", items: ".atj-impact__item" },
-    { title: ".atj2-impact .atj2-eyebrow", items: ".atj2-facts__item" },
-    { title: ".uq2-impact-heading", items: ".uq2-impact__item" },
-    { title: ".case-impact .case-eyebrow", items: ".case-impact__item" },
+    { title: ".impact__title", items: ".impact__item" },
     { title: "section:has(> .yoy-facts) > .yoy-heading", items: ".yoy-facts__card", narrowFrom: "-72px 0" },
     { title: ".ridi-block--audience .ridi-subheading", items: ".ridi-audience__item", block: ".ridi-block--audience" }
   ];
