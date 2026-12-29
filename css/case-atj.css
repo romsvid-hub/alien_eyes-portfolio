@@ -374,66 +374,6 @@
   }
 }
 
-/* ---------- Impact stats (2:13863) ---------- */
-
-.atj-impact {
-  padding: 32px var(--page-px) 48px;
-}
-
-.atj-impact__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px 24px;
-}
-
-@media (min-width: 1024px) {
-  .atj-impact__grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 48px;
-  }
-}
-
-.atj-impact__item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-@media (min-width: 768px) {
-  .atj-impact__item {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 16px 16px 0;
-  }
-}
-
-.atj-impact__value {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 40px;
-  line-height: 1;
-  color: var(--color-atj-accent);
-  margin: 0;
-  flex-shrink: 0;
-}
-
-@media (min-width: 768px) {
-  .atj-impact__value {
-    font-size: 64px;
-  }
-}
-
-.atj-impact__label {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 18px;
-  color: var(--color-subtle-text);
-  margin: 0;
-  min-width: 0;
-}
-
 /* ---------- Research (2:13879) ---------- */
 
 /*

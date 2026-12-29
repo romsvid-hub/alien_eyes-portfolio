@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="css/reveal.css" />
     <link rel="stylesheet" href="css/case-motion.css" />
     <link rel="stylesheet" href="css/case-uniqkey-2.css" />
+    <link rel="stylesheet" href="css/case-impact.css" />
     <link rel="stylesheet" href="css/case-meta.css" />
     <link rel="stylesheet" href="css/case-nav.css" />
     <link rel="stylesheet" href="css/link-shimmer.css" />
@@ -60,8 +61,9 @@
     <script src="js/analytics.js"></script>
   </head>
   <body class="uq2-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | shared component, reused unchanged -->
-    <nav class="site-nav site-nav--case">
+    <nav class="site-nav site-nav--case" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <img class="nav-logo__avatar" src="assets/icons/logo-avatar.png" alt="" />
@@ -98,7 +100,7 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: CASE-UQ2-HERO-01 | Hero | matches Figma "Hero" (898:19946) -->
       <section class="uq2-hero">
         <div class="uq2-hero__media">
@@ -140,16 +142,16 @@
       </section>
 
       <!-- UI: CASE-UQ2-IMPACT-01 | Impact stats | matches Figma "Impact Stats Section" (898:21068) -->
-      <section class="uq2-section" data-m-impact>
-        <p class="uq2-eyebrow uq2-impact-heading" data-reveal>Impact:</p>
-        <div class="uq2-impact" data-reveal-group>
-          <div class="uq2-impact__item">
-            <p class="uq2-impact__value">+40%</p>
-            <p class="uq2-impact__label">Faster time to&nbsp;find data after the&nbsp;first&nbsp;iteration, calculated by the&nbsp;company's&nbsp;analysts</p>
+      <section class="impact impact--uniqkey impact--column" data-m-impact>
+        <p class="impact__title" role="heading" aria-level="2" data-reveal>Impact:</p>
+        <div class="impact__grid impact__grid--wide" data-reveal-group>
+          <div class="impact__item">
+            <p class="impact__value">+40%</p>
+            <p class="impact__label">Faster time to&nbsp;find data after the&nbsp;first&nbsp;iteration, calculated by the&nbsp;company's&nbsp;analysts</p>
           </div>
-          <div class="uq2-impact__item">
-            <p class="uq2-impact__value">20%</p>
-            <p class="uq2-impact__label">of&nbsp;users didn't even notice what changed, only that the&nbsp;app&nbsp;got&nbsp;easier to&nbsp;use.</p>
+          <div class="impact__item">
+            <p class="impact__value">20%</p>
+            <p class="impact__label">of&nbsp;users didn't even notice what changed, only that the&nbsp;app&nbsp;got&nbsp;easier to&nbsp;use.</p>
           </div>
         </div>
       </section>
@@ -178,7 +180,7 @@
       <!-- UI: CASE-UQ2-CONTEXT-01 | Context | matches Figma "Context - Selection" (898:19985) -->
       <!-- "Context" nav item = Context + Product Scope + My Scope, up to The Challenge: the anchor sits on the first of them -->
       <section id="cs-context" data-case-section class="uq2-section" data-m-screen>
-        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" data-reveal>Context</p>
+        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Context</p>
         <p class="body-large" data-reveal>
           Uniqkey's mobile app&nbsp;is&nbsp;a&nbsp;password manager and&nbsp;2FA companion to&nbsp;the&nbsp;Admin Portal — the&nbsp;key&nbsp;to&nbsp;accessing both personal and&nbsp;corporate data. It&nbsp;had&nbsp;grown cluttered and&nbsp;inconsistent as&nbsp;features piled up. I&nbsp;redesigned the&nbsp;core flows twice: once to&nbsp;fix&nbsp;usability for&nbsp;existing users, once to&nbsp;adapt the&nbsp;same product for&nbsp;enterprise B2B teams.
         </p>
@@ -189,7 +191,7 @@
 
       <!-- UI: CASE-UQ2-SCOPE-01 | Product Scope | matches Figma "Product Scope Section" (903:21336) -->
       <section class="uq2-section uq2-section--scope" data-m-exit="left">
-        <p class="uq2-eyebrow cs-title" data-reveal>Product Scope</p>
+        <p class="uq2-eyebrow cs-title" role="heading" aria-level="2" data-reveal>Product Scope</p>
         <p class="body-large uq2-scope__intro" data-reveal>
           The&nbsp;mobile app&nbsp;is&nbsp;one&nbsp;piece of&nbsp;a&nbsp;larger ecosystem. Corporate logins, permissions,<br class="br-desktop" />
           and&nbsp;password policies are&nbsp;set&nbsp;and&nbsp;managed by&nbsp;the&nbsp;admin on&nbsp;the&nbsp;Admin Portal,<br class="br-desktop" />
@@ -202,7 +204,7 @@
 
       <!-- UI: CASE-UQ2-MYSCOPE-01 | My Scope | matches Figma "My Scope - Selection" (898:20021) -->
       <section class="uq2-section" data-m-screen data-m-from="pop">
-        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" data-reveal>My&nbsp;Scope</p>
+        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" role="heading" aria-level="2" data-reveal>My&nbsp;Scope</p>
         <div class="uq2-grid" data-reveal-group>
           <div class="uq2-grid__col">
             <h3>Role:</h3>
@@ -228,7 +230,7 @@
       <section id="cs-challenge" data-case-section class="uq2-section uq2-section--panel" data-focus data-m-screen data-m-from="pop">
         <div class="uq2-panel" data-reveal data-m-hold>
           <div class="uq2-panel__inner">
-            <p class="uq2-panel__eyebrow">The&nbsp;Challenge</p>
+            <p class="uq2-panel__eyebrow" role="heading" aria-level="2">The&nbsp;Challenge</p>
             <div class="uq2-challenge__content">
               <div class="uq2-challenge__card">
                 <p>
@@ -260,7 +262,7 @@
 
       <!-- UI: CASE-UQ2-BEFORE-01 | Before | matches Figma "Before column" (899:21118) -->
       <section class="uq2-section uq2-section--before" data-m-rise>
-        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" data-reveal>Before:</p>
+        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Before:</p>
         <p class="body-large uq2-before__lead" data-reveal>
           Essential navigation tools and&nbsp;search fields were buried in&nbsp;an&nbsp;unstructured list,
           making the&nbsp;app&nbsp;confusing to&nbsp;use.
@@ -272,7 +274,7 @@
 
       <!-- UI: CASE-UQ2-RESEARCH-01 | Research | matches Figma "Research - Selection" (898:20062) -->
       <section id="cs-research" data-case-section class="uq2-section" data-m-rise>
-        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" data-reveal>Research</p>
+        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Research</p>
         <p class="body-large" data-reveal>
           Support team feedback showed that simple usability tweaks would be&nbsp;enough, so&nbsp;I&nbsp;started
           with a&nbsp;heuristic analysis.
@@ -281,21 +283,21 @@
         <p class="uq2-research__label">Pain points for&nbsp;users:</p>
         <div class="uq2-cards" data-reveal-group>
           <div class="uq2-card">
-            <h4>Undefined App State on Launch</h4>
+            <h4 aria-level="3">Undefined App State on Launch</h4>
             <p>
               Users expected to&nbsp;see&nbsp;an&nbsp;immediate login request popup upon opening the&nbsp;app.
               Instead, they were presented with a&nbsp;list of&nbsp;saved services in&nbsp;the&nbsp;first few&nbsp;seconds, causing confusion.
             </p>
           </div>
           <div class="uq2-card">
-            <h4>Unclear Steps When Missing Push Notifications</h4>
+            <h4 aria-level="3">Unclear Steps When Missing Push Notifications</h4>
             <p>
               If&nbsp;users missed a&nbsp;push notification, they had&nbsp;to&nbsp;manually trigger it&nbsp;again. This
               resulted in&nbsp;receiving all&nbsp;missed notifications at&nbsp;once, with the&nbsp;relevant one&nbsp;buried at&nbsp;the&nbsp;bottom, increasing cognitive load and&nbsp;delaying access.
             </p>
           </div>
           <div class="uq2-card">
-            <h4>Lack of&nbsp;Clear Visibility for Important Updates</h4>
+            <h4 aria-level="3">Lack of&nbsp;Clear Visibility for Important Updates</h4>
             <p>
               Users struggled to&nbsp;find security-related changes, check access to&nbsp;stored
               passwords, or&nbsp;manage permissions efficiently.
@@ -359,7 +361,7 @@
       <section id="cs-key-decisions" data-case-section class="uq2-section uq2-section--panel">
         <div class="uq2-panel" data-reveal>
           <div class="uq2-panel__inner">
-            <p class="uq2-panel__eyebrow uq2-panel__eyebrow--h1">Key Solutions</p>
+            <p class="uq2-panel__eyebrow uq2-panel__eyebrow--h1" role="heading" aria-level="2">Key Solutions</p>
             <p class="uq2-panel__title">B2B: Access Rights and Department Filtering</p>
             <div class="uq2-panel__media" data-zoom-dark>
               <img loading="lazy" width="3856" height="1820" src="assets/case-uniqkey-2/key-solution-flow.png" alt="Flow: filtering logins by department, then opening a detailed login view with 2FA code and sharing tags" data-zoom />
@@ -367,7 +369,7 @@
             <div class="uq2-decision uq2-decision--on-blue" data-reveal-group>
               <div class="uq2-decision__grid">
                 <div class="uq2-decision__card">
-                  <h4>Problem</h4>
+                  <h4 aria-level="3">Problem</h4>
                   <p>
                     Enterprise clients (such as&nbsp;government and&nbsp;financial institutions) require
                     department-level access control and&nbsp;expect a&nbsp;more formal, restrained
@@ -375,7 +377,7 @@
                   </p>
                 </div>
                 <div class="uq2-decision__card">
-                  <h4>Solution</h4>
+                  <h4 aria-level="3">Solution</h4>
                   <p>
                     I&nbsp;made the&nbsp;design more restrained and&nbsp;formal, feeling more like a&nbsp;structured
                     document rather than a&nbsp;bright B2C product, and&nbsp;implemented a&nbsp;robust B2B
@@ -387,7 +389,7 @@
                   </p>
                 </div>
                 <div class="uq2-decision__card">
-                  <h4>Why?</h4>
+                  <h4 aria-level="3">Why?</h4>
                   <p>
                     This wasn't just a&nbsp;rebranding, but&nbsp;a&nbsp;recalibration for&nbsp;a&nbsp;specific business and&nbsp;bureaucratic audience that often thinks in&nbsp;terms of&nbsp;processes and&nbsp;legalities.
                     A&nbsp;formal appearance and&nbsp;granular access control are&nbsp;strict requirements for&nbsp;corporate buyers, not&nbsp;merely aesthetic whims.
@@ -401,7 +403,7 @@
 
       <!-- UI: CASE-UQ2-FEATURES-01 | Other Core Features | matches Figma "Section — Other Core Features" (898:20213) -->
       <section id="cs-core-features" data-case-section class="uq2-section" data-m-screen>
-        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" data-reveal>Other Features</p>
+        <p class="h2-section uq2-eyebrow uq2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Other Features</p>
         <div class="uq2-features">
           <div data-reveal>
             <h3 class="h3-case-study uq2-feature__title">Onboarding and&nbsp;Gradual Feature Introduction</h3>

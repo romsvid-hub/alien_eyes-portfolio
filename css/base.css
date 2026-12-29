@@ -110,3 +110,48 @@ ul {
   margin: 0;
   padding: 0;
 }
+
+/*
+  Keyboard focus: a white and a purple ring, so that it shows on the dark pages, the white
+  cases and the coloured panels alike. Zero specificity: a component's own focus style wins.
+*/
+:where(a, button, summary, input, textarea, select, [tabindex]):where(:focus-visible) {
+  outline: 2px solid var(--color-cta-purple);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-white);
+}
+
+:where(main):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* the first Tab stop of every page; out of sight until it has focus */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 8px;
+  z-index: 1000;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-dark-alien);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* text links on a line of their own are 17-21px tall: 24px or more to hit (WCAG 2.5.8).
+   Padding of an inline box does not move the text around it. */
+.exp__company,
+.site-footer__contact a,
+.case-meta dd a,
+.uq2-results li a,
+.atj-scope__link,
+.atj2-uikit__link a,
+.atj-uikit__link a {
+  padding-block: 4px;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "alieneyes-portfolio-tools",
+  "private": true,
+  "description": "Dev-only checks. Nothing here ships to the site.",
+  "scripts": {
+    "a11y": "node scripts/a11y-check.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "playwright": "^1.64.1"
+  }
+}

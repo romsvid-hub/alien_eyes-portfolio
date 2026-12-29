@@ -19,3 +19,6 @@ knowledge-base/
 
 # Local QA scripts
 tests/
+
+# Dev-only check tools (npm run a11y)
+node_modules/

@@ -6,16 +6,18 @@
 
   Surfaces:
     Home hero and case cards, the related-case card      tilt + glow
-    case study heroes                                    tilt + glow (in the case's own dark tone)
+    case study heroes                                    tilt + glow (in the case's own tone)
     the "Case Studies" and "Feedbacks" header popups     glow only
   A sphere that is not in the markup is created on first hover.
 
-  Hover is mouse only and from 1024px; below that, press-and-move (see further down).
+  Hover is mouse only and from 1024px; below that, press-and-move, on case cards only
+  (see further down): the heroes never lean on touch.
   Never with prefers-reduced-motion. Elements are picked up on first use, so cards cloned
   later (js/related-case.js) and popups work too. Per frame only transform changes.
 */
 (function () {
   var TILT = ".hero-card, .case-card, .case-hero, .atj-hero, .atj2-hero, .uq2-hero, .yoy-hero, .ridi-hero";
+  var TOUCH = ".case-card";
   var FLAT = ".nav-popup--cases, .nav-popup--feedbacks";
   var SURFACE = TILT + ", " + FLAT;
 
@@ -28,6 +30,13 @@
   var attached = new WeakSet();
   var handles = new WeakMap();
   var live = [];
+  // sizes are read once and kept until the page scrolls or is resized, not on every move
+  var layoutAge = 0;
+  function stale() {
+    layoutAge++;
+  }
+  window.addEventListener("scroll", stale, { passive: true, capture: true });
+  window.addEventListener("resize", stale, { passive: true });
 
   function enabled() {
     return pointer.matches && !reduce.matches;
@@ -56,6 +65,22 @@
     var y = 0;
     var tx = 0; // where it is heading
     var ty = 0;
+    var box = null; // the surface on screen and the centre of the sphere's layout place
+    var boxAge = -1;
+
+    function measure() {
+      var r = surface.getBoundingClientRect();
+      // offsetLeft / offsetTop ignore transforms
+      box = {
+        left: r.left,
+        top: r.top,
+        width: r.width,
+        height: r.height,
+        sx: sphere.offsetLeft + sphere.offsetWidth / 2,
+        sy: sphere.offsetTop + sphere.offsetHeight / 2
+      };
+      boxAge = layoutAge;
+    }
 
     function step(now) {
       var k = 1 - Math.pow(1 - EASE, Math.min(64, last ? now - last : 16.7) / 16.7);
@@ -90,14 +115,13 @@
     }
 
     function point(clientX, clientY) {
-      var r = surface.getBoundingClientRect();
-      var cx = clientX - r.left;
-      var cy = clientY - r.top;
-      px = Math.min(1, Math.max(0, cx / r.width));
-      py = Math.min(1, Math.max(0, cy / r.height));
-      // offsetLeft / offsetTop ignore transforms: this is the sphere's layout place
-      tx = cx - (sphere.offsetLeft + sphere.offsetWidth / 2);
-      ty = cy - (sphere.offsetTop + sphere.offsetHeight / 2);
+      if (boxAge !== layoutAge || !surface.classList.contains("is-hovered")) measure();
+      var cx = clientX - box.left;
+      var cy = clientY - box.top;
+      px = Math.min(1, Math.max(0, cx / box.width));
+      py = Math.min(1, Math.max(0, cy / box.height));
+      tx = cx - box.sx;
+      ty = cy - box.sy;
       surface.classList.add("is-hovered");
       run();
     }
@@ -146,7 +170,7 @@
     Below 1024px: press and hold a card (not on a button or link of its own), then move the
     finger, and the card leans after it. Three gestures stay apart:
       - a finger that moves before the hold is up is a normal scroll;
-      - a short tap clicks as usual (a case card opens; a case hero does nothing);
+      - a short tap clicks as usual (a case card opens);
       - once the card is held, the finger tilts it, the page does not scroll, and letting
         go does not open anything.
     A mouse can do the same by dragging, so it can be checked in a narrow desktop window.
@@ -160,7 +184,7 @@
 
   function tiltSurface(target) {
     if (!narrow.matches || reduce.matches || !target || !target.closest) return null;
-    var surface = target.closest(TILT);
+    var surface = target.closest(TOUCH);
     if (!surface) return null;
     // buttons and links keep their own behaviour; the link that covers a whole case card does not count
     if (target.closest(".case-card__cta, .btn, button, input, label")) return null;
@@ -231,7 +255,7 @@
 
   // the listeners sit on the cards (and on the holder of the related-case card, which is
   // filled later): a page-wide non-passive touchmove would slow down every scroll
-  [].forEach.call(document.querySelectorAll(TILT + ", [data-related-case]"), function (el) {
+  [].forEach.call(document.querySelectorAll(TOUCH + ", [data-related-case]"), function (el) {
     el.addEventListener("touchstart", onTouchStart, { passive: true });
     el.addEventListener("touchmove", onTouchMove, { passive: false });
     el.addEventListener("touchend", onTouchEnd, { passive: false });

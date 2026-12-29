@@ -60,8 +60,9 @@
     <script src="js/analytics.js"></script>
   </head>
   <body class="case-page yoy-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | shared component, reused unchanged -->
-    <nav class="site-nav site-nav--case">
+    <nav class="site-nav site-nav--case" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <img class="nav-logo__avatar" src="assets/icons/logo-avatar.png" alt="" />
@@ -98,7 +99,7 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: CASE04-HERO-01 | Hero | matches Figma "Hero" (768:13235), synced 2026-09-10 -->
       <section class="yoy-hero" data-reveal>
         <!-- CONTENT: synced 2026-09-10 — "gray line"/"orange line" (806:12926),
@@ -331,7 +332,7 @@
         </div>
         <!-- CONTENT: synced 2026-09-10 — hover-linked to the live FigJam board -->
         <div class="yoy-media yoy-media--wide yoy-media--linked" data-reveal>
-          <a href="https://www.figma.com/board/H1DRhmcVqHuqJOGVtP3qfC/yoy-maps?node-id=280-1281&t=oYnc1f4jAi59G3zz-1" target="_blank" rel="noopener" aria-label="Open the full flow map in FigJam (opens in a new tab)">
+          <a href="https://www.figma.com/board/H1DRhmcVqHuqJOGVtP3qfC/yoy-maps?node-id=280-1281&t=oYnc1f4jAi59G3zz-1" target="_blank" rel="noopener" aria-label="Open full map of the flow in FigJam (opens in a new tab)">
             <img loading="lazy" width="2240" height="1220" src="assets/case-yoy/yoy-maps-deep-1.webp" alt="Deep-dive flow mapping for the event-creation architecture" data-zoom="icon" />
             <span class="yoy-media__hint">Open full map <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
           </a>
@@ -715,5 +716,6 @@
     <script src="js/reveal.js"></script>
     <script src="js/mobile-motion.js"></script>
     <script src="js/mobile-zoom.js"></script>
+    <script src="js/scroll-focus.js"></script>
   </body>
 </html>

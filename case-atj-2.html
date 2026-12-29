@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="css/reveal.css" />
     <link rel="stylesheet" href="css/case-motion.css" />
     <link rel="stylesheet" href="css/case-atj-2.css" />
+    <link rel="stylesheet" href="css/case-impact.css" />
     <link rel="stylesheet" href="css/case-meta.css" />
     <link rel="stylesheet" href="css/case-nav.css" />
     <link rel="stylesheet" href="css/link-shimmer.css" />
@@ -60,8 +61,9 @@
     <script src="js/analytics.js"></script>
   </head>
   <body class="case-page atj2-page">
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- UI: GLOBAL-NAV-01 | Site navigation | shared component, reused unchanged -->
-    <nav class="site-nav site-nav--case">
+    <nav class="site-nav site-nav--case" aria-label="Main">
       <a class="nav-logo" href="./">
         <span class="nav-logo__icon">
           <img class="nav-logo__avatar" src="assets/icons/logo-avatar.png" alt="" />
@@ -98,7 +100,7 @@
       </button>
     </nav>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- UI: CASE03-HERO-01 | Hero | matches Figma "Hero" (418:31417), synced 2026-09-10 -->
       <section class="atj2-hero" data-reveal>
         <div class="atj2-hero__media">
@@ -144,24 +146,24 @@
       </section>
 
       <!-- UI: CASE03-IMPACT-01 | Impact | Figma "Section:margin" (982:23736): Hero, Impact, Case nav, Context -->
-      <section class="atj2-section atj2-impact" data-m-impact>
-        <p class="atj2-eyebrow" data-reveal>Impact:</p>
-        <div class="atj2-facts" data-reveal-group>
-          <div class="atj2-facts__item">
-            <h3>~300 Questions</h3>
-            <p class="body-main">In&nbsp;total audit form</p>
+      <section class="impact impact--atj2 impact--column" data-m-impact>
+        <p class="impact__title" role="heading" aria-level="2" data-reveal>Impact:</p>
+        <div class="impact__grid impact__grid--wide" data-reveal-group>
+          <div class="impact__item">
+            <p class="impact__value">~300</p>
+            <p class="impact__label">Questions in&nbsp;total audit form</p>
           </div>
-          <div class="atj2-facts__item">
-            <h3>Two Product Tracks</h3>
-            <p class="body-main">Enterprise and&nbsp;SMB</p>
+          <div class="impact__item">
+            <p class="impact__value">2</p>
+            <p class="impact__label">Product Tracks: Enterprise and&nbsp;SMB</p>
           </div>
-          <div class="atj2-facts__item">
-            <h3>18 User interviews</h3>
-            <p class="body-main">7 Enterprise + 11 SMB</p>
+          <div class="impact__item">
+            <p class="impact__value">18</p>
+            <p class="impact__label">User interviews: 7 Enterprise + 11 SMB</p>
           </div>
-          <div class="atj2-facts__item">
-            <h3>30–40 Questions</h3>
-            <p class="body-main">In&nbsp;the&nbsp;SMB&nbsp;version, down from ~300</p>
+          <div class="impact__item">
+            <p class="impact__value">30–40</p>
+            <p class="impact__label">Questions in&nbsp;the&nbsp;SMB&nbsp;version, down from ~300</p>
           </div>
         </div>
       </section>
@@ -189,7 +191,7 @@
 
       <!-- UI: CASE03-CONTEXT-01 | Context (Source / Goal) | matches Figma "Context - Selection" (418:31428) -->
       <section id="cs-context" data-case-section class="atj2-section" data-m-screen>
-        <p class="atj2-eyebrow atj2-eyebrow--lg" data-reveal>Context</p>
+        <p class="atj2-eyebrow atj2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Context</p>
         <div class="atj2-context__grid" data-reveal-group>
           <div class="atj2-context__col">
             <h3 class="cs-subtitle">Source:</h3>
@@ -244,7 +246,7 @@
 
       <!-- UI: CASE03-SCOPE-01 | My Scope | matches Figma "My Scope - Selection" (418:31464) -->
       <section class="atj2-section" data-m-screen>
-        <p class="atj2-eyebrow atj2-eyebrow--lg" data-reveal>My&nbsp;Scope</p>
+        <p class="atj2-eyebrow atj2-eyebrow--lg" role="heading" aria-level="2" data-reveal>My&nbsp;Scope</p>
         <div class="atj2-scope__grid" data-reveal-group>
           <div class="atj2-scope__col">
             <h3 class="cs-subtitle">Role:</h3>
@@ -275,7 +277,7 @@
       <!-- UI: CASE03-CHALLENGE-01 | The Challenge | matches Figma "Challenge - Section" (418:31487) -->
       <section id="cs-challenge" data-case-section class="atj2-section atj2-section--challenge" data-focus data-m-screen>
         <div class="atj2-challenge" data-reveal>
-          <p class="atj2-challenge__eyebrow">The&nbsp;Challenge</p>
+          <p class="atj2-challenge__eyebrow" role="heading" aria-level="2">The&nbsp;Challenge</p>
           <div class="atj2-challenge__content">
             <div class="atj2-challenge__card">
               <h3 class="cs-subtitle">One architecture, two audiences</h3>
@@ -306,7 +308,7 @@
 
       <!-- UI: CASE03-RESEARCH-01 | Research | matches Figma "Research - Selection" (418:31505) -->
       <section id="cs-research" data-case-section class="atj2-section">
-        <p class="atj2-eyebrow atj2-eyebrow--lg" data-reveal>Research</p>
+        <p class="atj2-eyebrow atj2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Research</p>
         <div class="atj2-research__grid" data-reveal-group>
           <div>
             <h3 class="cs-subtitle">Methods:</h3>
@@ -472,7 +474,7 @@
                    js/questionnaire-scroll.js for the animation; static screenshot asset kept at
                    assets/case-atj-2/figma/modular-form.png (unused here, still referenced from the
                    discrepancy report) in case a flat fallback is ever needed again. -->
-              <div class="atj2-questionnaire" data-questionnaire role="img" aria-label="Preview of the organization-tailoring questionnaire: ownership type, veteran-partnership status, workforce composition and accessibility questions, and a team-invitation step, shown mid-flow at step 4 of 4">
+              <div class="atj2-questionnaire" data-questionnaire role="group" aria-label="Preview of the organization-tailoring questionnaire: ownership type, veteran-partnership status, workforce composition and accessibility questions, and a team-invitation step, shown mid-flow at step 4 of 4">
                 <div class="atj2-questionnaire__viewport">
                   <!-- Static browser chrome — a literal reproduction of Figma node
                        433:31800 (exact asset icons + measured positions, not an
@@ -527,7 +529,7 @@
 
                     <div class="atj2-q-card">
                       <p class="atj2-q-qtitle">Has&nbsp;your organization signed the&nbsp;«Veteran-Friendly Business Principles»?</p>
-                      <p class="atj2-q-caption">This is&nbsp;a&nbsp;declaration of&nbsp;Ukrainian business's readiness to&nbsp;act&nbsp;in&nbsp;the&nbsp;interest of&nbsp;fair support for&nbsp;our&nbsp;servicemembers and&nbsp;their families in&nbsp;all&nbsp;areas. Learn more here <a href="https://businessforveterans.org.ua/" target="_blank" rel="noopener">https://businessforveterans.org.ua/</a>.</p>
+                      <p class="atj2-q-caption">This is&nbsp;a&nbsp;declaration of&nbsp;Ukrainian business's readiness to&nbsp;act&nbsp;in&nbsp;the&nbsp;interest of&nbsp;fair support for&nbsp;our&nbsp;servicemembers and&nbsp;their families in&nbsp;all&nbsp;areas. Learn more here <a href="https://businessforveterans.org.ua/" tabindex="-1" target="_blank" rel="noopener">https://businessforveterans.org.ua/</a>.</p>
                       <div class="atj2-q-radios atj2-q-radios--horizontal">
                         <span class="atj2-q-radio"><span class="atj2-q-radio__dot"></span>Yes</span>
                         <span class="atj2-q-radio"><span class="atj2-q-radio__dot"></span>Applied</span>
@@ -682,11 +684,11 @@
 
       <!-- UI: CASE03-DECISION-ACCESSIBILITY-01 | Key Decisions – Accessibility | matches Figma "Key Decision - Section" (418:31474) -->
       <section class="atj2-section">
-        <p class="h2-section atj2-decision__heading" data-reveal>Accessibility</p>
+        <p class="h2-section atj2-decision__heading" role="heading" aria-level="2" data-reveal>Accessibility</p>
         <div class="atj2-decision">
           <div class="atj2-decision__grid" data-reveal-group>
             <div class="atj2-decision__card">
-              <h4>Problem</h4>
+              <h4 aria-level="3">Problem</h4>
               <p>
                 The&nbsp;audit is&nbsp;taken by&nbsp;people of&nbsp;varying technical skill
                 and&nbsp;ability; legal terminology and&nbsp;visual noise raise
@@ -694,13 +696,13 @@
               </p>
             </div>
             <div class="atj2-decision__card">
-              <h4>Solution</h4>
+              <h4 aria-level="3">Solution</h4>
               <p>
                 Minimum 4.5:1 text contrast, visible focus indicators on&nbsp;every interactive element for&nbsp;progress and&nbsp;errors, and&nbsp;no&nbsp;jarring animations or&nbsp;flashes between steps.
               </p>
             </div>
             <div class="atj2-decision__card">
-              <h4>Why?</h4>
+              <h4 aria-level="3">Why?</h4>
               <p>
                 A&nbsp;product about inclusivity that isn't itself accessible
                 undermines its&nbsp;own&nbsp;stated mission — this isn't a&nbsp;separate
@@ -713,7 +715,7 @@
 
       <!-- UI: CASE03-UIKIT-01 | Design System / AI usage | matches Figma "UI Kit - Selection" (418:31630) -->
       <section class="atj2-section">
-        <p class="atj2-eyebrow atj2-eyebrow--lg" data-reveal>Design System / AI&nbsp;usage</p>
+        <p class="atj2-eyebrow atj2-eyebrow--lg" role="heading" aria-level="2" data-reveal>Design System / AI&nbsp;usage</p>
         <p class="body-main atj2-uikit__note cs-subtitle" data-reveal>Design System reused and&nbsp;extended from ATJ&nbsp;Hiring Platform.</p>
         <div class="atj2-uikit__grid" data-reveal-group>
           <p class="body-main">
@@ -757,7 +759,7 @@
 
       <!-- UI: CASE03-FEATURES-01 | Other Core Features | matches Figma "Section — Other Core Features" (418:31640) -->
       <section id="cs-core-features" data-case-section class="atj2-section">
-        <p class="atj2-eyebrow atj2-eyebrow--lg" data-reveal data-m-piece>Core Features</p>
+        <p class="atj2-eyebrow atj2-eyebrow--lg" role="heading" aria-level="2" data-reveal data-m-piece>Core Features</p>
         <div class="atj2-features">
           <div class="atj2-features__row" data-reveal data-m-screen data-m-hold data-m-exit="left">
             <div class="atj2-features__text">

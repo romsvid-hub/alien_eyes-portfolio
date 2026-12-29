@@ -1,0 +1,118 @@
+/*
+  "Impact:" under the case hero: one layout for Uniqkey, Uniqkey 2, ATJ and ATJ 2.
+  A big number (Sora 64/40px) in the case's own accent, its label beside it (under it where
+  there is no room). Phones and tablets: a screen of its own, see [data-m-impact] in mobile.css.
+    .impact__grid         four short metrics in a row
+    .impact__grid--wide   longer labels: two in a row
+  Accent: --impact-accent, set on the section per case.
+*/
+
+.impact {
+  padding: 32px var(--page-px) 48px;
+}
+
+.impact--uniqkey { --impact-accent: var(--color-unibrand); }
+.impact--atj { --impact-accent: var(--color-atj-accent); }
+.impact--atj2 { --impact-accent: var(--atj2-accent); }
+
+/* these two pages keep their content in a 1280px column */
+@media (min-width: 1280px) {
+  .impact--column {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+}
+
+.impact__title {
+  margin: 24px 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--h3-size);
+  line-height: 1.2;
+  letter-spacing: var(--h3-letter-spacing);
+  color: var(--color-subtle-text);
+}
+
+.impact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+@media (min-width: 1024px) {
+  .impact__grid:not(.impact__grid--wide) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px;
+  }
+}
+
+.impact__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .impact__item {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 16px 16px 0;
+  }
+}
+
+.impact__value {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--impact-accent);
+}
+
+@media (min-width: 768px) {
+  .impact__value {
+    font-size: 64px;
+  }
+}
+
+.impact__label {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--color-subtle-text);
+}
+
+/* tablets: "30–40" and its label do not fit side by side in half the width */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .impact__grid--wide:has(> :nth-child(4)) .impact__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* four in a row is too narrow here for the label beside the number (they ran into each
+   other from 1024 to about 1290px): the label goes under it */
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .impact__grid:not(.impact__grid--wide) .impact__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* "−27%" (true minus sign) spilled out of the four columns at 1024-1119px */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .impact__grid:not(.impact__grid--wide) {
+    gap: 24px;
+  }
+
+  .impact__grid:not(.impact__grid--wide) .impact__value {
+    font-size: 52px;
+  }
+}

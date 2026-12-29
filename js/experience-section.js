@@ -144,11 +144,11 @@
               </div>
               <button class="exp__toggle" type="button" aria-expanded="false" aria-controls="exp-earlier-panel" aria-label="Show details: Early experience · 4 roles"><span class="exp__chev"><svg class="exp__chev-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
               <div class="exp__body">
-                <div class="exp__fold exp__fold--summary"><div class="exp__fold-in"><p class="exp__summary">Alien Eyes, SoftServe, Hochu Rayu and&nbsp;YOHO: UX&#8288;/&#8288;UI, digital product design and&nbsp;retail branding.</p></div></div>
+                <div class="exp__fold exp__fold--summary"><div class="exp__fold-in"><p class="exp__summary">SoftServe, Hochu Rayu and&nbsp;YOHO: UX&#8288;/&#8288;UI, digital product design and&nbsp;retail branding.</p></div></div>
                 <div class="exp__fold exp__fold--panel"><div class="exp__fold-in">
                   <div class="exp__panel" id="exp-earlier-panel" role="region" aria-labelledby="exp-earlier-title">
                     <ul class="exp__list" role="list">
-                      <li>Designer · Alien Eyes, Ukraine (Jun&nbsp;2019 – Jul&nbsp;2020): UX&#8288;/&#8288;UI, Branding and&nbsp;Digital Product Design for&nbsp;Upwork clients.</li>
+                      <li>Designer · Ukraine (Jun&nbsp;2019 – Jul&nbsp;2020): UX&#8288;/&#8288;UI, Branding and&nbsp;Digital Product Design for&nbsp;Upwork clients.</li>
                       <li>Experience Design Intern · SoftServe, Ukraine (Feb&nbsp;2019 – Jun&nbsp;2019): Information Architecture, User Flows and&nbsp;Mobile UI&nbsp;concepts.</li>
                       <li>Graphic Designer · Hochu Rayu, Ukraine (Jan&nbsp;2017 – Feb&nbsp;2019): Retail Branding.</li>
                       <li>Junior Graphic Designer · YOHO, Poland (Apr&nbsp;2016 – Oct&nbsp;2016): Retail Branding.</li>

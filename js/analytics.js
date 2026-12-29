@@ -22,3 +22,15 @@
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   })(window, document, "clarity", "script", "yk9nw8fhah");
 })();
+
+// Clarity events: any link or button with data-event="name", and the CV button in the header.
+// Without Clarity (localhost, ?me=1, blocked) nothing happens.
+window.siteEvent = function (name) {
+  try {
+    if (typeof window.clarity === "function") window.clarity("event", name);
+  } catch (e) { /* never break a click */ }
+};
+document.addEventListener("click", function (ev) {
+  var el = ev.target.closest && ev.target.closest("[data-event], .site-nav .nav-cta:not(.nav-cta--contact)");
+  if (el) window.siteEvent(el.getAttribute("data-event") || "cv_click_header");
+});

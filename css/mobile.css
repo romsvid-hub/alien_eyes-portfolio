@@ -39,7 +39,7 @@
 
   .site-footer__email {
     display: inline-block;
-    margin-top: 6px;
+    margin-block: 2px -4px; /* 6px above the text: the link has 4px of padding (css/base.css) */
     overflow-wrap: anywhere;
   }
 
@@ -335,33 +335,15 @@
 
   /* ---------- touch tilt (js/card-motion.js): no long-press menu or selection on these surfaces ---------- */
 
-  .hero-card,
-  .case-card,
-  .case-hero,
-  .atj-hero,
-  .atj2-hero,
-  .uq2-hero,
-  .yoy-hero,
-  .ridi-hero {
+  .case-card {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
   }
 
   .case-card__link,
-  .case-card img,
-  .case-hero img,
-  .atj-hero img,
-  .atj2-hero img,
-  .uq2-hero img,
-  .yoy-hero img,
-  .ridi-hero img {
+  .case-card img {
     -webkit-user-drag: none;
-  }
-
-  /* a smaller sphere under the finger */
-  .page-home .hero-card.is-touched .hm-sphere--hero-a {
-    opacity: 1;
   }
 
   /* ---------- case heroes: title, description, picture, then the details ---------- */
@@ -484,7 +466,7 @@
   }
 
   /* three or fewer: one column, aligned left */
-  [data-m-impact] :is(.case-impact__grid, .atj-impact__grid, .atj2-facts, .uq2-impact, .yoy-facts) {
+  [data-m-impact] :is(.impact__grid, .yoy-facts) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
@@ -494,13 +476,13 @@
   }
 
   /* four: two by two */
-  [data-m-impact] :is(.case-impact__grid, .atj-impact__grid, .atj2-facts, .uq2-impact, .yoy-facts):has(> :nth-child(4)) {
+  [data-m-impact] :is(.impact__grid, .yoy-facts):has(> :nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 40px 20px;
   }
 
-  [data-m-impact] :is(.case-impact__item, .atj-impact__item, .atj2-facts__item, .uq2-impact__item) {
+  [data-m-impact] .impact__item {
     align-items: flex-start;
     width: 100%;
     text-align: left;
@@ -626,7 +608,7 @@
     border: 0;
     border-radius: 999px;
     background: transparent;
-    color: #6b6f76;
+    color: var(--color-zoom-hint);
     font-family: var(--font-body);
     font-size: 13px;
     line-height: 18px;
@@ -639,7 +621,7 @@
   }
 
   .zoom-hint--on-dark {
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--color-zoom-hint-on-dark);
   }
 
   .zoom-hint--button {

@@ -63,14 +63,6 @@
   padding-right: 0;
 }
 
-/* Facts has asymmetric internal spacing in Figma (~70px top / ~32px
-   bottom to its content) instead of the shared 48px/48px — a
-   Facts-specific override, not a change to .atj2-section itself. */
-.atj2-section:has(> .atj2-facts) {
-  padding-top: 70px;
-  padding-bottom: var(--space-block);
-}
-
 /* "Key Solutions" (the blue .atj2-solutions panel) is an edge-to-edge
    panel in Figma, same as "Challenge - Section": zero outer padding on
    every side so it touches Research above and Design System / AI Usage
@@ -526,39 +518,6 @@
     max-width: 394px;
     height: auto;
   }
-}
-
-/* ---------- Facts (4-column stat header) ---------- */
-
-/* Impact (982:23736): "Impact:" label sits 24px inside the section top
-   and 24px above the facts grid */
-.atj2-impact .atj2-eyebrow {
-  margin: 24px 0 24px;
-}
-
-.atj2-facts {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px 24px;
-}
-
-@media (min-width: 1024px) {
-  .atj2-facts {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.atj2-facts__item h3 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 24px;
-  color: var(--atj2-accent);
-  margin: 0 0 8px;
-}
-
-.atj2-facts__item p {
-  color: var(--color-subtle-text);
-  margin: 0;
 }
 
 /* ---------- My Scope ---------- */
