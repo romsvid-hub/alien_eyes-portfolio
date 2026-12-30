@@ -111,12 +111,10 @@
 
 .hero-back__actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  gap: 16px;
 }
 
-/* one above the other, both as long as "Contact me" on the front */
+/* side by side, on phones one above the other; as long as "Contact me" on the front */
 .page-home .hero-back__actions .btn {
   box-sizing: border-box;
   justify-content: center;
@@ -186,7 +184,8 @@
   }
 
   .hero-back__actions {
-    gap: 8px;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .page-home .hero-back__actions .btn {
